@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开局建队 | 重生之我有一支RM队伍</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/pixel.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<style>
+body.setup {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 58px 1fr;
+  background: var(--lab-night);
+  color: var(--whiteboard);
+}
+
+/* 顶栏 */
+.topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 20px 0 14px;
+  border-bottom: 1px solid #12161D;
+  z-index: 5;
+}
+.home {
+  color: var(--aluminum); text-decoration: none; font-size: 12px;
+  min-height: 36px; display: inline-flex; align-items: center; padding: 0 6px;
+}
+.home:hover { color: var(--whiteboard); }
+.page-title { display: flex; align-items: baseline; gap: 10px; }
+.page-title h1 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: .03em; }
+.page-title .px { color: var(--aluminum-dim); }
+.top-meta { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.top-meta .money-wrap { display: flex; align-items: baseline; gap: 8px; }
+.top-meta .money-wrap .lbl { font-size: 12px; color: var(--aluminum-dim); }
+.top-meta .money { font-size: 24px; line-height: 1; color: var(--gold); }
+
+/* 主布局 */
+.main {
+  display: grid;
+  grid-template-columns: 456px minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* 左栏：最响亮视觉焦点（实时联动像素形象墙） */
+.hero-pane {
+  padding: 18px 20px 20px;
+  border-right: 1px solid #12161D;
+  background: #171C24;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.showcase {
+  position: relative;
+  padding: 16px 16px 14px;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(47,123,255,.09), transparent 62%),
+    linear-gradient(180deg, #252B36 0%, #1C212B 72%, #181C24 100%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  overflow: hidden;
+}
+.showcase.plate.lit::before, .showcase.plate.lit::after {
+  top: 24px; height: 42px; width: 3px;
+}
+.showcase-head {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--aluminum);
+}
+.showcase-head .team-readout {
+  display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--whiteboard);
+}
+.team-dot { width: 10px; height: 10px; background: var(--team); border: 1px solid rgba(255,255,255,.35); }
+
+.banner-wrap {
+  width: 100%; display: flex; justify-content: center;
+  padding-top: 2px;
+}
+#bannerCanvas { width: 256px; height: 112px; }
+
+.sprite-stage {
+  width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; justify-items: center;
+  gap: 8px; padding: 10px 8px 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 24px),
+    linear-gradient(180deg, transparent 74%, #2A313E 74%, #212631 100%);
+  border-top: 1px solid #303744; border-bottom: 1px solid #303744;
+}
+.sprite-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sprite-cell figcaption { font-size: 11.5px; color: var(--aluminum-dim); }
+#memberCanvas { width: 108px; height: 168px; }
+#badgeCanvas { width: 96px; height: 108px; }
+.bay-wrap {
+  width: 128px; height: 96px; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.bay-wrap.empty {
+  border: 1px dashed #555E6E; background: rgba(27,32,41,.55);
+}
+.bay-empty-label {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  color: var(--aluminum-dim); text-align: center; line-height: 1.5; padding: 6px;
+}
+#robotCanvas { width: 128px; height: 96px; }
+
+/* 身份控件 */
+.identity-box {
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;
+}
+.field-row { display: flex; flex-direction: column; gap: 6px; }
+.field-row > label { font-size: 13px; color: var(--aluminum); display: flex; justify-content: space-between; align-items: baseline; }
+.field-row > label small { font-size: 11.5px; color: var(--aluminum-dim); }
+.name-input {
+  width: 100%; height: 42px; padding: 0 12px;
+  background: #171B22; color: var(--whiteboard);
+  border: 1px solid #4A5262; font-family: var(--f-sans); font-size: 16px; font-weight: 700;
+  border-radius: 0;
+}
+.name-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--whiteboard); }
+
+.swatches {
+  display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; align-items: center;
+}
+.swatch {
+  height: 36px; border: 2px solid #39404D; cursor: pointer; position: relative;
+  border-radius: 0; padding: 0; background: transparent;
+}
+.swatch[aria-checked="true"] {
+  border-color: var(--whiteboard);
+  box-shadow: 0 0 0 1px #141820, inset 0 0 0 2px #141820;
+}
+.swatch-custom {
+  height: 36px; border: 1px solid #4A5262; background: #1B2029; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.swatch-custom input[type="color"] {
+  position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px);
+  border: 0; padding: 0; background: none; cursor: pointer; opacity: 0;
+}
+.swatch-custom span {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--aluminum);
+  pointer-events: none;
+}
+
+/* 右栏：仪器控制台 */
+.console {
+  padding: 18px 24px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  overflow-y: auto;
+}
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin-bottom: 8px;
+}
+.sec-head h2 { margin: 0; font-size: 14px; font-weight: 700; color: var(--whiteboard); }
+.sec-head .hint { font-size: 12px; color: var(--aluminum-dim); }
+
+/* 出身模板 5 选 1 */
+.origins {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+}
+.origin {
+  position: relative; text-align: left; cursor: pointer;
+  background: var(--extrusion); border: 1px solid #39404D; border-radius: 0;
+  padding: 10px 10px 10px; display: flex; flex-direction: column; gap: 6px;
+  color: var(--whiteboard);
+}
+.origin:hover { border-color: #5E6778; background: #2F3643; }
+.origin[aria-checked="true"] {
+  background: #313846; border-color: var(--whiteboard);
+}
+.origin[aria-checked="true"]::before, .origin[aria-checked="true"]::after {
+  content: ""; position: absolute; top: 8px; bottom: 8px; width: 2px;
+}
+.origin[aria-checked="true"]::before { left: -1px; background: var(--red); box-shadow: var(--glow-red); }
+.origin[aria-checked="true"]::after { right: -1px; background: var(--blue); box-shadow: var(--glow-blue); }
+.origin strong { font-size: 14px; font-weight: 700; display: block; line-height: 1.25; }
+.origin .tag-line {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  color: var(--gold); line-height: 1.3;
+}
+.origin p { margin: 0; font-size: 12px; line-height: 1.45; color: var(--aluminum); }
+
+/* 中排：五维加点 + 车库老车 */
+.mid-grid {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px;
+}
+.panel-box { padding: 12px 14px; }
+.pts-badge {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  padding: 2px 8px; border: 1px solid #4A5262; background: #1B2029; color: var(--whiteboard);
+}
+.pts-badge.ready { color: var(--aluminum-dim); }
+.dims { display: flex; flex-direction: column; gap: 7px; }
+.dim-row {
+  display: grid; grid-template-columns: 82px 1fr 24px auto; align-items: center; gap: 8px;
+}
+.dim-label { font-size: 13px; color: var(--aluminum); white-space: nowrap; }
+.seg { display: flex; gap: 2px; align-items: center; }
+.seg i { flex: 1; height: 9px; background: #1B2029; border: 1px solid #232833; }
+.seg i.base { background: var(--aluminum); border-color: var(--aluminum); }
+.seg i.bonus { background: var(--gold); border-color: var(--gold); }
+.dim-val {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  color: var(--whiteboard); text-align: right;
+}
+.dim-ctrl { display: flex; gap: 4px; }
+.dim-btn {
+  width: 32px; height: 30px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  background: var(--extrusion-hi); color: var(--whiteboard);
+  border: 1px solid #4A5262; border-bottom-width: 2px; cursor: pointer;
+}
+.dim-btn:disabled { opacity: .35; cursor: not-allowed; }
+.dim-btn:not(:disabled):active { transform: translateY(1px); }
+
+/* 老车继承 */
+.garage-opts { display: flex; flex-direction: column; gap: 8px; }
+.garage-opt {
+  position: relative; text-align: left; cursor: pointer;
+  background: #232833; border: 1px solid #3E4654; border-radius: 0;
+  padding: 10px 12px; color: var(--whiteboard);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.garage-opt[aria-checked="true"] {
+  background: #303744; border-color: var(--whiteboard);
+}
+.garage-opt[aria-checked="true"]::before, .garage-opt[aria-checked="true"]::after {
+  content: ""; position: absolute; top: 8px; bottom: 8px; width: 2px;
+}
+.garage-opt[aria-checked="true"]::before { left: -1px; background: var(--red); box-shadow: var(--glow-red); }
+.garage-opt[aria-checked="true"]::after { right: -1px; background: var(--blue); box-shadow: var(--glow-blue); }
+.garage-opt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.garage-opt-head b { font-size: 13.5px; }
+.garage-opt-head .px { color: var(--gold); }
+.garage-opt p { margin: 0; font-size: 12.5px; color: var(--aluminum); line-height: 1.45; }
+
+/* 官方规则大改（本页唯一精心编排动效） */
+.rules-box { padding: 12px 14px; }
+.rules-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.rules-head h2 { margin: 0; font-size: 14px; font-weight: 700; }
+.rules-head .sub { font-size: 12px; color: var(--aluminum-dim); margin-left: 8px; }
+.btn-draw {
+  min-height: 36px; padding: 6px 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.rules-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.rule-slot {
+  min-height: 76px;
+  border: 1px dashed #4E5666; background: #1E232D;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px 12px;
+}
+.rule-slot .placeholder {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  color: var(--aluminum-dim);
+}
+.rule-card {
+  position: relative; width: 100%;
+  padding: 10px 14px 10px 16px;
+  border: 1px solid #C8CCC6;
+  box-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+.rule-card::before, .rule-card::after {
+  content: ""; position: absolute; top: 8px; bottom: 8px; width: 3px;
+}
+.rule-card::before { left: 4px; background: var(--red); box-shadow: 0 0 6px rgba(255,48,70,.55); }
+.rule-card::after { right: 4px; background: var(--blue); box-shadow: 0 0 6px rgba(47,123,255,.55); }
+.rule-card h3 { margin: 0 0 3px; font-size: 14.5px; font-weight: 900; color: var(--ink); }
+.rule-card p { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+.rule-card.anim {
+  animation: ruleFlip .38s cubic-bezier(.2,.8,.2,1) both;
+}
+.rule-card.anim-2 { animation-delay: .12s; }
+@keyframes ruleFlip {
+  0% { opacity: 0; transform: translateY(-10px) scaleY(.82); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+/* 底部启动条 */
+.launch-bar {
+  margin-top: auto;
+  padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.launch-summary { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; font-size: 13px; color: var(--aluminum); }
+.launch-summary strong { color: var(--whiteboard); }
+.btn-start {
+  font-family: var(--f-sans); font-size: 15px; font-weight: 900;
+  background: var(--whiteboard); color: var(--ink);
+  border: 1px solid var(--whiteboard); border-bottom: 3px solid #9FA6A0;
+  padding: 10px 26px; min-height: 44px; cursor: pointer; border-radius: 0;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-start:hover { background: #FFFFFF; }
+.btn-start:active { transform: translateY(2px); border-bottom-width: 1px; }
+
+/* 手机端重排 */
+@media (max-width: 960px) {
+  body.setup {
+    display: flex; flex-direction: column;
+    padding-bottom: 0;
+  }
+  .topbar {
+    position: sticky; top: 0; padding: 6px 12px; gap: 10px; min-height: 52px;
+  }
+  .home { min-height: 40px; min-width: 40px; justify-content: center; }
+  .page-title h1 { font-size: 15px; }
+  .page-title .px { display: none; }
+  .top-meta .money-wrap .lbl { display: none; }
+  .top-meta .money { font-size: 24px; }
+
+  .main { display: flex; flex-direction: column; }
+  .hero-pane {
+    padding: 12px; border-right: 0; border-bottom: 1px solid #12161D; gap: 12px;
+  }
+  .showcase { padding: 12px 10px 10px; gap: 8px; }
+  #bannerCanvas { width: 204px; height: 90px; }
+  .sprite-stage { grid-template-columns: 1fr 1fr 1.1fr; gap: 4px; padding: 8px 4px 6px; }
+  #memberCanvas { width: 81px; height: 126px; }
+  #badgeCanvas { width: 72px; height: 81px; }
+  .bay-wrap { width: 104px; height: 78px; }
+  #robotCanvas { width: 104px; height: 78px; }
+
+  .swatches { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .swatch, .swatch-custom { height: 42px; }
+
+  .console { padding: 14px 12px 18px; gap: 14px; overflow: visible; }
+  .origins { grid-template-columns: 1fr; gap: 8px; }
+  .origin { min-height: 44px; padding: 11px 12px; }
+  .mid-grid { grid-template-columns: 1fr; gap: 12px; }
+  .dim-row { grid-template-columns: 76px 1fr 22px auto; gap: 6px; }
+  .dim-btn { width: 40px; height: 40px; }
+  .garage-opt { min-height: 44px; padding: 11px 12px; }
+
+  .rules-head { flex-wrap: wrap; gap: 8px; }
+  .btn-draw { min-height: 42px; width: 100%; justify-content: center; }
+  .rules-grid { grid-template-columns: 1fr; }
+
+  .launch-bar {
+    position: static;
+    margin-top: 4px;
+    padding: 12px; border-top: 1px solid #4A5262;
+    background: var(--extrusion);
+  }
+  .launch-summary { display: none; }
+  .launch-mobile-money { display: flex; flex-direction: column; line-height: 1.1; }
+  .btn-start { flex: 1; justify-content: center; min-height: 46px; }
+}
+@media (min-width: 961px) {
+  .launch-mobile-money { display: none; }
+}
+
+.garage-select{display:block;font-size:13px;margin-bottom:8px}.garage-select select{display:block;width:100%;margin-top:4px;background:var(--lab-night);color:var(--whiteboard);border:1px solid #49515d;padding:8px}
+.fund-copy,.ref-cost{font-size:12px;color:var(--aluminum)}.allocation-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #414955}.allocation-controls{display:flex;align-items:center;gap:7px}.allocation-controls .dim-btn{width:40px;height:40px}.allocation-controls output{min-width:64px;text-align:center}.allocation-row strong,.ref-cost{display:block}.allocation-tier{color:var(--aluminum)}.cash-line{margin-top:10px;text-align:right}.cash-line output{margin-left:12px}#cashWarn{color:var(--whiteboard);border-left:3px solid #988d61;padding-left:10px;font-size:13px}
+@media(max-width:520px){.allocation-row{gap:5px;grid-template-columns:minmax(90px,1fr) auto}.allocation-tier{grid-row:2}.allocation-controls{grid-column:2;grid-row:1/3}.topbar{gap:5px}.top-meta{gap:5px}.garage-opt-head{flex-wrap:wrap}}
+.dim-help{display:block;font-size:10px;color:var(--aluminum-dim);font-weight:400;line-height:1.25}.dim-label{white-space:normal}
+</style>
+</head>
+<body class="setup">
+
+<header class="topbar plate">
+  <a class="home" href="index.html">目录</a>
+  <div class="page-title">
+    <h1>开局建队</h1>
+    <span class="px">2027 赛季</span>
+  </div>
+  <div class="top-meta">
+    <div class="money-wrap">
+      <span class="lbl">预算</span>
+      <span class="money num" id="topMoney">9,600</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <!-- 左侧：实时联动巨幅像素形象墙 -->
+  <section class="hero-pane" aria-label="战队形象预览">
+    <div class="showcase plate lit">
+      <div class="showcase-head">
+        <span class="team-readout"><i class="team-dot" id="teamDot"></i><span id="previewTitle">炼钢厂 2027 赛季</span></span>
+        <span class="px" id="previewOriginTag">铁血卷王队</span>
+      </div>
+      <div class="banner-wrap">
+        <canvas id="bannerCanvas" class="pixel" aria-label="战队横幅预览"></canvas>
+      </div>
+      <div class="sprite-stage">
+        <figure class="sprite-cell" style="margin:0">
+          <canvas id="memberCanvas" class="pixel" aria-label="队员像素形象"></canvas>
+          <figcaption>队服</figcaption>
+        </figure>
+        <figure class="sprite-cell" style="margin:0">
+          <canvas id="badgeCanvas" class="pixel" aria-label="战队队徽"></canvas>
+          <figcaption>队徽</figcaption>
+        </figure>
+        <figure class="sprite-cell" style="margin:0">
+          <div class="bay-wrap" id="bayWrap">
+            <canvas id="robotCanvas" class="pixel" aria-label="老车预览"></canvas>
+            <div class="bay-empty-label" id="bayEmpty" hidden>空工位<br>从零手搓</div>
+          </div>
+          <figcaption id="bayCap">退役老车「铁锅」</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="identity-box plate">
+      <div class="field-row">
+        <label for="teamInput">战队名称 <small>写入横幅、群名与赛季战报</small></label>
+        <input class="name-input" id="teamInput" type="text" maxlength="10" value="炼钢厂" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <label>战队代表色 <small>不干扰红蓝装甲灯条</small></label>
+        <div class="swatches" role="radiogroup" aria-label="战队代表色" id="swatchGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右侧：仪器控制台 -->
+  <section class="console" aria-label="开局参数配置">
+    <div>
+      <div class="sec-head">
+        <h2>出身模板</h2>
+        <span class="hint">决定初始资源与队伍底色</span>
+      </div>
+      <div id="dynastyNote" hidden><strong>延续上一届战队</strong><p></p><button class="btn-machine" type="button">解散重开新队</button></div><div class="origins" role="radiogroup" aria-label="出身模板" id="originList"></div>
+    </div>
+
+    <div class="mid-grid">
+      <div class="panel-box plate">
+        <div class="sec-head">
+          <h2>五维微调</h2>
+          <span class="pts-badge" id="ptsBadge">剩余 2 点</span>
+        </div>
+        <div class="dims" id="dimList"></div>
+      </div>
+
+      <div class="panel-box plate">
+        <div class="sec-head">
+          <h2>队史车库</h2>
+          <span class="hint">继承一条研发路线</span>
+        </div>
+        <label class="garage-select">选择退役车 <select id="garageSelect"></select></label>
+        <div class="garage-opts" role="radiogroup" aria-label="继承老车">
+          <button type="button" class="garage-opt" id="optInherit" role="radio" aria-checked="true">
+            <div class="garage-opt-head"><b>继承退役老车「铁锅」</b><span class="px">英雄 +20%</span></div>
+            <p>2026 英雄，区域赛八强。保留底盘和 42mm 供弹框架，直接省下两个月返工。</p>
+          </button>
+          <button type="button" class="garage-opt" id="optScratch" role="radio" aria-checked="false">
+            <div class="garage-opt-head"><b>不继承，从零手搓</b><span class="px">+¥1,000</span></div>
+            <p>把老车全拆卖废铝腾工位，研发进度归零重新画图，不受祖传结构牵制。</p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-box plate">
+      <div class="rules-head">
+        <div>
+          <h2 style="display:inline">本赛季官方规则大改</h2>
+          <span class="sub">每年组委会都会精准背刺至少一个路线</span>
+        </div>
+        <button type="button" class="btn-machine btn-draw" id="btnDraw">
+          <span class="lightbars"></span>
+          <span id="drawLabel">抽取本赛季规则</span>
+        </button>
+      </div>
+      <div class="rules-grid" id="rulesGrid">
+        <div class="rule-slot"><span class="placeholder">点击右上角翻开官方规则公告</span></div>
+        <div class="rule-slot"><span class="placeholder">共抽取 2 条赛季核心约束</span></div>
+      </div>
+    </div>
+
+    <section class="panel-box plate" aria-label="赛季立项资金预分配">
+      <div class="sec-head"><h2>赛季立项拨款</h2><button type="button" class="btn-machine" id="fundReset">恢复建议拨款</button></div>
+      <p class="fund-copy">七条路线中可设一条主攻、两条并行。完整形态考核看最强四条，其中至少两台车体要达到 45%。开工才消耗专项经费，停项可收回部分残值。留在手里的钱可用来修车、买设备和处理群聊。</p>
+      <div id="funds"></div><div class="cash-line">自由机动资金 <output id="freeAmount" class="money num"></output></div>
+      <p id="cashWarn" role="status" hidden>自由资金偏少，一台 GM6020 要 ¥1,299，突发支出可能导致破产。</p>
+    </section>
+    <footer class="launch-bar plate">
+      <div class="launch-summary" id="launchSummary"></div>
+      <div class="launch-mobile-money">
+        <span style="font-size:11px;color:var(--aluminum-dim)">开局经费</span>
+        <span class="money num" id="mobileMoney">9,600</span>
+      </div>
+      <button type="button" class="btn-start" id="btnStart">
+        <span class="lightbars"></span>
+        <span>开始赛季</span>
+      </button>
+    </footer>
+  </section>
+</main>
+
+<script src="js/pages/setup.js"></script>
+</body></html>

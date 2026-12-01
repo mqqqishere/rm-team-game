@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>赛季总结战报 | 重生之我有一支RM队伍</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/pixel.js"></script>
+<style>
+body.report-page {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 56px 1fr;
+  background: var(--lab-night);
+  color: var(--whiteboard);
+  overflow-x: hidden;
+}
+
+/* 顶栏 */
+.topbar {
+  position: sticky; top: 0; z-index: 8;
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 18px 0 14px;
+  border-bottom: 1px solid #12161D;
+}
+.home {
+  color: var(--aluminum); text-decoration: none; font-size: 12px;
+  min-height: 36px; display: inline-flex; align-items: center; padding: 0 6px;
+}
+.home:hover { color: var(--whiteboard); }
+.top-title { display: flex; align-items: baseline; gap: 10px; }
+.top-title h1 { margin: 0; font-size: 16px; font-weight: 900; }
+.top-title .px { color: var(--aluminum-dim); }
+.top-switch { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.top-switch .btn-machine { min-height: 36px; padding: 5px 12px; }
+@media (min-width: 961px) { .top-switch { display: none; } }
+
+/* 主工作区 */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 332px;
+  align-items: start;
+  gap: 24px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 24px 36px;
+}
+
+/* ================= 实体海报（本页最响亮元素） ================= */
+.poster-stage {
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* 顶部铝合金装订夹：保留红蓝成对灯条约束 */
+.poster-clamp {
+  width: 100%; max-width: 580px;
+  height: 28px;
+  background: linear-gradient(180deg, #3A4250, #252B36);
+  border: 1px solid #4F5768;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0,0,0,.45);
+}
+.poster-clamp::before, .poster-clamp::after {
+  content: ""; position: absolute; top: 5px; bottom: 5px; width: 3px;
+}
+.poster-clamp::before { left: 0; background: var(--red); box-shadow: var(--glow-red); }
+.poster-clamp::after  { right: 0; background: var(--blue); box-shadow: var(--glow-blue); }
+.poster-clamp .clamp-label {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--aluminum);
+}
+
+.poster {
+  width: 100%; max-width: 560px;
+  position: relative; overflow: hidden;
+  padding: 26px 28px 24px;
+  box-shadow: 0 22px 48px rgba(0,0,0,.6);
+}
+
+/* 喜报材质：中国红宣卡纸 + 网点 + 烫金框 */
+.poster.mode-good {
+  background:
+    radial-gradient(rgba(233,179,65,.11) 1px, transparent 1px),
+    linear-gradient(180deg, #8B1B23 0%, #71131A 68%, #5D0E14 100%);
+  background-size: 10px 10px, 100% 100%;
+  color: #F7EFE2;
+  border: 2px solid #C9942C;
+}
+.poster-frame {
+  position: relative;
+  padding: 20px 20px 18px;
+}
+.poster.mode-good .poster-frame {
+  border: 2px solid #E9B341;
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(233,179,65,.42);
+}
+
+/* 悲报材质：黑白灰停摆通告纸 + 焦黑烟渍 + 黑色电工胶布（绝不用红） */
+.poster.mode-bad {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(16,14,12,.58), rgba(71,66,63,.24) 38%, transparent 62%),
+    radial-gradient(circle at 12% 78%, rgba(22,20,18,.48), transparent 44%),
+    repeating-linear-gradient(180deg, rgba(0,0,0,.025) 0 2px, transparent 2px 6px),
+    #D8D8D2;
+  color: #1D222B;
+  border: 2px solid #595550;
+}
+.poster.mode-bad .poster-frame {
+  border: 2px solid #353330;
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(53,51,48,.32);
+}
+.poster .bad-tape { display: none; }
+.poster.mode-bad .bad-tape { display: block; }
+.poster .bad-tape.t1 { top: 8px; left: 4px; transform: rotate(-22deg); width: 68px; }
+.poster .bad-tape.t2 { top: 10px; right: 4px; transform: rotate(20deg); width: 68px; }
+.poster .bad-tape.t3 { bottom: 132px; right: 12px; transform: rotate(-10deg); width: 64px; }
+
+/* 海报页眉与仪式大标题 */
+.poster-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+.poster.mode-bad .poster-top { border-bottom-color: rgba(29,34,43,.22); }
+.poster-team { display: flex; align-items: center; gap: 10px; }
+.poster-team canvas { width: 32px; height: 36px; }
+.poster-team b { display: block; font-size: 16px; font-weight: 900; }
+.poster-team .px { opacity: .82; }
+.poster-seal {
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--f-serif); font-weight: 900; font-size: 13px; line-height: 1.15;
+  transform: rotate(-8deg);
+}
+.poster.mode-good .poster-seal {
+  border: 2px solid #E9B341; color: #F5CE6B; background: rgba(65,8,12,.45);
+}
+.poster.mode-bad .poster-seal {
+  border: 2px solid #3D3A36; color: #2D2B28; background: rgba(110,104,98,.18);
+}
+
+.poster-hero {
+  text-align: center; padding: 16px 0 14px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+.poster.mode-bad .poster-hero { border-bottom-color: rgba(29,34,43,.22); }
+.poster-hero .masthead {
+  margin: 0; font-family: var(--f-serif); font-weight: 900;
+  font-size: 54px; line-height: 1.05; letter-spacing: .24em; padding-left: .24em;
+}
+.poster.mode-good .masthead {
+  color: #F4C95D;
+  text-shadow: 0 3px 0 #470A0F;
+}
+.poster.mode-bad .masthead {
+  color: #1D222B;
+  text-shadow: 0 2px 0 rgba(255,255,255,.4);
+}
+.poster-hero .rank-line {
+  margin: 10px 0 4px; font-family: var(--f-serif); font-weight: 900;
+  font-size: 28px; line-height: 1.25;
+}
+.poster.mode-good .rank-line { color: #FFF8EC; }
+.poster.mode-bad .rank-line { color: #2E2B28; }
+.poster-hero .rank-sub {
+  margin: 0; font-size: 13px; opacity: .88;
+}
+
+/* 八项像素统计 */
+.poster-sec-title {
+  margin: 14px 0 8px;
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-size: 13px; font-weight: 900;
+}
+.poster-sec-title .px { opacity: .78; }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+}
+.stat-cell {
+  padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.poster.mode-good .stat-cell {
+  background: rgba(34, 6, 9, .32); border: 1px solid rgba(233,179,65,.34);
+}
+.poster.mode-bad .stat-cell {
+  background: rgba(255,255,255,.38); border: 1px solid rgba(45,43,40,.28);
+}
+.stat-cell .k { font-size: 11.5px; opacity: .82; }
+.stat-cell .v {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  line-height: 1.35;
+}
+.poster.mode-good .stat-cell .v { color: #FCE6B0; }
+.poster.mode-good .stat-cell .v.gold-val { font-size: 24px; color: var(--gold); line-height: 1.05; }
+.poster.mode-bad .stat-cell .v { color: #1D222B; }
+.poster.mode-bad .stat-cell .v.gold-val { font-size: 24px; color: #4A443E; line-height: 1.05; }
+
+/* 名场面列表 */
+.poster-moments { display: flex; flex-direction: column; gap: 6px; }
+.pm-item {
+  padding: 7px 10px; font-size: 13px; line-height: 1.5;
+}
+.poster.mode-good .pm-item {
+  background: rgba(34, 6, 9, .24); border-left: 3px solid #E9B341;
+}
+.poster.mode-bad .pm-item {
+  background: rgba(65,61,57,.12); border-left: 3px solid #353330;
+}
+.pm-item b { display: block; font-size: 13.5px; margin-bottom: 1px; }
+
+/* 毒舌年度颁奖评语 */
+.award-box {
+  margin-top: 12px; padding: 11px 13px;
+}
+.poster.mode-good .award-box {
+  background: rgba(233,179,65,.12); border: 1px solid #E9B341;
+}
+.poster.mode-bad .award-box {
+  background: rgba(29,34,43,.08); border: 1px dashed #3D3A36;
+}
+.award-box .award-name {
+  font-family: var(--f-serif); font-weight: 900; font-size: 16px; margin-bottom: 4px;
+}
+.poster.mode-good .award-name { color: #F5CE6B; }
+.award-box p { margin: 0; font-size: 13px; line-height: 1.6; opacity: .94; }
+
+/* 退役老车入库 + 像素二维码 */
+.poster-bottom {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+}
+.poster.mode-bad .poster-bottom { border-top-color: rgba(29,34,43,.22); }
+.legacy-car {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px;
+}
+.poster.mode-good .legacy-car { background: rgba(20, 24, 32, .45); border: 1px solid rgba(233,179,65,.38); }
+.poster.mode-bad .legacy-car { background: rgba(29, 34, 43, .1); border: 1px solid rgba(29,34,43,.28); }
+.legacy-car canvas { width: 96px; height: 64px; flex: none; }
+.legacy-car b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+.legacy-car span { display: block; font-size: 12px; opacity: .88; line-height: 1.4; }
+.legacy-car .bonus {
+  margin-top: 4px; font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+}
+.poster.mode-good .legacy-car .bonus { color: var(--gold); }
+
+.qr-block {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+#qrCanvas { width: 64px; height: 64px; background: #EEF0EC; padding: 3px; flex: none; }
+.qr-block .qr-cap { display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.qr-block span { font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; opacity: .85; }
+.qr-block small { display: none; font-size: 12px; opacity: .78; }
+
+.poster-footnote {
+  margin-top: 12px; text-align: center; font-size: 11.5px; opacity: .75;
+}
+
+/* 右侧控制台 */
+.side-controls {
+  position: sticky; top: 76px;
+  padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.side-controls.plate.lit::before, .side-controls.plate.lit::after { top: 20px; height: 34px; width: 3px; }
+.ctrl-sec h2 { margin: 0 0 6px; font-size: 14px; font-weight: 900; }
+.ctrl-sec p { margin: 0 0 8px; font-size: 12.5px; color: var(--aluminum); line-height: 1.5; }
+.mode-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mode-btns .btn-machine { min-height: 40px; padding: 7px 10px; }
+
+.mini-swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini-sw {
+  width: 34px; height: 34px; border: 2px solid #39404D; cursor: pointer; padding: 0;
+}
+.mini-sw[aria-checked="true"] { border-color: var(--whiteboard); }
+
+.export-actions { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; border-top: 1px solid #39404D; }
+.btn-save-img {
+  font-family: var(--f-sans); font-size: 15px; font-weight: 900;
+  background: var(--whiteboard); color: var(--ink);
+  border: 1px solid var(--whiteboard); border-bottom: 3px solid #9FA6A0;
+  min-height: 44px; padding: 10px 16px; cursor: pointer; border-radius: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-save-img:active { transform: translateY(2px); border-bottom-width: 1px; }
+.btn-again {
+  min-height: 42px; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+.toast {
+  position: fixed; left: 50%; top: 68px; transform: translateX(-50%);
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  background: var(--whiteboard); color: var(--ink); padding: 7px 14px; z-index: 30;
+  box-shadow: 0 2px 0 rgba(0,0,0,.45);
+}
+
+/* 手机端重排 */
+@media (max-width: 960px) {
+  html, body.report-page { overflow-x: hidden; }
+  body.report-page { display: flex; flex-direction: column; }
+  .topbar { padding: 6px 10px; gap: 8px; min-height: 52px; }
+  .home { min-height: 40px; min-width: 40px; justify-content: center; }
+  .top-title h1 { font-size: 15px; }
+  .top-title .px { display: none; }
+  .top-switch .btn-machine { min-height: 40px; padding: 6px 10px; }
+
+  .workspace {
+    display: flex; flex-direction: column;
+    padding: 12px 10px 24px; gap: 14px;
+  }
+  .poster-stage { width: 100%; overflow: hidden; }
+  .poster { padding: 16px 12px 14px; }
+  .poster-frame { padding: 14px 12px; }
+  .poster-hero .masthead { font-size: 42px; }
+  .poster-hero .rank-line { font-size: 22px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .poster-bottom { grid-template-columns: 1fr; }
+  .qr-block { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 4px 2px 0; }
+  .qr-block .qr-cap { text-align: left; }
+  .qr-block small { display: block; }
+
+  .side-controls {
+    position: relative; top: auto; width: 100%; padding: 14px;
+  }
+  .mini-sw { width: 40px; height: 40px; }
+  .mode-btns .btn-machine, .btn-save-img, .btn-again { min-height: 44px; }
+}
+#posterSeal {white-space:pre-line;} #archiveActions {scroll-margin-top:70px;}
+.side-controls .pm-item {padding:4px 0;} .side-controls .pm-item b{margin:0;}
+.top-switch {margin-left:auto;display:flex;} .top-switch a {display:inline-flex;align-items:center;text-decoration:none;}
+@media (min-width:961px) { .top-switch a {display:none;} }
+.topbar {min-width:0;} .ctrl-sec summary {cursor:pointer;font-weight:700;} #btnRetire:disabled {opacity:.65;}
+@media (max-width:420px) { .legacy-car {padding:6px;gap:5px;} .legacy-car canvas {width:70px;height:47px;} }
+</style>
+</head>
+<body class="report-page">
+
+<header class="topbar plate">
+  <a class="home" href="index.html">目录</a>
+  <div class="top-title">
+    <h1>赛季总结战报</h1>
+    <span class="px" id="headerSeason"></span>
+  </div>
+  <div class="top-switch"><a class="btn-machine" href="#archiveActions">战报操作</a></div>
+</header>
+
+<main class="workspace">
+  <section class="poster-stage" aria-label="战报海报">
+    <div class="poster-clamp">
+      <span class="clamp-label" id="clampLeft">炼钢厂 战报封签</span>
+      <span class="clamp-label" id="clampRight">2027 赛季</span>
+    </div>
+    <article class="poster mode-good" id="posterCard">
+      <div class="tape bad-tape t1"></div>
+      <div class="tape bad-tape t2"></div>
+      <div class="tape bad-tape t3"></div>
+      <div class="poster-frame">
+        <div class="poster-top">
+          <div class="poster-team">
+            <canvas id="posterBadge" class="pixel" aria-hidden="true"></canvas>
+            <div>
+              <b id="posterTeamName">炼钢厂</b>
+              <span class="px" id="posterSeason">2027 赛季</span>
+            </div>
+          </div>
+          <div class="poster-seal" id="posterSeal">入围<br>春茧</div>
+        </div>
+
+        <div class="poster-hero">
+          <h2 class="masthead" id="masthead">喜报</h2>
+          <div class="rank-line" id="rankLine"></div>
+          <p class="rank-sub" id="rankSub"></p>
+        </div>
+
+        <div class="poster-sec-title">
+          <span>赛季账本</span>
+          <span class="px">年度硬核统计</span>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="poster-sec-title">
+          <span>年度名场面</span>
+          <span class="px" id="momentCountLabel">战地纪实</span>
+        </div>
+        <div class="poster-moments" id="posterMoments"></div>
+
+        <div class="award-box">
+          <div class="award-name" id="awardName"></div>
+          <p id="awardQuote"></p>
+        </div>
+
+        <div class="poster-bottom">
+          <div class="legacy-car">
+            <canvas id="legacyRobot" class="pixel" aria-label="退役老车像素图"></canvas>
+            <div>
+              <b id="carName"></b>
+              <span id="carDesc"></span>
+              <span class="bonus" id="carBonus"></span>
+            </div>
+          </div>
+          <div class="qr-block">
+            <canvas id="qrCanvas" class="pixel" aria-label="本届战报的像素档案标记"></canvas>
+            <div class="qr-cap">
+              <span>档案码</span>
+              <small id="qrSub">2027 赛季战报归档凭证</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster-footnote">同人游戏《重生之我有一支RM队伍》，非官方赛事物料</div>
+      </div>
+    </article>
+  </section>
+
+  <aside id="archiveActions" class="side-controls plate lit" aria-label="赛季归档">
+    <div class="ctrl-sec"><h2>本届赛事历程</h2><div id="matchHistory"></div></div>
+    <div class="ctrl-sec"><h2>新解锁成就</h2><p id="newAchievements"></p></div>
+    <div class="ctrl-sec"><h2>退役车库</h2><p id="garageStatus" role="status"></p><button type="button" class="btn-machine btn-again" id="btnRetire">确认老车入库</button></div>
+    <details class="ctrl-sec"><summary>历届成绩</summary><div id="hallHistory"></div></details>
+    <div class="export-actions">
+      <button type="button" class="btn-save-img" id="btnSaveImg">
+        <span class="lightbars"></span>
+        <span>保存战报</span>
+      </button>
+      <a class="btn-machine btn-again" href="setup.html">再来一届</a>
+      <a class="btn-machine btn-again" href="index.html">返回主界面</a>
+    </div>
+  </aside>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pages/report.js"></script>
+</body>
+</html>

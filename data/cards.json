@@ -1,0 +1,383 @@
+[
+  {
+    "id": "openSrc",
+    "kind": "tech",
+    "cost": 1,
+    "title": "开源框架备份方案",
+    "art": "code",
+    "artNote": "仓库留档",
+    "desc": "拿出上次过验的版本，现场回滚。",
+    "starter": true,
+    "persuade": 4,
+    "shield": 6
+  },
+  {
+    "id": "benchDemo",
+    "kind": "tech",
+    "cost": 1,
+    "title": "桌面空载上电演示",
+    "art": "chassis",
+    "artNote": "空载测试",
+    "desc": "说服 +7，测试台占满桌子，已有护盾清零。",
+    "starter": true,
+    "persuade": 7,
+    "clearShield": true
+  },
+  {
+    "id": "pptCake",
+    "kind": "tech",
+    "cost": 1,
+    "title": "PPT 极致画大饼",
+    "art": "code",
+    "artNote": "排期到凌晨",
+    "desc": "说服 +10，下回合少 1 点精力补材料。",
+    "starter": true,
+    "persuade": 10,
+    "nextEnergyCost": 1
+  },
+  {
+    "id": "liveTest",
+    "kind": "tech",
+    "cost": 1,
+    "title": "现场实车联调演示",
+    "art": "chassis",
+    "artNote": "通电即验",
+    "desc": "主攻进度达 55% 则说服 +11，否则车冒烟，说服 −4、心态 −5。",
+    "requires": {
+      "route": "infantry",
+      "pct": 35
+    },
+    "persuade": 11,
+    "failure": {
+      "focusBelow": 55,
+      "persuade": -4,
+      "sanity": 5
+    },
+    "priority": 6
+  },
+  {
+    "id": "swerveRun",
+    "kind": "tech",
+    "cost": 1,
+    "title": "舵轮底盘高速过弯",
+    "art": "chassis",
+    "artNote": "舵轮跑图",
+    "desc": "播放实车连续过弯录像，说服 +9，护盾 +3。",
+    "requires": {
+      "route": "infantry",
+      "pct": 75
+    },
+    "persuade": 9,
+    "shield": 3,
+    "priority": 10
+  },
+  {
+    "id": "heroLob",
+    "kind": "tech",
+    "cost": 2,
+    "title": "42mm 英雄吊射视频",
+    "art": "hero",
+    "artNote": "全程一镜到底",
+    "desc": "说服 +15，弃牌堆塞入一张「6020 焦糊余味」。",
+    "requires": {
+      "route": "hero",
+      "pct": 35
+    },
+    "persuade": 15,
+    "addCurse": "scorch6020",
+    "priority": 8
+  },
+  {
+    "id": "aimCurve",
+    "kind": "tech",
+    "cost": 1,
+    "title": "自瞄滤波命中率曲线",
+    "art": "curve",
+    "artNote": "采样原始数据",
+    "desc": "说服 +7，抽 1 张。视觉进度低于 40% 时说服仅 +3。",
+    "requires": {
+      "route": "vision",
+      "pct": 35
+    },
+    "persuade": 7,
+    "draw": 1,
+    "lowProgress": {
+      "route": "vision",
+      "below": 40,
+      "persuade": 3
+    },
+    "priority": 7
+  },
+  {
+    "id": "sentryAuto",
+    "kind": "tech",
+    "cost": 2,
+    "title": "哨兵全自主巡航录像",
+    "art": "sentry",
+    "artNote": "无人工接管",
+    "desc": "说服 +13，护盾 +5。",
+    "requires": {
+      "route": "vision",
+      "pct": 75
+    },
+    "persuade": 13,
+    "shield": 5,
+    "priority": 10
+  },
+  {
+    "id": "capBoost",
+    "kind": "tech",
+    "cost": 1,
+    "title": "超级电容功率曲线",
+    "art": "curve",
+    "artNote": "峰值功率复核",
+    "desc": "精力 +1，说服 +5，过载警报使心态 −2。",
+    "requires": {
+      "route": "supercap",
+      "pct": 35
+    },
+    "persuade": 5,
+    "energy": 1,
+    "sanity": 2,
+    "priority": 7
+  },
+  {
+    "id": "grinderFix",
+    "kind": "tech",
+    "cost": 1,
+    "title": "检录口角磨机削铝",
+    "art": "chassis",
+    "artNote": "备件箱第三层",
+    "desc": "清掉手中一张机械尺寸违规，说服 +9。账本记一次角磨机，机械评分 −4。",
+    "encounter": "inspect",
+    "persuade": 9,
+    "grind": true,
+    "priority": 20
+  },
+  {
+    "id": "jlc",
+    "kind": "budget",
+    "cost": 1,
+    "title": "嘉立创免费打样比价",
+    "art": "invoice",
+    "artNote": "样板采购记录",
+    "desc": "说服 +5，护盾 +4，抽 1 张。",
+    "starter": true,
+    "persuade": 5,
+    "shield": 4,
+    "draw": 1,
+    "priority": 4
+  },
+  {
+    "id": "quotes",
+    "kind": "budget",
+    "cost": 1,
+    "title": "三家电商盖章比价单",
+    "art": "invoice",
+    "artNote": "三份报价原件",
+    "desc": "说服 +6，护盾 +5。审查冻结期间无法提交。",
+    "starter": true,
+    "persuade": 6,
+    "shield": 5,
+    "priority": 3
+  },
+  {
+    "id": "reuse",
+    "kind": "budget",
+    "cost": 0,
+    "title": "退役老车拆机清单",
+    "art": "reuse",
+    "artNote": "去年留下的底盘",
+    "desc": "护盾 +6，说服 +4，下张技术牌的说服 −3。",
+    "requires": {
+      "inherit": true
+    },
+    "persuade": 4,
+    "shield": 6,
+    "nextTechPenalty": 3,
+    "priority": 6
+  },
+  {
+    "id": "cashAdvance",
+    "kind": "budget",
+    "cost": 0,
+    "title": "老登生活费急垫",
+    "art": "oldeng",
+    "artNote": "实付 ¥800",
+    "desc": "自由资金立即 −800，抽 2 张，护盾 +7，弃牌堆塞入「垫付欠账」。",
+    "starter": true,
+    "cash": 800,
+    "draw": 2,
+    "shield": 7,
+    "addCurse": "debt",
+    "priority": 4
+  },
+  {
+    "id": "djiDisc",
+    "kind": "honor",
+    "cost": 0,
+    "title": "大疆教育折扣证明",
+    "art": "badge",
+    "artNote": "规则测评 96 分",
+    "desc": "解除本回合经费冻结，说服 +8，抽 1 张。打出后本场移除。",
+    "requires": {
+      "discount": true
+    },
+    "persuade": 8,
+    "draw": 1,
+    "unfreeze": true,
+    "exhaust": true,
+    "priority": 11
+  },
+  {
+    "id": "oath",
+    "kind": "honor",
+    "cost": 1,
+    "title": "立军令状：必进春茧",
+    "art": "badge",
+    "artNote": "签字留档",
+    "desc": "说服 +13，弃牌堆塞入「KPI 反噬」，本回合随后无法再加护盾。",
+    "starter": true,
+    "persuade": 13,
+    "addCurse": "kpiBurden",
+    "blockShield": true,
+    "priority": 5
+  },
+  {
+    "id": "advisor",
+    "kind": "relation",
+    "cost": 1,
+    "title": "指导老师打圆场",
+    "art": "advisor",
+    "artNote": "老师接过话筒",
+    "desc": "护盾 +5，本回合压力 −3。学校关系达到 5 则压力 −6。",
+    "starter": true,
+    "shield": 5,
+    "weaken": 3,
+    "schoolWeaken": 6,
+    "priority": 6
+  },
+  {
+    "id": "performDeal",
+    "kind": "relation",
+    "cost": 0,
+    "title": "承诺校庆科技节表演赛",
+    "art": "oldeng",
+    "artNote": "下月校庆排期",
+    "desc": "精力 +1，说服 +7，护盾 +5。战后全组降效 25% 持续 1.5 个月。本场移除。",
+    "starter": true,
+    "persuade": 7,
+    "shield": 5,
+    "energy": 1,
+    "perform": true,
+    "exhaust": true,
+    "priority": 5
+  },
+  {
+    "id": "glue",
+    "kind": "curse",
+    "cost": 1,
+    "title": "热熔胶接线",
+    "art": "tape",
+    "artNote": "接头已经发软",
+    "desc": "留到回合末，心态 −5、进度 −3。",
+    "exhaust": true,
+    "endDmg": 5,
+    "endLoss": 3
+  },
+  {
+    "id": "debt",
+    "kind": "curse",
+    "cost": 1,
+    "title": "垫付欠账",
+    "art": "invoice",
+    "artNote": "实付 ¥500",
+    "desc": "花 1 精力和 ¥500 清账。留到回合末，心态 −4。",
+    "exhaust": true,
+    "endDmg": 4,
+    "cash": 500
+  },
+  {
+    "id": "legacy",
+    "kind": "curse",
+    "cost": null,
+    "title": "祖传代码没注释",
+    "art": "code",
+    "artNote": "删这行车就不动",
+    "desc": "滞留时首张技术牌费用 +1。回合末心态 −3，随手牌弃置。",
+    "endDmg": 3,
+    "techTax": 1
+  },
+  {
+    "id": "scorch6020",
+    "kind": "curse",
+    "cost": 1,
+    "title": "6020 焦糊余味",
+    "art": "tape",
+    "artNote": "空气里有点糊",
+    "desc": "在手中时，所有技术牌说服 −3。回合末心态 −3。",
+    "exhaust": true,
+    "endDmg": 3,
+    "techPenalty": 3
+  },
+  {
+    "id": "invoiceErr",
+    "kind": "curse",
+    "cost": 1,
+    "title": "发票类目驳回",
+    "art": "invoice",
+    "artNote": "抬头与类目不符",
+    "desc": "在手中时，所有牌的护盾失效。回合末心态 −4。",
+    "exhaust": true,
+    "endDmg": 4,
+    "noShield": true
+  },
+  {
+    "id": "overLimit",
+    "kind": "curse",
+    "cost": 1,
+    "title": "超电超限 / 尺寸超标",
+    "art": "tape",
+    "artNote": "检录单退件",
+    "desc": "留到回合末，心态 −6、审查进度 −4。",
+    "exhaust": true,
+    "endDmg": 6,
+    "endLoss": 4
+  },
+  {
+    "id": "kpiBurden",
+    "kind": "curse",
+    "cost": 1,
+    "title": "KPI 反噬",
+    "art": "tape",
+    "artNote": "军令状附加条款",
+    "desc": "抽到时挤占一张抽牌名额，在手时手牌上限 −1。回合末心态 −5。",
+    "exhaust": true,
+    "endDmg": 5,
+    "handPenalty": 1
+  },
+  {
+    "id": "strain",
+    "kind": "curse",
+    "cost": 1,
+    "title": "队员情绪濒临崩溃",
+    "art": "tape",
+    "artNote": "过热",
+    "desc": "在手时获取的护盾减少 3，回合末心态 −4。",
+    "shieldTax": 3,
+    "endDmg": 4,
+    "exhaust": true
+  },
+  {
+    "id": "arrears",
+    "kind": "curse",
+    "cost": 1,
+    "title": "跨季积压白条",
+    "art": "invoice",
+    "artNote": "旧账",
+    "desc": "旧报销积压，回合末心态 −4、进度 −2。",
+    "endDmg": 4,
+    "endLoss": 2,
+    "exhaust": true
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "first_cocoon",
+    "name": "春茧朝圣者",
+    "desc": "首次打进深圳春茧全国总决赛。"
+  },
+  {
+    "id": "national_champ",
+    "name": "钢铁洪流总冠军",
+    "desc": "夺得全国总冠军。"
+  },
+  {
+    "id": "revival_miracle",
+    "name": "复活赛战神",
+    "desc": "从复活赛杀进全国赛。"
+  },
+  {
+    "id": "seal_survivor",
+    "name": "封条下的倔强",
+    "desc": "B 区被封期间晋级全国赛。"
+  },
+  {
+    "id": "6020_grave",
+    "name": "6020 衣冠冢",
+    "desc": "一季烧毁至少 2 个 GM6020。"
+  },
+  {
+    "id": "noodle_chef",
+    "name": "实验室炒面大厨",
+    "desc": "一季 3D 打印机炒面至少 7 盘。"
+  },
+  {
+    "id": "tape_engineer",
+    "name": "热熔胶首席工程师",
+    "desc": "带着至少 4 张诅咒牌赢下钱院长答辩。"
+  },
+  {
+    "id": "squeezing_oldeng",
+    "name": "把老登彻底榨干",
+    "desc": "一季向阿飞化缘 15 次。"
+  },
+  {
+    "id": "rule_96",
+    "name": "官方规则活字典",
+    "desc": "规则测评取得 96 分，拿到大疆教育折扣。"
+  },
+  {
+    "id": "grinder_hero",
+    "name": "检录口角磨机战神",
+    "desc": "一季至少两次用角磨机抢修。"
+  },
+  {
+    "id": "no_curse_clean",
+    "name": "代码洁癖强迫症",
+    "desc": "零诅咒进入并赢得钱院长答辩。"
+  },
+  {
+    "id": "bankrupt_end",
+    "name": "淘宝购物车清算",
+    "desc": "经费破产，提前封车。"
+  },
+  {
+    "id": "all_quit_end",
+    "name": "只剩队长一人",
+    "desc": "在队人数跌至三人或以下。"
+  },
+  {
+    "id": "fail_qual_end",
+    "name": "胶带没粘住",
+    "desc": "完整形态视频考核落选。"
+  },
+  {
+    "id": "one_round_tour",
+    "name": "区域赛公费旅游",
+    "desc": "止步区域赛首轮。"
+  },
+  {
+    "id": "penny_pincher",
+    "name": "钞能力梭哈怪",
+    "desc": "开局至少一条路线拨款达到梭哈档，最后打进全国赛。"
+  },
+  {
+    "id": "salvager",
+    "name": "拆车救了主力",
+    "desc": "停项拆解后通过完整形态考核。"
+  },
+  {
+    "id": "relief",
+    "name": "借来的组员",
+    "desc": "借调一名队员支援缺编组。"
+  },
+  {
+    "id": "rush_order",
+    "name": "赛前最后一单",
+    "desc": "在 ×1.90 的行情下付过加急采购款。"
+  },
+  {
+    "id": "core_three",
+    "name": "三线出征",
+    "desc": "放弃至少三条路线仍打进全国赛。"
+  }
+]

@@ -1,0 +1,2490 @@
+[
+  {
+    "id": "recruit",
+    "phase": "forced",
+    "squad": "ops",
+    "title": "百团大战招新",
+    "body": "摊位前排了两队人，训练台只有这么多。九月这批新人怎么带？",
+    "choices": [
+      {
+        "label": "开三班轮训，45 人都收",
+        "effects": [
+          {
+            "op": "recruit",
+            "amount": 45
+          },
+          {
+            "op": "eff",
+            "target": "all",
+            "amount": -3
+          },
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "用拆装考核精选 18 人",
+        "effects": [
+          {
+            "op": "recruit",
+            "amount": 18
+          },
+          {
+            "op": "eff",
+            "target": "mech",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "每组收一名学徒",
+        "effects": [
+          {
+            "op": "recruit",
+            "amount": 5
+          },
+          {
+            "op": "eff",
+            "target": "all",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exam",
+    "phase": "forced",
+    "squad": "ops",
+    "title": "官方规则测评",
+    "body": "教育折扣要考到 96 分。周末还有两台车约了联调。",
+    "choices": [
+      {
+        "label": "腾出一周，带全队刷题",
+        "effects": [
+          {
+            "op": "slow",
+            "months": 0.25,
+            "amount": -100,
+            "label": "规则刷题",
+            "breach": "exam"
+          },
+          {
+            "op": "exam",
+            "guaranteed": true
+          }
+        ]
+      },
+      {
+        "label": "照常联调，靠平时积累裸考",
+        "effects": [
+          {
+            "op": "exam",
+            "guaranteed": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "final_exam",
+    "phase": "forced",
+    "squad": "cv",
+    "title": "高数、模电同时拉响预警",
+    "body": "老师刚发补考名单，几位组长明早还要交实验报告。",
+    "choices": [
+      {
+        "label": "放人复习，联调顺延",
+        "effects": [
+          {
+            "op": "risk",
+            "target": "all",
+            "amount": -28
+          },
+          {
+            "op": "slow",
+            "months": 0.15,
+            "amount": -100,
+            "label": "期末复习",
+            "breach": "school"
+          }
+        ]
+      },
+      {
+        "label": "保留值班组，补贴晚餐",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -500
+          },
+          {
+            "op": "risk",
+            "target": "all",
+            "amount": -12
+          }
+        ]
+      },
+      {
+        "label": "测试照常排到零点",
+        "effects": [
+          {
+            "op": "risk",
+            "target": "all",
+            "amount": 25
+          },
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 3
+          },
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": 5,
+            "kind": "night"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "departures",
+    "phase": "forced",
+    "squad": "ops",
+    "title": "训练群突然少了几个人",
+    "body": "期末成绩出来，大一同学在群里问怎么交还门禁卡。",
+    "choices": [
+      {
+        "label": "补课和训练错开，组长带着复盘",
+        "effects": [
+          {
+            "op": "slow",
+            "months": 0.12,
+            "amount": -100,
+            "label": "新生补课",
+            "breach": "school"
+          },
+          {
+            "op": "risk",
+            "target": "all",
+            "amount": -12
+          }
+        ]
+      },
+      {
+        "label": "开放退出，让愿意留下的人轮班",
+        "effects": [
+          {
+            "op": "attrition"
+          },
+          {
+            "op": "eff",
+            "target": "all",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "期末也要全员签到，缺席按退队处理",
+        "effects": [
+          {
+            "op": "rollcall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "holiday",
+    "phase": "forced",
+    "squad": "ops",
+    "title": "寒假留校还是全员回家",
+    "body": "宿管在催假期名单。加工厂也快收假前最后一批订单了。",
+    "choices": [
+      {
+        "label": "拨留校补助，保住加工窗口",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -900
+          },
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": -6
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "收工回家，年后再约工厂",
+        "effects": [
+          {
+            "op": "slow",
+            "months": 0.3,
+            "amount": -100,
+            "label": "寒假外发停工",
+            "breach": "school"
+          },
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": -12
+          }
+        ]
+      },
+      {
+        "label": "号召用爱发电，照常留校",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "all",
+            "amount": -5
+          },
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": 7
+          },
+          {
+            "op": "quit",
+            "amount": 2
+          },
+          {
+            "op": "pushWork"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "overheat",
+    "phase": "forced",
+    "squad": "hw",
+    "title": "组长高温炸锅",
+    "body": "连续值班的人把工牌放在桌上，说今晚实在撑不住了。",
+    "choices": [
+      {
+        "label": "批夜宵和调休，让人先缓过来",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -400
+          },
+          {
+            "op": "coolCrisis"
+          }
+        ]
+      },
+      {
+        "label": "临时换人值班",
+        "effects": [
+          {
+            "op": "quit",
+            "amount": 2
+          },
+          {
+            "op": "coolCrisis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gm6020",
+    "phase": "any",
+    "squad": "hw",
+    "title": "6020 一响，黄金万两",
+    "body": "英雄云台一上电就冒烟，库房只剩一个空盒。",
+    "choices": [
+      {
+        "label": "下单原装 GM6020",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -1299,
+            "kind": "motor"
+          }
+        ]
+      },
+      {
+        "label": "拆下继承老车的云台",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": -6
+          },
+          {
+            "op": "salvage"
+          }
+        ],
+        "requires": "legacyMotor"
+      },
+      {
+        "label": "热熔胶稳住旧接口",
+        "effects": [
+          {
+            "op": "curse",
+            "id": "glue"
+          }
+        ]
+      }
+    ],
+    "onOpen": [
+      {
+        "op": "ledger",
+        "target": "burned6020",
+        "amount": 1
+      }
+    ],
+    "sound": "spark6020"
+  },
+  {
+    "id": "spaghetti",
+    "phase": "any",
+    "squad": "mech",
+    "title": "打印机通宵炒面",
+    "body": "打开机罩时热床上已经堆了四盘塑料丝，减速箱外壳纹丝不动。",
+    "choices": [
+      {
+        "label": "重新调平，今晚重打",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "借隔壁的拓竹，备两份耗材",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -260,
+            "kind": "print"
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": -3
+          }
+        ]
+      },
+      {
+        "label": "扎带先上场",
+        "effects": [
+          {
+            "op": "curse",
+            "id": "glue"
+          }
+        ]
+      }
+    ],
+    "onOpen": [
+      {
+        "op": "ledger",
+        "target": "spaghettiCount",
+        "amount": 4
+      }
+    ],
+    "kind": "print"
+  },
+  {
+    "id": "joint",
+    "phase": "any",
+    "squad": "ctrl",
+    "title": "三组薛定谔的联调",
+    "body": "机械、电控、视觉都说单测正常。合起来按开关，车一动不动。",
+    "choices": [
+      {
+        "label": "从 CAN 线开始一段段查",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "ctrl",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "eff",
+            "target": "ctrl",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "请三组吃烧烤，桌上画时序",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -460
+          },
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": -8
+          }
+        ]
+      },
+      {
+        "label": "先把启动延迟写死",
+        "effects": [
+          {
+            "op": "curse",
+            "id": "legacy"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "invoice",
+    "phase": "early",
+    "squad": "ops",
+    "title": "三家比价单被退回",
+    "body": "财务窗口把发票推了出来，报价单少盖了一个章。",
+    "choices": [
+      {
+        "label": "队长跑窗口补章",
+        "effects": [
+          {
+            "op": "slow",
+            "months": 0.1,
+            "amount": -100,
+            "label": "补齐三家比价单",
+            "breach": "invoice"
+          },
+          {
+            "op": "eff",
+            "target": "ops",
+            "amount": 3
+          },
+          {
+            "op": "cash",
+            "amount": -150,
+            "kind": "rejection"
+          }
+        ]
+      },
+      {
+        "label": "老登先垫一笔",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": 450
+          },
+          {
+            "op": "curse",
+            "id": "debt"
+          },
+          {
+            "op": "modifier",
+            "id": "audit_strict"
+          }
+        ]
+      }
+    ],
+    "onOpen": [
+      {
+        "op": "ledger",
+        "target": "reimburseRejected",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "heavy",
+    "phase": "mid",
+    "squad": "mech",
+    "title": "只轻量化了图纸的铝板怪",
+    "body": "模型里漂亮的镂空，一过秤还是沉得要命。",
+    "choices": [
+      {
+        "label": "现场角磨机削铝",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "grinderCount",
+            "amount": 1
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "换高力矩电机",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -1050,
+            "kind": "part"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glare",
+    "phase": "any",
+    "squad": "cv",
+    "title": "自瞄锁住了裁判的反光条",
+    "body": "实验室里很稳的识别，拉到露天场地就追着反光背心跑。",
+    "choices": [
+      {
+        "label": "换灯复测，补逆光样本",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "cv",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "先切手瞄，留一份故障录像",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": -3
+          },
+          {
+            "op": "temp",
+            "target": "cv",
+            "amount": -5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visit",
+    "phase": "early",
+    "squad": "ops",
+    "title": "领导明早来实验室",
+    "body": "副院长要看样车，入口还堆着十来个快递箱。",
+    "choices": [
+      {
+        "label": "停工整理半个月",
+        "effects": [
+          {
+            "op": "slow",
+            "months": 0.5,
+            "amount": -100,
+            "label": "迎检整理",
+            "breach": "school"
+          },
+          {
+            "op": "school",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "label": "请老师看真实进度",
+        "effects": [
+          {
+            "op": "modifier",
+            "id": "dean_angry"
+          },
+          {
+            "op": "school",
+            "amount": -1
+          },
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jlc_coupon",
+    "phase": "early",
+    "squad": "hw",
+    "title": "嘉立创神券今晚到期",
+    "body": "拼板还差一个接口，免费打样券还剩三个小时。",
+    "choices": [
+      {
+        "label": "改完丝印立即打样",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "按原排期，正常下单",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -180,
+            "kind": "order"
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smt_reverse",
+    "phase": "any",
+    "squad": "hw",
+    "title": "SMT 贴片焊反了",
+    "body": "新板上电，电流表刚跳了一下。连接器封装方向镜像了。",
+    "choices": [
+      {
+        "label": "返修台手工飞线",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "eff",
+            "target": "hw",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "整批重投并保留错板",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -500,
+            "kind": "board"
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "胶枪粘住转接件",
+        "effects": [
+          {
+            "op": "curse",
+            "id": "glue"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cap_fire",
+    "phase": "any",
+    "squad": "hw",
+    "title": "超级电容炸管起火",
+    "body": "电源已拉闸，值班老师要求补一份事故记录。",
+    "choices": [
+      {
+        "label": "更换功率板并完成复检",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -950,
+            "kind": "board"
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": -2
+          }
+        ]
+      },
+      {
+        "label": "封存事故工位，报学院备案",
+        "effects": [
+          {
+            "op": "seal"
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": -6
+          }
+        ]
+      }
+    ],
+    "sound": "spark6020"
+  },
+  {
+    "id": "ref_wire",
+    "phase": "sprint",
+    "squad": "ctrl",
+    "title": "裁判系统线束松了",
+    "body": "加速时裁判电源灯闪一下，车上报的数据就断半拍。",
+    "choices": [
+      {
+        "label": "整束更换并复测",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -310,
+            "kind": "part"
+          },
+          {
+            "op": "eff",
+            "target": "ctrl",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "热熔胶补牢插座",
+        "effects": [
+          {
+            "op": "curse",
+            "id": "glue"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "borrow",
+    "phase": "any",
+    "squad": "mech",
+    "title": "隔壁战队来借备件",
+    "body": "友队借走最后一只麦轮，愿意拿测试场两个时段换。",
+    "choices": [
+      {
+        "label": "借轮子换场地",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 4
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": -2
+          }
+        ]
+      },
+      {
+        "label": "一起下拼单，运费各半",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -190,
+            "kind": "order"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "encoder",
+    "phase": "any",
+    "squad": "ctrl",
+    "title": "编码器零点又飘了",
+    "body": "标定纸上的刻度和日志差了一小格。周末练车能复现。",
+    "choices": [
+      {
+        "label": "借工装从头标定",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "ctrl",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "退回前一版参数",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": -2
+          },
+          {
+            "op": "temp",
+            "target": "ctrl",
+            "amount": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cable",
+    "phase": "early",
+    "squad": "hw",
+    "title": "新生压的第一排端子",
+    "body": "拉力计轻轻一拽，四根线有两根掉出来。",
+    "choices": [
+      {
+        "label": "当场开压线小课",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "hw",
+            "amount": 6
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "采购成品线束",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -270,
+            "kind": "part"
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "driver",
+    "phase": "early",
+    "squad": "mech",
+    "title": "操作手没人抢晚上场地",
+    "body": "隔壁队今晚愿意借半场，操作手问能不能先练侧向绕桩。",
+    "choices": [
+      {
+        "label": "开一次实车训练",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "练模拟器，车留给研发",
+        "effects": [
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": -3
+          },
+          {
+            "op": "eff",
+            "target": "ctrl",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git",
+    "phase": "any",
+    "squad": "ctrl",
+    "title": "祖传仓库有一行别删",
+    "body": "代码边上一句注释写着「删了车就不动」，偏偏新板构建不过。",
+    "choices": [
+      {
+        "label": "建测试分支找出依赖",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "ctrl",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "eff",
+            "target": "ctrl",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "先锁回旧工具链",
+        "effects": [
+          {
+            "op": "curse",
+            "id": "legacy"
+          },
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "partner",
+    "phase": "early",
+    "squad": "ops",
+    "title": "赞助商想看真车视频",
+    "body": "对方愿意出一笔小额物资款，条件是下周交一条实拍片。",
+    "choices": [
+      {
+        "label": "接拍，记录这轮联调",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": 1800
+          },
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "ops",
+            "amount": 5,
+            "kind": "night"
+          }
+        ],
+        "unlocksEvent": {
+          "id": "sponsor_cut",
+          "earliest": 7.8
+        }
+      },
+      {
+        "label": "只接耗材试用",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": 650
+          },
+          {
+            "op": "temp",
+            "target": "ops",
+            "amount": -2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alumni",
+    "phase": "any",
+    "squad": "ops",
+    "title": "毕业群里多了一笔红包",
+    "body": "学长说要请喝奶茶，想听听这届把老车改成了什么样。",
+    "choices": [
+      {
+        "label": "组织线上返校日",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": 900
+          },
+          {
+            "op": "eff",
+            "target": "all",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "让学长帮新人读原理图",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "hw",
+            "amount": 6
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deadline",
+    "phase": "mid",
+    "squad": "ops",
+    "title": "快递柜卡在截单时间",
+    "body": "厂里的顺丰最后一趟已经在装车，机械还差一个文件。",
+    "choices": [
+      {
+        "label": "买加急，送件到车边",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -430,
+            "kind": "order"
+          },
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "等周一，工程图再审一次",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": -2
+          },
+          {
+            "op": "eff",
+            "target": "mech",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stock",
+    "phase": "any",
+    "squad": "ops",
+    "title": "料架只剩写着借条的袋子",
+    "body": "超电的分流电阻和英雄保险丝都空了。",
+    "choices": [
+      {
+        "label": "按缺料单补两个型号",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -480,
+            "kind": "part"
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 3
+          },
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "从报废板上拆",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pcb",
+    "phase": "mid",
+    "squad": "hw",
+    "title": "板厂来电问过孔",
+    "body": "工程师圈了一块焊盘，问这根电源走线能不能放宽。",
+    "choices": [
+      {
+        "label": "停下打样，重铺铜",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": -2
+          },
+          {
+            "op": "eff",
+            "target": "hw",
+            "amount": 6
+          }
+        ]
+      },
+      {
+        "label": "追加铜厚工艺",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -380,
+            "kind": "board"
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frames",
+    "phase": "any",
+    "squad": "cv",
+    "title": "回放丢了三帧",
+    "body": "瞄准日志跑得整齐，录屏上的灯条却是断断续续的。",
+    "choices": [
+      {
+        "label": "换同步触发线",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -220,
+            "kind": "part"
+          },
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "标记逐帧校准",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "cv",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "eff",
+            "target": "cv",
+            "amount": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bearing",
+    "phase": "any",
+    "squad": "mech",
+    "title": "舵轮仓轴承沙沙响",
+    "body": "赛道清完，左后轮一转还是响。拆下防尘盖发现进屑。",
+    "choices": [
+      {
+        "label": "换整套密封轴承",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -360,
+            "kind": "part"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "拆洗重装",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "eff",
+            "target": "mech",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "heater",
+    "phase": "winter",
+    "squad": "hw",
+    "title": "放假前最后一炉回流焊",
+    "body": "后天断电封楼，炉温曲线还差最后一次验证。",
+    "choices": [
+      {
+        "label": "约老师留一晚值班",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -300
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 6
+          }
+        ]
+      },
+      {
+        "label": "提前冷机收工",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": -2
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": -8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotel",
+    "phase": "sprint",
+    "squad": "ops",
+    "title": "比赛酒店先交订金",
+    "body": "离检录口近的房只剩两间，外地队都在抢。",
+    "choices": [
+      {
+        "label": "订近场，留时间校车",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -740
+          },
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": -5
+          }
+        ]
+      },
+      {
+        "label": "合订青旅，坐早班地铁",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -280
+          },
+          {
+            "op": "temp",
+            "target": "ops",
+            "amount": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noodle_batch",
+    "phase": "any",
+    "squad": "mech",
+    "title": "备件夜里又炒了三盘面",
+    "body": "喷嘴一碰翘边，第二层全缠到风扇上。",
+    "choices": [
+      {
+        "label": "重做首层与温控",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "mech",
+            "amount": 4
+          },
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 5,
+            "kind": "night"
+          }
+        ]
+      },
+      {
+        "label": "外发尼龙件",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -410,
+            "kind": "print"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 4
+          }
+        ]
+      }
+    ],
+    "onOpen": [
+      {
+        "op": "ledger",
+        "target": "spaghettiCount",
+        "amount": 3
+      }
+    ],
+    "kind": "print"
+  },
+  {
+    "id": "noodle_hero",
+    "phase": "any",
+    "squad": "mech",
+    "title": "弹仓样件整板拉丝",
+    "body": "三盘试件一盘都装不上，今晚的装配工位还空着。",
+    "choices": [
+      {
+        "label": "叫醒守机的队友重打",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "把旧件修到能装",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "grinderCount",
+            "amount": 1
+          },
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "onOpen": [
+      {
+        "op": "ledger",
+        "target": "spaghettiCount",
+        "amount": 3
+      }
+    ],
+    "kind": "print"
+  },
+  {
+    "id": "burn_again",
+    "phase": "mid",
+    "squad": "hw",
+    "title": "备用云台电机也有焦味",
+    "body": "测试台紧急断电，温度贴纸已经变了色。",
+    "choices": [
+      {
+        "label": "下单电机并测绕组",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -1299,
+            "kind": "motor"
+          },
+          {
+            "op": "eff",
+            "target": "hw",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "推迟一次带电联调",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": -5
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": -4
+          }
+        ]
+      }
+    ],
+    "onOpen": [
+      {
+        "op": "ledger",
+        "target": "burned6020",
+        "amount": 1
+      }
+    ],
+    "sound": "spark6020"
+  },
+  {
+    "id": "burn_trip",
+    "phase": "sprint",
+    "squad": "hw",
+    "title": "检修台上的第三声脆响",
+    "body": "高负载测下来电机外壳发烫，这颗 6020 也下班了。",
+    "choices": [
+      {
+        "label": "采购新电机",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -1299,
+            "kind": "motor"
+          }
+        ]
+      },
+      {
+        "label": "启用返修件拉低功率",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": -3
+          },
+          {
+            "op": "curse",
+            "id": "scorch6020"
+          }
+        ]
+      }
+    ],
+    "onOpen": [
+      {
+        "op": "ledger",
+        "target": "burned6020",
+        "amount": 1
+      }
+    ],
+    "sound": "spark6020"
+  },
+  {
+    "id": "budget_gap",
+    "phase": "any",
+    "squad": "ops",
+    "title": "外发厂在催下一张单",
+    "body": "有路线的专项已经见底，厂里问什么时候排下一批。",
+    "choices": [
+      {
+        "label": "做一份社团展示换赞助",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": 1200
+          },
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "ops",
+            "amount": 5,
+            "kind": "night"
+          }
+        ]
+      },
+      {
+        "label": "拆掉库存试制件换料",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "starved",
+            "amount": 4
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 5
+          }
+        ]
+      }
+    ],
+    "requires": "starved"
+  },
+  {
+    "id": "hot_air",
+    "phase": "any",
+    "squad": "hw",
+    "title": "热风台没关",
+    "body": "组员拿着测温枪跑过来，焊台附近的温度还在升。",
+    "choices": [
+      {
+        "label": "断电换班，今晚都回宿舍",
+        "effects": [
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": -10
+          },
+          {
+            "op": "slow",
+            "months": 0.08,
+            "amount": -100,
+            "label": "焊台降温",
+            "breach": "school"
+          }
+        ]
+      },
+      {
+        "label": "请人上门检查",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -390,
+            "kind": "order"
+          },
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": -12
+          }
+        ]
+      }
+    ],
+    "requires": "hot"
+  },
+  {
+    "id": "marshal",
+    "phase": "sprint",
+    "squad": "mech",
+    "title": "检录框里擦出一道白痕",
+    "body": "侧装甲伸出模板一点，检录老师让队伍先退到修车区。",
+    "choices": [
+      {
+        "label": "角磨机削薄护板",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "grinderCount",
+            "amount": 1
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "回去换备用支架",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -480,
+            "kind": "order"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "camera",
+    "phase": "sprint",
+    "squad": "cv",
+    "title": "场地图像整片过曝",
+    "body": "白天顶光下，训练集里的红蓝灯条全成了白点。",
+    "choices": [
+      {
+        "label": "借场再采一版数据",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "cv",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 6
+          }
+        ]
+      },
+      {
+        "label": "加滤光片和遮光罩",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -360,
+            "kind": "part"
+          },
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "packing",
+    "phase": "sprint",
+    "squad": "ops",
+    "title": "航空箱只差一个角",
+    "body": "车和备件都装进去了，但抽屉上锁会顶住天线。",
+    "choices": [
+      {
+        "label": "买缓冲棉订制内衬",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -290,
+            "kind": "order"
+          },
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": -4
+          }
+        ]
+      },
+      {
+        "label": "队内拆箱重排",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "ops",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "eff",
+            "target": "ops",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "canbus",
+    "phase": "any",
+    "squad": "ctrl",
+    "title": "CAN 总线的最后一颗电阻",
+    "body": "两只终端电阻都焊在一头，跑小圈没问题，急停就丢帧。",
+    "choices": [
+      {
+        "label": "示波器量完再收线",
+        "effects": [
+          {
+            "op": "ledger",
+            "target": "allNighters",
+            "amount": 1
+          },
+          {
+            "op": "temp",
+            "target": "ctrl",
+            "amount": 5,
+            "kind": "night"
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "更换带终端的线束",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -210,
+            "kind": "part"
+          },
+          {
+            "op": "eff",
+            "target": "ctrl",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arena",
+    "phase": "any",
+    "squad": "ops",
+    "title": "体育馆让出半块场地",
+    "body": "排球队临时调课。今晚九点半前，半块平地都能借给测试组。",
+    "choices": [
+      {
+        "label": "把整车拉出去联调",
+        "effects": [
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": 3
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 3
+          },
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "拍一次车组交接给新人看",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "all",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "supply",
+    "phase": "sprint",
+    "squad": "hw",
+    "title": "全网 M3508 与 C620 断货",
+    "body": "供应商只剩一套现货，正常交期排到下半月。",
+    "choices": [
+      {
+        "label": "买现货赶联调",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -790,
+            "kind": "part"
+          },
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "等下批到货",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cnc_queue",
+    "phase": "mid",
+    "squad": "mech",
+    "title": "加工厂把我们的单排到月底",
+    "body": "师傅发来排期，工程车的装配日正好撞上大单。",
+    "choices": [
+      {
+        "label": "付插队加急费",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -480,
+            "kind": "order"
+          },
+          {
+            "op": "progress",
+            "target": "engineer",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "借工位返修旧件",
+        "effects": [
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 5
+          },
+          {
+            "op": "progress",
+            "target": "engineer",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "air_only",
+    "phase": "sprint",
+    "squad": "ops",
+    "title": "陆运停收，只剩航空件",
+    "body": "赛前收车的截止时间比快递早了两天。",
+    "choices": [
+      {
+        "label": "拆分装箱发航空件",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -380,
+            "kind": "order"
+          }
+        ]
+      },
+      {
+        "label": "重新排装配日",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": -3
+          },
+          {
+            "op": "temp",
+            "target": "ops",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "borrow_wheel",
+    "phase": "early",
+    "squad": "mech",
+    "title": "友队还有一套周转轮",
+    "body": "对面愿意先借，条件是区域赛前把备件还回来。",
+    "choices": [
+      {
+        "label": "借到赛前再还",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 5
+          }
+        ],
+        "unlocksEvent": {
+          "id": "wheel_return",
+          "earliest": 7.1
+        }
+      },
+      {
+        "label": "继续用旧轮",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "mech",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wheel_return",
+    "phase": "chain",
+    "squad": "mech",
+    "title": "友队半夜催还借来的轮组",
+    "body": "对面明早整车出库，仓库里那套轮子今晚必须还。",
+    "choices": [
+      {
+        "label": "现买一套替上",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -510,
+            "kind": "part"
+          }
+        ]
+      },
+      {
+        "label": "拆下测试车的轮组",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": -6
+          }
+        ]
+      }
+    ],
+    "requiresFlag": "wheel_return"
+  },
+  {
+    "id": "rookie_board",
+    "phase": "mid",
+    "squad": "hw",
+    "title": "大一想独立负责主板",
+    "body": "新人刚交完第一版图纸，问能不能独立跟一次打样。",
+    "choices": [
+      {
+        "label": "让新人接手，组长跟评审",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "hw",
+            "amount": 2
+          }
+        ],
+        "unlocksEvent": {
+          "ids": [
+            "board_burn",
+            "board_green"
+          ],
+          "delay": 0.5
+        }
+      },
+      {
+        "label": "组长自己跟完",
+        "effects": [
+          {
+            "op": "temp",
+            "target": "hw",
+            "amount": 3
+          },
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "board_burn",
+    "phase": "chain",
+    "squad": "hw",
+    "title": "新生的电源板上电就断了",
+    "body": "上次交给新人的板子没过台架复测，备份版也要重新排。",
+    "choices": [
+      {
+        "label": "送回板厂返工",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -460,
+            "kind": "board"
+          }
+        ]
+      },
+      {
+        "label": "组长接手复盘",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": -3
+          },
+          {
+            "op": "eff",
+            "target": "hw",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "requiresFlag": "board_burn"
+  },
+  {
+    "id": "board_green",
+    "phase": "chain",
+    "squad": "hw",
+    "title": "新人独立画的板一次点亮",
+    "body": "新人把首轮测试全部跑完，还留下了交接笔记。",
+    "choices": [
+      {
+        "label": "新人负责后续验收",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "hw",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "先装到测试车",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "supercap",
+            "amount": 6
+          }
+        ]
+      }
+    ],
+    "requiresFlag": "board_green"
+  },
+  {
+    "id": "sponsor_cut",
+    "phase": "chain",
+    "squad": "ops",
+    "title": "赞助商来验收宣传片",
+    "body": "去年拿的赞助有验收条款，对方现在就要看成片。",
+    "choices": [
+      {
+        "label": "退还部分赞助",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -650,
+            "kind": "refund"
+          }
+        ]
+      },
+      {
+        "label": "临时补拍一晚",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "all",
+            "amount": -3
+          },
+          {
+            "op": "temp",
+            "target": "ops",
+            "amount": 5
+          }
+        ]
+      }
+    ],
+    "requiresFlag": "sponsor_cut"
+  },
+  {
+    "id": "offer",
+    "phase": "any",
+    "squad": "cv",
+    "title": "组长拿到了实习 Offer",
+    "body": "入职时间提前了两周，交接本才写了一半。",
+    "choices": [
+      {
+        "label": "提供短期项目补助",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -450,
+            "kind": "stipend"
+          },
+          {
+            "op": "eff",
+            "target": "cv",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "提前交接给副组长",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "cv",
+            "amount": -3
+          },
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "assembly_fight",
+    "phase": "any",
+    "squad": "mech",
+    "title": "装配台上吵起来了",
+    "body": "两个组都觉得对方改了接口。两位组长正等你开口。",
+    "choices": [
+      {
+        "label": "拉双方一起复盘",
+        "effects": [
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": -5
+          },
+          {
+            "op": "temp",
+            "target": "ctrl",
+            "amount": -5
+          }
+        ]
+      },
+      {
+        "label": "让机械先赶工",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "infantry",
+            "amount": 4
+          },
+          {
+            "op": "eff",
+            "target": "ctrl",
+            "amount": -6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cv_leave",
+    "phase": "any",
+    "squad": "cv",
+    "title": "视觉组长分手后想请假",
+    "body": "凌晨两点群里弹出一条消息，组长想把排班交出去一周。",
+    "choices": [
+      {
+        "label": "留一周交接窗口",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "vision",
+            "amount": -2
+          },
+          {
+            "op": "temp",
+            "target": "cv",
+            "amount": -7
+          }
+        ]
+      },
+      {
+        "label": "让副组长顶班",
+        "effects": [
+          {
+            "op": "temp",
+            "target": "cv",
+            "amount": 4
+          },
+          {
+            "op": "eff",
+            "target": "cv",
+            "amount": -2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lights_out",
+    "phase": "winter",
+    "squad": "ops",
+    "title": "宿舍熄灯，人全挤在过道",
+    "body": "三套工装只剩一张桌子，大家抱着电脑等空位。",
+    "choices": [
+      {
+        "label": "错峰返工",
+        "effects": [
+          {
+            "op": "temp",
+            "target": "all",
+            "amount": -3
+          },
+          {
+            "op": "progress",
+            "target": "sentry",
+            "amount": -2
+          }
+        ]
+      },
+      {
+        "label": "临时借教室",
+        "effects": [
+          {
+            "op": "cash",
+            "amount": -260,
+            "kind": "stipend"
+          },
+          {
+            "op": "eff",
+            "target": "all",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ore_test",
+    "phase": "any",
+    "squad": "mech",
+    "title": "工程车场地只剩一小时",
+    "body": "约好的测试场地临时缩短，车组还想再验证一轮。",
+    "choices": [
+      {
+        "label": "集中测兑矿",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "engineer",
+            "amount": 4
+          },
+          {
+            "op": "temp",
+            "target": "mech",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "留下台架记录",
+        "effects": [
+          {
+            "op": "eff",
+            "target": "mech",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sentry_log",
+    "phase": "sprint",
+    "squad": "cv",
+    "title": "哨兵把场地图认反了",
+    "body": "模拟回放里哨兵走错了边，比赛前只剩一晚。",
+    "choices": [
+      {
+        "label": "复盘定位记录",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "sentry",
+            "amount": 4
+          },
+          {
+            "op": "temp",
+            "target": "cv",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "切回稳定版",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "sentry",
+            "amount": -2
+          },
+          {
+            "op": "temp",
+            "target": "cv",
+            "amount": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dart_window",
+    "phase": "mid",
+    "squad": "ctrl",
+    "title": "飞镖展示窗口临时改期",
+    "body": "场务把演示排到明早，今晚要决定带哪份测试材料。",
+    "choices": [
+      {
+        "label": "补全模拟记录",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "dart",
+            "amount": 4
+          },
+          {
+            "op": "temp",
+            "target": "ctrl",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "先保主力车排期",
+        "effects": [
+          {
+            "op": "progress",
+            "target": "hero",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  }
+]

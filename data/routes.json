@@ -1,0 +1,79 @@
+[
+  {
+    "id": "infantry",
+    "name": "步兵底盘",
+    "cost": 4200,
+    "start": 0,
+    "end": 6.5,
+    "squads": [
+      "mech",
+      "ctrl"
+    ]
+  },
+  {
+    "id": "hero",
+    "name": "英雄 42mm 发射",
+    "cost": 3800,
+    "start": 0.5,
+    "end": 7,
+    "squads": [
+      "mech",
+      "hw"
+    ]
+  },
+  {
+    "id": "engineer",
+    "name": "工程兑矿与无线充",
+    "cost": 3600,
+    "start": 1,
+    "end": 7.5,
+    "squads": [
+      "mech",
+      "hw"
+    ]
+  },
+  {
+    "id": "sentry",
+    "name": "哨兵双云台自主车",
+    "cost": 3400,
+    "start": 1.5,
+    "end": 8,
+    "squads": [
+      "cv",
+      "ctrl"
+    ]
+  },
+  {
+    "id": "vision",
+    "name": "视觉自瞄与打符",
+    "cost": 2600,
+    "start": 0,
+    "end": 7.5,
+    "squads": [
+      "cv",
+      "ctrl"
+    ]
+  },
+  {
+    "id": "supercap",
+    "name": "超级电容与功率控",
+    "cost": 2400,
+    "start": 1.5,
+    "end": 6.5,
+    "squads": [
+      "hw",
+      "ctrl"
+    ]
+  },
+  {
+    "id": "dart",
+    "name": "飞镖制导系统",
+    "cost": 2800,
+    "start": 2.5,
+    "end": 8.2,
+    "squads": [
+      "mech",
+      "cv"
+    ]
+  }
+]

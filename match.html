@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>区域赛评分 | 重生之我有一支RM队伍</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/pixel.js"></script>
+<style>
+body.match-page {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 56px 136px minmax(0, 1fr);
+  background: var(--lab-night);
+  color: var(--whiteboard);
+  overflow-x: hidden;
+}
+
+/* 顶部赛事转播记分条 */
+.scorebug {
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 18px 0 14px;
+  border-bottom: 1px solid #12161D;
+  z-index: 6;
+}
+.home {
+  color: var(--aluminum); text-decoration: none; font-size: 12px;
+  min-height: 36px; display: inline-flex; align-items: center; padding: 0 6px;
+}
+.home:hover { color: var(--whiteboard); }
+
+.vs-strip {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 auto;
+}
+.side-team {
+  display: flex; align-items: center; gap: 9px;
+  padding: 5px 12px;
+  background: #1B2029; border: 1px solid #3D4554;
+  position: relative;
+}
+.side-team.red::before {
+  content: ""; position: absolute; left: -1px; top: 5px; bottom: 5px; width: 3px;
+  background: var(--red); box-shadow: var(--glow-red);
+}
+.side-team.blue::after {
+  content: ""; position: absolute; right: -1px; top: 5px; bottom: 5px; width: 3px;
+  background: var(--blue); box-shadow: var(--glow-blue);
+}
+.side-team canvas { width: 22px; height: 25px; }
+.side-team b { font-size: 15px; font-weight: 900; white-space: nowrap; }
+.side-team small { font-size: 11.5px; color: var(--aluminum-dim); margin-left: 4px; }
+.event-badge {
+  text-align: center; padding: 0 6px;
+}
+.event-badge b { display: block; font-size: 13px; font-weight: 900; color: var(--whiteboard); white-space: nowrap; }
+.event-badge span { font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--aluminum-dim); white-space: nowrap; }
+
+.bug-controls { display: flex; align-items: center; gap: 6px; }
+.bug-controls .btn-machine { min-height: 36px; padding: 5px 10px; white-space: nowrap; }
+
+/* 像素赛场横幅 + 弹幕层 */
+.arena-banner {
+  position: relative;
+  border-bottom: 1px solid #12161D;
+  background: #151A22;
+  overflow: hidden;
+}
+#arenaCanvas {
+  width: 100%; height: 100%; display: block;
+  image-rendering: pixelated;
+}
+.arena-overlay {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 8px 16px;
+}
+.arena-tag {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  padding: 3px 8px; background: rgba(20,24,32,.82); border: 1px solid #4A5262;
+  color: var(--aluminum);
+}
+.danmaku-layer {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.danmaku-layer.hidden { display: none; }
+.dm {
+  position: absolute; white-space: nowrap;
+  font-size: 14px; font-weight: 700;
+  color: rgba(238,240,236,.92);
+  text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 2px #000;
+  animation: dmFly 11s linear infinite;
+}
+.dm.gold { color: #F5C85A; }
+.dm.cyan { color: #9FD0FF; }
+@keyframes dmFly {
+  0% { transform: translateX(0); left: 102%; }
+  100% { transform: translateX(-160vw); left: 102%; }
+}
+.dm.static-dm {
+  animation: none;
+}
+
+/* 下半演播室主体 */
+.studio {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 20px 14px;
+  min-height: 0;
+}
+
+/* 左列：六维检阅 + 名场面 */
+.left-col {
+  display: flex; flex-direction: column; gap: 10px; min-height: 0;
+}
+.box { padding: 12px 14px; }
+.box-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin-bottom: 8px;
+}
+.box-head h2 { margin: 0; font-size: 14px; font-weight: 900; }
+.box-head .px { color: var(--aluminum-dim); }
+
+.dims-list { display: flex; flex-direction: column; gap: 7px; }
+.dim-item { display: flex; flex-direction: column; gap: 3px; }
+.dim-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 13px;
+}
+.dim-name { display: flex; align-items: center; gap: 8px; color: var(--whiteboard); font-weight: 500; }
+.dim-rule {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  padding: 1px 6px; background: #1D232E; border: 1px solid #4A5262; color: var(--gold);
+}
+.dim-score {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--whiteboard);
+}
+.dim-bar {
+  height: 8px; background: #181D25; border: 1px solid #3A4250;
+}
+.dim-fill {
+  height: 100%; width: 0%; background: var(--aluminum); transition: width .55s steps(14);
+}
+.dim-item.hi .dim-fill { background: var(--gold); }
+
+/* 赛场名场面 */
+.moments { display: flex; flex-direction: column; gap: 6px; }
+.moment {
+  position: relative; padding: 7px 10px;
+  border: 1px solid #3D4554; background: #222731;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.moment.show { opacity: 1; transform: translateY(0); }
+.moment.highlight {
+  background: #2C2920; border-color: #B9832A;
+}
+.moment.blunder {
+  background:
+    radial-gradient(circle at 92% 20%, rgba(18,16,14,.68), transparent 55%),
+    #312E2B;
+  border-color: #5E5852;
+}
+.moment-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.moment-tag {
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+}
+.moment.highlight .moment-tag { color: var(--gold); }
+.moment.blunder .moment-tag { color: #CFC8C0; }
+.moment h3 { margin: 0 0 2px; font-size: 13.5px; font-weight: 700; color: var(--whiteboard); }
+.moment p { margin: 0; font-size: 12px; color: var(--aluminum); line-height: 1.4; }
+
+/* 右列：最响亮元素 — 四位评委逐一翻牌 + 仪式揭晓 */
+.right-col {
+  display: flex; flex-direction: column; gap: 12px; min-height: 0;
+}
+.judges-panel {
+  flex: 1; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.judges-grid {
+  flex: 1;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+}
+.judge-card {
+  position: relative;
+  background: #1B2029; border: 1px solid #3F4756;
+  display: flex; flex-direction: column;
+  padding: 12px 12px 10px;
+  min-height: 0;
+}
+.judge-card.revealed {
+  background: #242B37; border-color: #6B7588;
+  animation: judgeFlip .45s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes judgeFlip {
+  0% { transform: scaleY(.75); opacity: .35; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+.judge-card.revealed::before, .judge-card.revealed::after {
+  content: ""; position: absolute; top: 14px; width: 2px; height: 24px;
+}
+.judge-card.revealed::before { left: -1px; background: var(--red); box-shadow: var(--glow-red); }
+.judge-card.revealed::after { right: -1px; background: var(--blue); box-shadow: var(--glow-blue); }
+
+.judge-back {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: var(--aluminum-dim); text-align: center;
+}
+.judge-back .plate-emblem {
+  width: 56px; height: 34px; background: #141820; border: 1px solid #4A5262;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--whiteboard);
+}
+.judge-front {
+  display: none; flex-direction: column; height: 100%; gap: 10px;
+}
+.judge-card.revealed .judge-back { display: none; }
+.judge-card.revealed .judge-front { display: flex; }
+
+.judge-id { display: flex; align-items: center; gap: 10px; }
+.judge-id canvas { width: 48px; height: 48px; background: #161A22; border: 1px solid #4A5262; flex: none; }
+.judge-id b { display: block; font-size: 14px; font-weight: 900; color: var(--whiteboard); }
+.judge-id span { font-size: 11.5px; color: var(--aluminum-dim); }
+
+.judge-score-row {
+  display: flex; align-items: baseline; justify-content: center; gap: 4px;
+  padding: 10px 0 8px;
+  background: #171C24; border: 1px solid #353D4B;
+}
+.judge-score-row .px-4 { color: var(--gold); line-height: 1; }
+.judge-score-row .px { color: var(--aluminum-dim); }
+.judge-quote {
+  margin: 0; font-size: 13px; line-height: 1.55; color: var(--whiteboard);
+}
+
+/* 仪式总结与名次卡 */
+.verdict {
+  padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  opacity: .35; transition: opacity .45s ease;
+}
+.verdict.plate.lit::before, .verdict.plate.lit::after { top: 14px; bottom: 14px; height: auto; width: 3px; }
+.verdict.ready { opacity: 1; }
+.verdict-totals { display: flex; align-items: baseline; gap: 22px; }
+.total-block .lbl { display: block; font-size: 12px; color: var(--aluminum-dim); margin-bottom: 2px; }
+.total-block .px-3 { color: var(--gold); line-height: 1; }
+.total-block .sub-den { font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--aluminum); margin-left: 4px; }
+
+.rank-reveal { flex: 1; }
+.rank-reveal h2 {
+  margin: 0 0 4px; font-family: var(--f-serif); font-weight: 900; font-size: 26px;
+  line-height: 1.2; color: var(--whiteboard); letter-spacing: .04em;
+}
+.rank-reveal p { margin: 0; font-size: 13.5px; color: var(--gold); font-weight: 700; }
+
+.verdict-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.btn-report {
+  font-family: var(--f-sans); font-size: 15px; font-weight: 900;
+  background: var(--whiteboard); color: var(--ink);
+  border: 1px solid var(--whiteboard); border-bottom: 3px solid #9FA6A0;
+  padding: 10px 22px; min-height: 44px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-report:active { transform: translateY(2px); border-bottom-width: 1px; }
+.btn-lab-back {
+  min-height: 44px; padding: 10px 14px; text-decoration: none;
+  display: inline-flex; align-items: center;
+}
+
+/* 手机端重排：竖向直播间 */
+@media (max-width: 960px) {
+  body.match-page {
+    display: flex; flex-direction: column;
+    height: auto; overflow-x: hidden;
+  }
+  .scorebug {
+    position: sticky; top: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "home controls"
+      "vs vs";
+    gap: 6px 10px; padding: 6px 12px 8px; min-height: 0;
+  }
+  .home { grid-area: home; min-height: 40px; min-width: 40px; justify-content: center; }
+  .bug-controls { grid-area: controls; justify-self: end; }
+  .bug-controls .btn-machine { min-height: 40px; padding: 6px 10px; }
+  .vs-strip { grid-area: vs; width: 100%; justify-content: space-between; gap: 6px; margin: 0; }
+  .side-team { padding: 4px 8px; gap: 6px; min-width: 0; }
+  .side-team small, .side-team .school { display: none; }
+  .side-team b { font-size: 13px; }
+  .event-badge b { font-size: 12px; }
+
+  .arena-banner { height: 144px; flex: none; }
+  .dm.static-dm { font-size: 12.5px; }
+  .studio { display: flex; flex-direction: column; padding: 12px; gap: 12px; }
+  .judges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .judge-card { min-height: 214px; padding: 11px 10px; }
+  .judge-id canvas { width: 38px; height: 38px; }
+  .judge-score-row { padding: 7px 0 5px; }
+  .judge-score-row .px-4 { font-size: 36px; }
+  .judge-quote { font-size: 12.5px; }
+
+  .verdict {
+    flex-direction: column; align-items: stretch; gap: 12px; padding: 14px;
+  }
+  .verdict-totals { justify-content: space-between; }
+  .rank-reveal h2 { font-size: 24px; }
+  .verdict-actions { flex-direction: column; }
+  .btn-report, .btn-lab-back { width: 100%; justify-content: center; }
+}
+.btn-report {cursor:pointer;} .btn-report:disabled {opacity:.45;cursor:wait;}
+@media (min-width:961px) { .verdict {flex-wrap:wrap;} .rank-reveal {min-width:170px;} }
+@media (max-width:420px) { .side-team b {max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .bug-controls {gap:2px;} }
+</style>
+</head>
+<body class="match-page">
+
+<header class="scorebug plate">
+  <a class="home" href="index.html">目录</a>
+  <div class="vs-strip">
+    <div class="side-team red">
+      <canvas id="redBadge" class="pixel" aria-hidden="true"></canvas>
+      <b id="redTeamName">炼钢厂</b>
+      <small>红方</small>
+    </div>
+    <div class="event-badge">
+      <b>区域赛 南部赛区</b>
+      <span id="stageStatus">评分回放中</span>
+    </div>
+    <div class="side-team blue">
+      <small>蓝方</small>
+      <b>风暴战队<span class="school" style="font-weight:500;color:var(--aluminum)">（某理工）</span></b>
+      <canvas id="blueBadge" class="pixel" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="bug-controls">
+    <button type="button" class="btn-machine" id="btnDanmaku" aria-pressed="true">弹幕 开</button>
+    <button type="button" class="btn-machine" id="btnSkip">跳过</button>
+    <button type="button" class="btn-machine" id="btnReplay">重播</button>
+  </div>
+</header>
+
+<section class="arena-banner" aria-label="赛场像素回放">
+  <canvas id="arenaCanvas"></canvas>
+  <div class="danmaku-layer" id="danmakuLayer" aria-hidden="true"></div>
+  <div class="arena-overlay">
+    <span class="arena-tag">南部赛区 B 馆主场地</span>
+    <span class="arena-tag" id="matchClock">BO3 决胜局 00:42</span>
+  </div>
+</section>
+
+<main class="studio">
+  <div class="left-col">
+    <section class="box plate" aria-label="六维赛场检阅">
+      <div class="box-head">
+        <h2>六维赛场检阅</h2>
+        <span class="px">加权评估</span>
+      </div>
+      <div class="dims-list" id="dimsList"></div>
+    </section>
+
+    <section class="box plate" aria-label="赛场名场面">
+      <div class="box-head">
+        <h2>赛场名场面</h2>
+        <span class="px">高光与事故</span>
+      </div>
+      <div class="moments" id="momentsList"></div>
+    </section>
+  </div>
+
+  <div class="right-col">
+    <section class="judges-panel plate" aria-label="评委亮分">
+      <div class="box-head" style="margin-bottom:0">
+        <h2>四位评委翻牌亮分</h2>
+        <span class="px" id="judgePhaseHint">逐一开牌中</span>
+      </div>
+      <div class="judges-grid" id="judgesGrid"></div>
+    </section>
+
+    <section class="verdict plate lit" aria-label="赛果总评" id="verdictCard">
+      <div class="verdict-totals">
+        <div class="total-block">
+          <span class="lbl">评委合议</span>
+          <span class="px px-3 num" id="judgeSum">0</span><span class="sub-den">/ 40</span>
+        </div>
+        <div class="total-block">
+          <span class="lbl">综合赛场分</span>
+          <span class="px px-3 num" id="matchSum">0</span><span class="sub-den">/ 100</span>
+        </div>
+      </div>
+      <div class="rank-reveal">
+        <h2 id="rankTitle">等待最终合议</h2>
+        <p id="rankSub">评分结束后公布出线资格</p>
+      </div>
+      <div class="verdict-actions">
+        <button type="button" class="btn-report" id="btnAdvance" disabled><span class="lightbars"></span><span id="nextLabel">继续</span></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/match_engine.js"></script>
+<script src="js/pages/match.js"></script>
+</body>
+</html>

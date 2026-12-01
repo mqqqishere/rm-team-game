@@ -1,0 +1,201 @@
+[
+  {
+    "id": "finance",
+    "encounter": "pr",
+    "name": "财务科赵主任",
+    "title": "年末报销公关",
+    "role": "财务科 · 学生项目报销复核",
+    "location": "财务处二号窗口",
+    "goal": 42,
+    "sanity": 22,
+    "phase": 21,
+    "phaseName": "逐张核票",
+    "phaseText": "每打出一张经费牌，额外损失 2 点心态。",
+    "budgetStress": 2,
+    "grant": {
+      "major": 3200,
+      "compromise": 1200,
+      "fail": 0
+    },
+    "actions": [
+      {
+        "label": "质询预算",
+        "quote": "这张订单和你们立项表的哪一行对应？",
+        "pressure": 11
+      },
+      {
+        "label": "封存票据",
+        "quote": "这一轮先收走发票。拿别的材料佐证。",
+        "pressure": 12,
+        "freeze": true
+      },
+      {
+        "label": "退回类目",
+        "quote": "电机写成了文具用品，退回重开。",
+        "pressure": 13,
+        "curse": "invoiceErr"
+      },
+      {
+        "label": "核对公章",
+        "quote": "报价单上的三个章怎么像一个人盖的？",
+        "pressure": 14
+      },
+      {
+        "label": "签批截止",
+        "quote": "马上封账。现在给我一个能签字的理由。",
+        "pressure": 16
+      }
+    ],
+    "phaseCurseLoss": 2
+  },
+  {
+    "id": "office",
+    "encounter": "pr",
+    "name": "校办王主任",
+    "title": "年末视察公关",
+    "role": "学校办公室 · 现场成果验收",
+    "location": "学院一楼展示厅",
+    "goal": 42,
+    "sanity": 22,
+    "phase": 21,
+    "phaseName": "追加材料",
+    "phaseText": "每轮随机一张手牌费用 +1。",
+    "surcharge": 1,
+    "focusGate": 40,
+    "pierce": 4,
+    "grant": {
+      "major": 3200,
+      "compromise": 1200,
+      "fail": 0
+    },
+    "actions": [
+      {
+        "label": "催演示",
+        "quote": "领导到门口了，车能不能先跑一圈？",
+        "pressure": 11
+      },
+      {
+        "label": "点名提问",
+        "quote": "你们的主攻项目，哪一部分今天能看？",
+        "pressure": 13
+      },
+      {
+        "label": "查完成度",
+        "quote": "照片的日期怎么停在上个月？",
+        "pressure": 13
+      },
+      {
+        "label": "核对展品",
+        "quote": "我让人把去年的展品也推来了。",
+        "pressure": 14
+      },
+      {
+        "label": "最终验收",
+        "quote": "电池再接一次。验收单等你签字。",
+        "pressure": 16
+      }
+    ],
+    "phaseCurseLoss": 2
+  },
+  {
+    "id": "dean",
+    "encounter": "dean",
+    "name": "钱院长",
+    "title": "年度经费化缘答辩",
+    "role": "学院分管实验室与经费审批",
+    "location": "学院第三会议室",
+    "goal": 54,
+    "sanity": 24,
+    "phase": 27,
+    "phaseName": "逐条审计",
+    "phaseText": "每轮压力 +3，回合末手中每张诅咒再扣 2 点说服。",
+    "phasePressure": 3,
+    "phaseCurseLoss": 2,
+    "grant": {
+      "major": 6500,
+      "compromise": 2800,
+      "fail": 0
+    },
+    "actions": [
+      {
+        "label": "追问旧车",
+        "quote": "先讲去年的车。今年为什么还要这笔钱？",
+        "pressure": 12
+      },
+      {
+        "label": "比价单审查",
+        "quote": "经费附件先扣在这里，你讲实物。",
+        "pressure": 12,
+        "freeze": true
+      },
+      {
+        "label": "核对旧账",
+        "quote": "谁垫的生活费？这张欠条也放到台面上。",
+        "pressure": 14,
+        "curse": "debt"
+      },
+      {
+        "label": "质询排期",
+        "quote": "调试和期末撞在一起，谁来盯进度？",
+        "pressure": 12
+      },
+      {
+        "label": "逐项复核",
+        "quote": "采购一项一项念，我们一项一项对。",
+        "pressure": 13
+      },
+      {
+        "label": "终审",
+        "quote": "最后一次陈述。给我一个保留 B 区的理由。",
+        "pressure": 15
+      }
+    ]
+  },
+  {
+    "id": "inspect",
+    "encounter": "inspect",
+    "name": "铁面裁判长",
+    "title": "区域赛检录审车",
+    "role": "检录口 · 尺寸与储能复验",
+    "location": "区域赛检录通道",
+    "goal": 45,
+    "sanity": 22,
+    "phase": 23,
+    "phaseName": "铁面卡尺",
+    "phaseText": "每轮首张技术牌的推进 −3。",
+    "firstTechLoss": 3,
+    "grant": {
+      "major": 0,
+      "compromise": 0,
+      "fail": 0
+    },
+    "actions": [
+      {
+        "label": "拉尺寸框",
+        "quote": "把车推进框，装甲也算外轮廓。",
+        "pressure": 12
+      },
+      {
+        "label": "核储能",
+        "quote": "请出示超电储能与泄放记录。",
+        "pressure": 13
+      },
+      {
+        "label": "量伸展量",
+        "quote": "把云台转到底。我量的是最大外形。",
+        "pressure": 14
+      },
+      {
+        "label": "查线束",
+        "quote": "让裁判系统自己亮起来，你先别扶插头。",
+        "pressure": 16
+      },
+      {
+        "label": "复检签字",
+        "quote": "下一队在等，这是本场最后一次过框。",
+        "pressure": 17
+      }
+    ],
+    "phaseCurseLoss": 2
+  }
+]

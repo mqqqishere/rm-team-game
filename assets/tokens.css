@@ -1,0 +1,144 @@
+/* =========================================================
+   重生之我有一支RM队伍 — 设计系统「装甲板」
+   共享 tokens + 基础组件。各页面在此基础上扩展。
+   ========================================================= */
+
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("./fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  /* 色板 */
+  --lab-night: #1B2029;
+  --extrusion: #2A303B;
+  --extrusion-hi: #353C49;
+  --aluminum: #AEB5C0;
+  --aluminum-dim: #7C8491;
+  --whiteboard: #EEF0EC;
+  --ink: #1D222B;
+  --ink-soft: #545C69;
+  --red: #FF3046;
+  --blue: #2F7BFF;
+  --gold: #E9B341;
+  --gold-deep: #B9832A;
+  --scorch: #6E6862;
+  --glue: rgba(235, 240, 230, .55);   /* 热熔胶 */
+
+  /* 战队代表色（运行时由玩家改写） */
+  --team: #20C9A6;
+  --team-shade: #138A72;
+
+  /* 发光 */
+  --glow-red: 0 0 6px rgba(255, 48, 70, .85), 0 0 18px rgba(255, 48, 70, .35);
+  --glow-blue: 0 0 6px rgba(47, 123, 255, .85), 0 0 18px rgba(47, 123, 255, .35);
+  --glow-gold: 0 0 8px rgba(233, 179, 65, .55);
+
+  /* 字体 */
+  --f-pixel: "Fusion Pixel", "Noto Sans SC", monospace;
+  --f-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --f-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+
+  /* 像素字号：只用 12 的倍数 */
+  --px-1: 12px;
+  --px-2: 24px;
+  --px-3: 36px;
+  --px-4: 48px;
+
+  /* 圆角：按层级区分，不统一 */
+  --r-hard: 0;        /* 机器/面板 */
+  --r-paper: 3px;     /* 纸面文件 */
+  --r-bubble: 14px;   /* 人的气泡 */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--lab-night);
+  color: var(--whiteboard);
+  font-family: var(--f-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* 像素字：机器之声 */
+.px {
+  font-family: var(--f-pixel);
+  font-size: var(--px-1);
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  letter-spacing: 0;
+}
+.px-2 { font-size: var(--px-2); line-height: 1.25; }
+.px-3 { font-size: var(--px-3); line-height: 1.2; }
+.px-4 { font-size: var(--px-4); line-height: 1.1; }
+.num { font-variant-numeric: tabular-nums; }
+.gold { color: var(--gold); }
+
+/* 像素画容器 */
+canvas.pixel, img.pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* ---------- 装甲板灯条：红蓝成对 ---------- */
+.lightbars { display: inline-flex; gap: 3px; align-items: stretch; }
+.lightbars::before, .lightbars::after {
+  content: ""; width: 3px; height: 14px; border-radius: 1px;
+}
+.lightbars::before { background: var(--red); box-shadow: var(--glow-red); }
+.lightbars::after  { background: var(--blue); box-shadow: var(--glow-blue); }
+
+/* 面板：铝型材质感，左右边缘一对灯条 */
+.plate {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.035), transparent 40%),
+    var(--extrusion);
+  border: 1px solid #39404D;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 1px 0 #12161D;
+}
+.plate.lit::before, .plate.lit::after {
+  content: ""; position: absolute; top: 14px; width: 2px; height: 22px;
+}
+.plate.lit::before { left: -1px;  background: var(--red);  box-shadow: var(--glow-red); }
+.plate.lit::after  { right: -1px; background: var(--blue); box-shadow: var(--glow-blue); }
+
+/* 纸面：文件、群聊、卡牌 */
+.paper {
+  background: var(--whiteboard);
+  color: var(--ink);
+  border-radius: var(--r-paper);
+}
+
+/* 机器按钮（像素字、硬边） */
+.btn-machine {
+  font-family: var(--f-pixel); font-size: var(--px-1);
+  -webkit-font-smoothing: none;
+  background: var(--extrusion-hi); color: var(--whiteboard);
+  border: 1px solid #4A5262; border-bottom-width: 3px;
+  padding: 6px 10px; cursor: pointer; border-radius: 0;
+}
+.btn-machine:active { transform: translateY(2px); border-bottom-width: 1px; }
+.btn-machine[aria-pressed="true"] { background: var(--whiteboard); color: var(--ink); border-color: var(--whiteboard); }
+
+/* 金额 */
+.money { font-family: var(--f-pixel); color: var(--gold); -webkit-font-smoothing: none; }
+.money::before { content: "¥"; margin-right: 1px; }
+
+/* 诅咒：黑色电工胶布 */
+.tape {
+  position: absolute; height: 18px; width: 64px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #2b2b2e, #18181a);
+  box-shadow: 0 1px 2px rgba(0,0,0,.4);
+  clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 92%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

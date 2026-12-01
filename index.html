@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>重生之我有一支RM队伍 | 赛季主界面</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/pixel.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<style>
+body.hub {
+  min-height: 100vh; min-height: 100dvh;
+  background:
+    radial-gradient(circle at 75% 10%, rgba(47,123,255,.08), transparent 42%),
+    radial-gradient(circle at 15% 22%, rgba(255,48,70,.06), transparent 36%),
+    var(--lab-night);
+  color: var(--whiteboard);
+  overflow-x: hidden;
+}
+
+/* 顶栏 */
+.topbar {
+  position: sticky; top: 0; z-index: 8;
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 24px; min-height: 56px;
+  border-bottom: 1px solid #12161D;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand canvas { width: 28px; height: 32px; }
+.brand b { font-size: 15px; font-weight: 900; display: block; line-height: 1.15; }
+.brand span { font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--aluminum-dim); }
+.top-nav { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.top-nav a {
+  color: var(--aluminum); text-decoration: none; font-size: 13px;
+  padding: 6px 10px; min-height: 36px; display: inline-flex; align-items: center;
+  border: 1px solid transparent;
+}
+.top-nav a:hover { color: var(--whiteboard); border-color: #4A5262; background: #232833; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 24px 40px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+
+/* ================= Hero 实体装甲板（本页最响亮元素） ================= */
+.hero {
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.03) 0%, transparent 55%),
+    var(--extrusion);
+}
+.hero.plate.lit::before, .hero.plate.lit::after {
+  top: 24px; bottom: 24px; height: auto; width: 3px;
+}
+.hero-copy { display: flex; flex-direction: column; gap: 12px; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none;
+  color: var(--aluminum);
+}
+.hero h1 {
+  margin: 0; font-family: var(--f-serif); font-weight: 900;
+  font-size: 36px; line-height: 1.2; letter-spacing: .03em; color: var(--whiteboard);
+}
+.hero p {
+  margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--aluminum); max-width: 40em;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn-primary {
+  font-family: var(--f-sans); font-size: 15px; font-weight: 900;
+  background: var(--whiteboard); color: var(--ink);
+  border: 1px solid var(--whiteboard); border-bottom: 3px solid #9FA6A0;
+  padding: 10px 22px; min-height: 44px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-primary:active { transform: translateY(2px); border-bottom-width: 1px; }
+.btn-secondary {
+  min-height: 44px; padding: 10px 18px; text-decoration: none;
+  display: inline-flex; align-items: center;
+}
+
+.hero-stage {
+  background: #171C24; border: 1px solid #4A5262;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+#heroCanvas {
+  width: 100%; height: auto; aspect-ratio: 240 / 105; display: block;
+  image-rendering: pixelated; background: #141922;
+}
+.stage-caption {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 12px; color: var(--aluminum-dim);
+}
+.stage-caption .px { color: var(--aluminum); }
+
+/* ================= 全站战队色切换条 ================= */
+.palette-bar {
+  padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+}
+.palette-info h2 { margin: 0 0 2px; font-size: 14px; font-weight: 900; }
+.palette-info p { margin: 0; font-size: 12.5px; color: var(--aluminum); }
+.swatches {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.sw {
+  width: 38px; height: 38px; border: 2px solid #39404D; cursor: pointer; padding: 0;
+}
+.sw[aria-checked="true"] {
+  border-color: var(--whiteboard);
+  box-shadow: 0 0 0 1px #141820, inset 0 0 0 2px #141820;
+}
+.sw-custom {
+  height: 38px; padding: 0 12px; border: 1px solid #4A5262; background: #1B2029; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.sw-custom span { font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--aluminum); }
+.sw-custom input { position: absolute; inset: -4px; opacity: 0; cursor: pointer; width: calc(100% + 8px); height: calc(100% + 8px); }
+
+/* ================= 五幕赛季主线导览轨 ================= */
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+.section-head h2 { margin: 0; font-size: 18px; font-weight: 900; }
+.section-head span { font-size: 12.5px; color: var(--aluminum-dim); }
+
+.acts-rail {
+  display: flex; flex-direction: column; gap: 12px;
+  position: relative;
+}
+.acts-rail::before {
+  content: ""; position: absolute; left: 72px; top: 34px; bottom: 34px; width: 2px;
+  background: #353D4B; z-index: 0;
+}
+.act {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 112px 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+}
+.act-time {
+  display: flex; flex-direction: column; gap: 3px;
+  border-right: 1px solid #3D4554; padding-right: 14px;
+}
+.act-time b { font-size: 15px; font-weight: 900; color: var(--whiteboard); }
+.act-time span { font-family: var(--f-pixel); font-size: 12px; -webkit-font-smoothing: none; color: var(--aluminum-dim); }
+
+.act-icon {
+  width: 68px; height: 52px; background: #181D25; border: 1px solid #424B5B;
+  display: flex; align-items: center; justify-content: center;
+}
+.act-icon canvas { width: 68px; height: 52px; image-rendering: pixelated; }
+
+.act-body h3 { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: var(--whiteboard); }
+.act-body p { margin: 0 0 8px; font-size: 13.5px; color: var(--aluminum); line-height: 1.55; max-width: 48em; }
+.act-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sub-link {
+  font-size: 12px; color: var(--aluminum); text-decoration: none;
+  padding: 3px 8px; border: 1px solid #424A59; background: #1E242E;
+}
+.sub-link:hover { color: var(--whiteboard); border-color: var(--aluminum); }
+
+.act-go {
+  min-height: 42px; min-width: 128px; padding: 9px 16px;
+  background: var(--whiteboard); color: var(--ink);
+  border: 1px solid var(--whiteboard); border-bottom: 3px solid #9FA6A0;
+  font-weight: 900; font-size: 14px; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.act-go:active { transform: translateY(2px); border-bottom-width: 1px; }
+
+/* ================= 「装甲板」设计体系活体标本 ================= */
+.specimens {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+}
+.spec {
+  padding: 14px 14px 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.spec h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.spec p { margin: 0; font-size: 12.5px; color: var(--aluminum); line-height: 1.5; }
+.spec-demo {
+  min-height: 54px; padding: 8px 10px;
+  background: #171C24; border: 1px solid #39404D;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  position: relative; overflow: hidden;
+}
+.spec-demo.paper-demo { background: var(--whiteboard); color: var(--ink); border-color: #BCC2BA; }
+.spec-demo.scorch-demo {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(16,14,12,.72), transparent 55%),
+    #4E4944;
+  border-color: #35302D; color: #EAE5DE;
+}
+.spec-demo.scorch-demo .tape { top: 4px; right: -12px; width: 58px; height: 14px; transform: rotate(22deg); }
+
+.hub-foot {
+  padding-top: 12px; border-top: 1px solid #2A303B;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  font-size: 12px; color: var(--aluminum-dim);
+}
+
+/* 手机端重排 */
+@media (max-width: 960px) {
+  .topbar { padding: 6px 12px; min-height: 52px; }
+  .top-nav { display: none; }
+  .container { padding: 12px 12px 28px; gap: 16px; }
+
+  .hero { grid-template-columns: 1fr; padding: 16px 14px; gap: 14px; }
+  .hero h1 { font-size: 26px; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .acts-rail::before { display: none; }
+
+  .palette-bar { padding: 12px 14px; gap: 10px; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; }
+  .sw { width: 100%; height: 42px; }
+  .sw-custom { grid-column: span 2; height: 42px; }
+
+  .act {
+    grid-template-columns: 1fr; gap: 10px; padding: 14px;
+  }
+  .act-time {
+    flex-direction: row; justify-content: space-between; align-items: baseline;
+    border-right: 0; border-bottom: 1px solid #3D4554; padding: 0 0 8px;
+  }
+  .act-icon { display: none; }
+  .act-go { width: 100%; min-height: 44px; }
+  .sub-link { min-height: 40px; display: inline-flex; align-items: center; padding: 4px 10px; }
+
+  .specimens { grid-template-columns: 1fr; gap: 10px; }
+}
+
+.top-nav button{background:none;border:0;font:inherit;color:var(--aluminum);cursor:pointer;padding:8px}.top-nav button:hover{color:var(--whiteboard)}#saveLine{color:var(--aluminum);font-size:12px}
+#archiveDialog{width:min(570px,calc(100% - 28px));max-height:82dvh;overflow:auto;color:var(--whiteboard);background:#202630;border:1px solid #48515d;padding:18px}#archiveDialog::backdrop{background:rgba(9,13,18,.78)}.archive-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.archive-head h2{font-size:20px}.archive-entry{padding:10px 0;border-bottom:1px solid #404851}.archive-entry p{margin:2px 0;color:var(--aluminum);font-size:13px}.archive-entry.earned strong{color:var(--gold)}.archive-buttons{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.hub .topbar{height:auto;flex-wrap:wrap;padding:8px 12px;gap:6px}.hub .top-nav{display:flex;flex-wrap:wrap;order:3;width:100%;margin:0;gap:8px}.top-nav button{font-size:13px;min-height:40px}.hub .rm-sound{margin-left:auto}}
+</style>
+</head>
+<body class="hub">
+
+<header class="topbar plate">
+  <div class="brand">
+    <canvas id="topBadge" class="pixel" aria-hidden="true"></canvas>
+    <div>
+      <b id="topTeamName">炼钢厂</b>
+      <span>2027 赛季</span>
+    </div>
+  </div>
+  <nav class="top-nav" aria-label="快捷导航">
+    <button type="button" data-archive="garage">队史车库</button><button type="button" data-archive="achieve">成就图鉴</button><button type="button" data-archive="history">历届战绩</button><button type="button" data-archive="backup">存档管理</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- Hero 装甲板 + 实时像素巡检横幅 -->
+  <section class="hero plate lit" aria-label="项目主视觉">
+    <div class="hero-copy">
+      <div class="hero-kicker"><span class="lightbars"></span><span>单机战队经营</span></div>
+      <h1>重生之我有一支RM队伍</h1>
+      <p>从九月百团大战招新，到深圳春茧。带着五个组做完一台能上场的车，撑过期末周，也扛住钱院长的经费答辩。</p><p class="px" id="saveLine">九月开学，实验室等你接班。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" id="mainAction" href="setup.html">
+          <span class="lightbars"></span>
+          <span>新建赛季</span>
+        </a>
+        <a class="btn-machine btn-secondary" id="extraAction" href="#archive">队史车库</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <canvas id="heroCanvas" aria-label="战队像素巡检横幅"></canvas>
+      <div class="stage-caption">
+        <span id="stageTeamLabel">炼钢厂 五组组长与战车巡检</span>
+        <span class="px" id="stageHex">#20C9A6</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全站战队色即时切换台 -->
+  <section class="palette-bar plate" aria-label="全站战队代表色切换">
+    <div class="palette-info">
+      <h2>战队代表色</h2>
+      <p>队服、队徽和像素横幅会跟着换色。</p>
+    </div>
+    <div class="swatches" role="radiogroup" aria-label="选择战队代表色" id="swatchBar"></div>
+  </section>
+
+  <!-- 五幕赛季主线导览 -->
+  <section aria-label="五幕赛季流程">
+    <div class="section-head" style="margin-bottom:10px">
+      <h2>五幕赛季流程</h2>
+      <span>九月开学至次年八月</span>
+    </div>
+    <div class="acts-rail" id="actsRail"></div>
+  </section>
+
+  <dialog id="archiveDialog" class="plate"><div class="archive-head"><h2 id="archiveTitle">队史车库</h2><button class="btn-machine" id="closeArchive" aria-label="关闭弹窗">关闭</button></div><div id="archiveBody"></div></dialog>
+  <footer class="hub-foot">
+    <span>《重生之我有一支RM队伍》同人单机经营游戏</span>
+    <span>无官方 Logo 与官方物料，所有像素精灵与纸张材质均为本地离线绘制</span>
+  </footer>
+</main>
+
+<script src="js/pages/archive.js"></script>
+<script src="js/pages/hub.js"></script>
+</body></html>
