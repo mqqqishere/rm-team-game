@@ -8,6 +8,16 @@
 
 继续游戏时，用同一浏览器打开同一份文件。要换设备，可以在首页的「存档管理」导出进度，再到新设备导入。
 
+## 游戏截图
+
+在实验室分配人手和经费。上半屏能看到各组在忙什么，下方的排期表记录每条研发路线的进度。
+
+[![实验室里的队员、群聊和研发排期](docs/screenshots/lab.png)](docs/screenshots/lab.png)
+
+| 区域赛检录时，用研发成果出牌过审 | 赛季结束后，查看喜报、比赛成绩和退役老车 |
+| --- | --- |
+| [![区域赛检录的审车进度和手牌](docs/screenshots/inspection.png)](docs/screenshots/inspection.png) | [![全国四强的赛季喜报与战车入库界面](docs/screenshots/season-report.png)](docs/screenshots/season-report.png) |
+
 ## 在电脑上运行
 
 下载源码并解压，用浏览器打开根目录的 `index.html`。也可以把整个目录放到静态网页服务器上运行。
