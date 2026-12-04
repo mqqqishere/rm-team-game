@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="assets/tokens.css">
 <script src="assets/pixel.js"></script>
 <script src="js/data.js"></script>
+<script src="js/engineering.js"></script>
 <script src="js/store.js"></script>
 <script src="js/audio.js"></script>
 <style>
@@ -360,7 +361,7 @@ body.setup {
 .fund-copy,.ref-cost{font-size:12px;color:var(--aluminum)}.allocation-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #414955}.allocation-controls{display:flex;align-items:center;gap:7px}.allocation-controls .dim-btn{width:40px;height:40px}.allocation-controls output{min-width:64px;text-align:center}.allocation-row strong,.ref-cost{display:block}.allocation-tier{color:var(--aluminum)}.cash-line{margin-top:10px;text-align:right}.cash-line output{margin-left:12px}#cashWarn{color:var(--whiteboard);border-left:3px solid #988d61;padding-left:10px;font-size:13px}
 @media(max-width:520px){.allocation-row{gap:5px;grid-template-columns:minmax(90px,1fr) auto}.allocation-tier{grid-row:2}.allocation-controls{grid-column:2;grid-row:1/3}.topbar{gap:5px}.top-meta{gap:5px}.garage-opt-head{flex-wrap:wrap}}
 .dim-help{display:block;font-size:10px;color:var(--aluminum-dim);font-weight:400;line-height:1.25}.dim-label{white-space:normal}
-</style>
+.legacy{margin:.5rem 0;color:var(--aluminum-dim);font-size:.86rem}.legacy summary{cursor:pointer}.legacy label{padding:.35rem 0}.origin .soul-plus,.origin .soul-minus{display:block;margin:.35rem 0;font-size:12px;line-height:1.4}.soul-plus{color:#66d9b3}.soul-minus{color:#e9af69}.dim-help{white-space:normal;line-height:1.35}.dim-label{min-width:0}.dim-row{grid-template-columns:minmax(115px,2fr) minmax(30px,1fr) auto auto}.origin{height:auto}#partsRow select{max-width:100%}</style>
 </head>
 <body class="setup">
 
@@ -444,15 +445,18 @@ body.setup {
           <h2>队史车库</h2>
           <span class="hint">继承一条研发路线</span>
         </div>
+        <details class="legacy"><summary>休赛期交接</summary><p id="legacyInfo"></p><label id="reliefRow" hidden>校友救火包 <select id="relief"><option value="cash">¥800 现金</option><option value="cnc">CNC 券</option><option value="pcb">PCB 券</option></select></label><label id="cleanRow" hidden><input type="checkbox" id="cleanse"> 夺冠洗礼 · 永久消除队魂减益</label></details>
         <label class="garage-select">选择退役车 <select id="garageSelect"></select></label>
+        <label class="garage-select">老车处置 <select id="carMode"><option value="keep">整车沿用魔改</option><option value="parts">拆核心件 · ¥600 和一张券</option><option value="sell">清仓卖废铝 · ¥1,400</option></select></label>
+        <div id="partsRow" hidden><label>核心技术 <select id="gene"></select></label> <label>企业券 <select id="voucher"><option value="cnc">CNC</option><option value="pcb">PCB</option></select></label></div>
         <div class="garage-opts" role="radiogroup" aria-label="继承老车">
           <button type="button" class="garage-opt" id="optInherit" role="radio" aria-checked="true">
-            <div class="garage-opt-head"><b>继承退役老车「铁锅」</b><span class="px">英雄 +20%</span></div>
+            <div class="garage-opt-head"><b>继承退役老车「铁锅」</b><span class="px">英雄传承分</span></div>
             <p>2026 英雄，区域赛八强。保留底盘和 42mm 供弹框架，直接省下两个月返工。</p>
           </button>
           <button type="button" class="garage-opt" id="optScratch" role="radio" aria-checked="false">
             <div class="garage-opt-head"><b>不继承，从零手搓</b><span class="px">+¥1,000</span></div>
-            <p>把老车全拆卖废铝腾工位，研发进度归零重新画图，不受祖传结构牵制。</p>
+            <p>旧车留在车库，从草图开始，领取新项目启动经费。</p>
           </button>
         </div>
       </div>
@@ -477,7 +481,7 @@ body.setup {
 
     <section class="panel-box plate" aria-label="赛季立项资金预分配">
       <div class="sec-head"><h2>赛季立项拨款</h2><button type="button" class="btn-machine" id="fundReset">恢复建议拨款</button></div>
-      <p class="fund-copy">七条路线中可设一条主攻、两条并行。完整形态考核看最强四条，其中至少两台车体要达到 45%。开工才消耗专项经费，停项可收回部分残值。留在手里的钱可用来修车、买设备和处理群聊。</p>
+      <p class="fund-copy">七条路线中可设一条主攻、两条并行。完整形态考核要交付至少两台达到「一代能动」的车体，再由评委看整队表现。开工才消耗专项经费，停项可收回部分残值。留在手里的钱可用来修车、买设备和处理群聊。</p>
       <div id="funds"></div><div class="cash-line">自由机动资金 <output id="freeAmount" class="money num"></output></div>
       <p id="cashWarn" role="status" hidden>自由资金偏少，一台 GM6020 要 ¥1,299，突发支出可能导致破产。</p>
     </section>

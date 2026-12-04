@@ -1,63 +1,617 @@
 {
   "stages": {
     "qualification": {
-      "name": "完整形态考核", "arena": "实验室 · 完整形态录像", "clock": "春季技术评审", "opponent": "评审组",
+      "name": "完整形态考核",
+      "arena": "实验室 · 完整形态录像",
+      "clock": "春季技术评审",
+      "opponent": "评审组",
       "results": [
-        {"min":48,"id":"qualified","title":"完整形态考核通过","sub":"录像通过审核，回实验室准备区域赛。","passed":true},
-        {"min":0,"id":"fail_qual","title":"完整形态考核未通过","sub":"样车未能达到 48 分，本届赛季封车。","end":true}
+        {
+          "min": 48,
+          "id": "qualified",
+          "title": "完整形态考核通过",
+          "sub": "录像通过审核，回实验室准备区域赛。",
+          "passed": true
+        },
+        {
+          "min": 0,
+          "id": "fail_qual",
+          "title": "完整形态考核未通过",
+          "sub": "样车展示未通过，本届赛季封车。",
+          "end": true
+        }
       ]
     },
     "regional": {
-      "name":"区域赛 · 南部赛区","arena":"南部赛区 B 馆主场地","clock":"区域赛 · 赛场回放","opponent":"风暴战队",
-      "results":[
-        {"min":78,"id":"direct","title":"区域赛直通全国赛","sub":"已拿到深圳春茧入场券，回实验室备战。","passed":true},
-        {"min":60,"id":"revival_slot","title":"进入复活赛","sub":"还剩 1.2 个月抢修。复活赛 72 分就能去春茧。","passed":true},
-        {"min":0,"id":"fail_regional","title":"止步区域赛","sub":"本次区域赛综合分未达 60 分。","end":true}
+      "name": "区域赛 · 南部赛区",
+      "arena": "南部赛区 B 馆主场地",
+      "clock": "区域赛 · 赛场回放",
+      "opponent": "风暴战队",
+      "results": [
+        {
+          "min": 78,
+          "id": "direct",
+          "title": "区域赛直通全国赛",
+          "sub": "已拿到深圳春茧入场券，回实验室备战。",
+          "passed": true
+        },
+        {
+          "min": 60,
+          "id": "revival_slot",
+          "title": "进入复活赛",
+          "sub": "还有一次机会，回实验室准备两台主力车。",
+          "passed": true
+        },
+        {
+          "min": 0,
+          "id": "fail_regional",
+          "title": "止步区域赛",
+          "sub": "本届区域赛止步，回实验室整理交接。",
+          "end": true
+        }
       ]
     },
     "revival": {
-      "name":"全国复活赛","arena":"复活赛技术检阅区","clock":"复活赛 · 赛场回放","opponent":"雁阵战队",
-      "results":[
-        {"min":72,"id":"revived","title":"复活赛突围","sub":"队伍拿到春茧入场券，回实验室备战全国赛。","passed":true},
-        {"min":0,"id":"fail_revival","title":"止步复活赛","sub":"抢修后的样车未能达到 72 分。","end":true}
+      "name": "全国复活赛",
+      "arena": "复活赛技术检阅区",
+      "clock": "复活赛 · 赛场回放",
+      "opponent": "雁阵战队",
+      "results": [
+        {
+          "min": 72,
+          "id": "revived",
+          "title": "复活赛突围",
+          "sub": "队伍拿到春茧入场券，回实验室备战全国赛。",
+          "passed": true
+        },
+        {
+          "min": 0,
+          "id": "fail_revival",
+          "title": "止步复活赛",
+          "sub": "抢修后的样车没能取得出线席位。",
+          "end": true
+        }
       ]
     },
     "national": {
-      "name":"深圳春茧全国总决赛","arena":"深圳春茧 · 主赛场","clock":"全国赛 · 赛场回放","opponent":"南海雷霆",
-      "results":[
-        {"min":90,"id":"champ","title":"全国总冠军","sub":"领奖台上，队长举起了本届冠军奖杯。","passed":true,"end":true},
-        {"min":83,"id":"top4","title":"全国四强","sub":"春茧四强席位上，留下了这一届队员的名字。","passed":true,"end":true},
-        {"min":75,"id":"top8","title":"全国八强","sub":"从实验室一路打到深圳春茧八强。","passed":true,"end":true},
-        {"min":0,"id":"top16","title":"全国十六强","sub":"队旗第一次挂在了今年春茧的主赛场。","passed":true,"end":true}
+      "name": "深圳春茧全国总决赛",
+      "arena": "深圳春茧 · 主赛场",
+      "clock": "全国赛 · 赛场回放",
+      "opponent": "南海雷霆",
+      "results": [
+        {
+          "min": 90,
+          "id": "champ",
+          "title": "全国总冠军",
+          "sub": "领奖台上，队长举起了本届冠军奖杯。",
+          "passed": true,
+          "end": true
+        },
+        {
+          "min": 83,
+          "id": "top4",
+          "title": "全国四强",
+          "sub": "春茧四强席位上，留下了这一届队员的名字。",
+          "passed": true,
+          "end": true
+        },
+        {
+          "min": 75,
+          "id": "top8",
+          "title": "全国八强",
+          "sub": "从实验室一路打到深圳春茧八强。",
+          "passed": true,
+          "end": true
+        },
+        {
+          "min": 0,
+          "id": "top16",
+          "title": "全国十六强",
+          "sub": "队旗第一次挂在了今年春茧的主赛场。",
+          "passed": true,
+          "end": true
+        }
       ]
     }
   },
-  "moments":[
-    {"id":"hero_shot","kind":"highlight","tag":"高光时刻","title":"英雄极限吊射破前哨","desc":"英雄压住坡面，从掩体后把 42mm 弹丸送到了前哨顶部。","condition":{"key":"hero","min":75}},
-    {"id":"chassis_dodge","kind":"highlight","tag":"底盘高光","title":"小陀螺横穿中路","desc":"机械组调顺了舵轮零位，步兵绕开障碍后还能贴着掩体急停。","condition":{"key":"infantry","min":72}},
-    {"id":"vision_lead","kind":"highlight","tag":"视觉高光","title":"提前量正好落在灯条中心","desc":"云台跟住移动装甲板，操作手松开鼠标后照样命中了两次。","condition":{"key":"vision","min":75}},
-    {"id":"cap_sprint","kind":"highlight","tag":"电控高光","title":"过坡最后一脚电正好够用","desc":"电容放电波形稳稳贴着限值，底盘爬坡时裁判系统一直亮着绿灯。","condition":{"key":"supercap","min":70}},
-    {"id":"clean_inspect","kind":"highlight","tag":"检录记录","title":"裁判一次签字放行","desc":"队长递上完整的检录表，收车时连外壳上的胶布都没动。","condition":{"key":"inspect","min":12}},
-    {"id":"rulebook","kind":"highlight","tag":"赛前记录","title":"规则题库终于派上用场","desc":"运营把对应条款和日志摆到同一页，评审当场点头。","condition":{"key":"discount","min":1}},
-    {"id":"scope_trace","kind":"highlight","tag":"硬件记录","title":"示波器留下了关键波形","desc":"电控把调试时的波形和现场日志逐帧对上，答复了评委的追问。","condition":{"key":"scope","min":1}},
-    {"id":"video","kind":"highlight","tag":"队内留档","title":"操作手第一视角存下来了","desc":"操作手把本场回放交给组长。下次联调终于有画面可以逐帧对照。"},
-    {"id":"pit","kind":"highlight","tag":"场边纪实","title":"最后一张检查单传到了车手手上","desc":"发车前五组各签了一次字，工具和备件按次序装回机箱。"},
-    {"id":"radio","kind":"highlight","tag":"场边纪实","title":"队长把关键时间点念给了操作手","desc":"频道里的组长依次报到，运营把出场顺序和裁判手势记进赛后复盘。"},
-    {"id":"vision_glare","kind":"blunder","tag":"裁判判罚","title":"自瞄锁住裁判反光条","desc":"场边一条反光带划过画面，云台瞬间转错方向。视觉组在回放里圈出了误检框。","condition":{"key":"vision","below":68}},
-    {"id":"sentry_drift","kind":"blunder","tag":"故障事故","title":"哨兵在家门口逛街","desc":"供电波动让导航重新初始化，哨兵错过了第一段进攻窗口。","condition":{"key":"supercap","below":65}},
-    {"id":"grinder","kind":"blunder","tag":"检录记录","title":"检录口凌晨上角磨机","desc":"机械组拿出磨过的铝板，评委指了指刀痕，要求复查防护间隙。","condition":{"key":"grinder","min":1}},
-    {"id":"glue_shock","kind":"blunder","tag":"故障事故","title":"热熔胶接线颠过接缝就松了","desc":"底盘一抖，云台反馈断了一拍。工程师从线束里摸出成块的热熔胶。","condition":{"key":"curses","min":3}},
-    {"id":"hot_cv","kind":"blunder","tag":"故障事故","title":"视觉组的热保护先到了","desc":"镜头曝光来不及重设，操作手接管了最后一段瞄准。","condition":{"key":"cvTemp","min":85}},
-    {"id":"weak_hero","kind":"blunder","tag":"火力复盘","title":"英雄第二发偏出了靶面","desc":"射表只校了近端距离，换到远端之后弹道明显偏低。","condition":{"key":"hero","below":50}},
-    {"id":"yellow_card","kind":"blunder","tag":"检录判罚","title":"带着黄牌开局","desc":"检录记录随车带到了赛场，裁判要求本队接受追加合规复查。","condition":{"key":"inspectionPenalty","min":1}}
+  "moments": [
+    {
+      "id": "hero_shot",
+      "kind": "highlight",
+      "tag": "高光时刻",
+      "title": "英雄极限吊射破前哨",
+      "desc": "英雄压住坡面，从掩体后把 42mm 弹丸送到了前哨顶部。",
+      "condition": {
+        "key": "hero",
+        "min": 75
+      }
+    },
+    {
+      "id": "chassis_dodge",
+      "kind": "highlight",
+      "tag": "底盘高光",
+      "title": "小陀螺横穿中路",
+      "desc": "机械组调顺了舵轮零位，步兵绕开障碍后还能贴着掩体急停。",
+      "condition": {
+        "key": "infantry",
+        "min": 72
+      }
+    },
+    {
+      "id": "vision_lead",
+      "kind": "highlight",
+      "tag": "视觉高光",
+      "title": "提前量正好落在灯条中心",
+      "desc": "云台跟住移动装甲板，操作手松开鼠标后照样命中了两次。",
+      "condition": {
+        "key": "vision",
+        "min": 75
+      }
+    },
+    {
+      "id": "cap_sprint",
+      "kind": "highlight",
+      "tag": "电控高光",
+      "title": "过坡最后一脚电正好够用",
+      "desc": "电容放电波形稳稳贴着限值，底盘爬坡时裁判系统一直亮着绿灯。",
+      "condition": {
+        "key": "supercap",
+        "min": 70
+      }
+    },
+    {
+      "id": "clean_inspect",
+      "kind": "highlight",
+      "tag": "检录记录",
+      "title": "裁判一次签字放行",
+      "desc": "队长递上完整的检录表，收车时连外壳上的胶布都没动。",
+      "condition": {
+        "key": "inspect",
+        "min": 12
+      }
+    },
+    {
+      "id": "rulebook",
+      "kind": "highlight",
+      "tag": "赛前记录",
+      "title": "规则题库终于派上用场",
+      "desc": "运营把对应条款和日志摆到同一页，评审当场点头。",
+      "condition": {
+        "key": "discount",
+        "min": 1
+      }
+    },
+    {
+      "id": "scope_trace",
+      "kind": "highlight",
+      "tag": "硬件记录",
+      "title": "示波器留下了关键波形",
+      "desc": "电控把调试时的波形和现场日志逐帧对上，答复了评委的追问。",
+      "condition": {
+        "key": "scope",
+        "min": 1
+      }
+    },
+    {
+      "id": "video",
+      "kind": "highlight",
+      "tag": "队内留档",
+      "title": "操作手第一视角存下来了",
+      "desc": "操作手把本场回放交给组长。下次联调终于有画面可以逐帧对照。"
+    },
+    {
+      "id": "pit",
+      "kind": "highlight",
+      "tag": "场边纪实",
+      "title": "最后一张检查单传到了车手手上",
+      "desc": "发车前五组各签了一次字，工具和备件按次序装回机箱。"
+    },
+    {
+      "id": "radio",
+      "kind": "highlight",
+      "tag": "场边纪实",
+      "title": "队长把关键时间点念给了操作手",
+      "desc": "频道里的组长依次报到，运营把出场顺序和裁判手势记进赛后复盘。"
+    },
+    {
+      "id": "vision_glare",
+      "kind": "blunder",
+      "tag": "裁判判罚",
+      "title": "自瞄锁住裁判反光条",
+      "desc": "场边一条反光带划过画面，云台瞬间转错方向。视觉组在回放里圈出了误检框。",
+      "condition": {
+        "key": "vision",
+        "below": 68
+      }
+    },
+    {
+      "id": "sentry_drift",
+      "kind": "blunder",
+      "tag": "故障事故",
+      "title": "哨兵在家门口逛街",
+      "desc": "供电波动让导航重新初始化，哨兵错过了第一段进攻窗口。",
+      "condition": {
+        "key": "supercap",
+        "below": 65
+      }
+    },
+    {
+      "id": "grinder",
+      "kind": "blunder",
+      "tag": "检录记录",
+      "title": "检录口凌晨上角磨机",
+      "desc": "机械组拿出磨过的铝板，评委指了指刀痕，要求复查防护间隙。",
+      "condition": {
+        "key": "grinder",
+        "min": 1
+      }
+    },
+    {
+      "id": "glue_shock",
+      "kind": "blunder",
+      "tag": "故障事故",
+      "title": "热熔胶接线颠过接缝就松了",
+      "desc": "底盘一抖，云台反馈断了一拍。工程师从线束里摸出成块的热熔胶。",
+      "condition": {
+        "key": "curses",
+        "min": 3
+      }
+    },
+    {
+      "id": "hot_cv",
+      "kind": "blunder",
+      "tag": "故障事故",
+      "title": "视觉组的热保护先到了",
+      "desc": "镜头曝光来不及重设，操作手接管了最后一段瞄准。",
+      "condition": {
+        "key": "cvTemp",
+        "min": 85
+      }
+    },
+    {
+      "id": "weak_hero",
+      "kind": "blunder",
+      "tag": "火力复盘",
+      "title": "英雄第二发偏出了靶面",
+      "desc": "射表只校了近端距离，换到远端之后弹道明显偏低。",
+      "condition": {
+        "key": "hero",
+        "below": 50
+      }
+    },
+    {
+      "id": "yellow_card",
+      "kind": "blunder",
+      "tag": "检录判罚",
+      "title": "带着黄牌开局",
+      "desc": "检录记录随车带到了赛场，裁判要求本队接受追加合规复查。",
+      "condition": {
+        "key": "inspectionPenalty",
+        "min": 1
+      }
+    },
+    {
+      "id": "feeder_ok",
+      "kind": "highlight",
+      "tag": "高光",
+      "title": "四分钟演示一次跑完",
+      "desc": "机械组举起通过验收的工单。",
+      "condition": {
+        "key": "double_brush_ok",
+        "min": 1
+      }
+    },
+    {
+      "id": "second_gen",
+      "kind": "highlight",
+      "tag": "高光",
+      "title": "一代探坑，二代夺旗",
+      "desc": "二代样车扛住了连续回合。",
+      "condition": {
+        "key": "gen2",
+        "min": 1
+      }
+    },
+    {
+      "id": "pilot_show",
+      "kind": "highlight",
+      "tag": "高光",
+      "title": "封车后的操作手秀场",
+      "desc": "队里把最后一段工期换成了实车训练。",
+      "condition": {
+        "key": "trained",
+        "min": 1
+      }
+    },
+    {
+      "id": "revival_pair",
+      "kind": "highlight",
+      "tag": "高光",
+      "title": "复活赛两车接力",
+      "desc": "缩编后的两台车配合紧凑。",
+      "condition": {
+        "key": "pair",
+        "min": 1
+      }
+    },
+    {
+      "id": "feeder_jam",
+      "kind": "blunder",
+      "tag": "现场",
+      "title": "演示中途卡住了",
+      "desc": "队员对着倒计时干瞪眼。",
+      "condition": {
+        "key": "jam",
+        "min": 1
+      }
+    },
+    {
+      "id": "handeye",
+      "kind": "blunder",
+      "tag": "现场",
+      "title": "近端全过，远端全偏",
+      "desc": "场馆复测记录里留着一项空白。",
+      "condition": {
+        "key": "handEyeErr",
+        "min": 1
+      }
+    },
+    {
+      "id": "pass_torn",
+      "kind": "blunder",
+      "tag": "现场",
+      "title": "撕下 PASS 卡跑回修车区",
+      "desc": "候场区的意外占用了热身时间。",
+      "condition": {
+        "key": "torn",
+        "min": 1
+      }
+    },
+    {
+      "id": "power_card",
+      "kind": "blunder",
+      "tag": "现场",
+      "title": "BO3 功率判罚断电",
+      "desc": "记分台亮出了功率警告。",
+      "condition": {
+        "key": "trip",
+        "min": 1
+      }
+    },
+    {
+      "id": "last_day",
+      "kind": "blunder",
+      "tag": "现场",
+      "title": "最后一天的新代码原地自旋",
+      "desc": "操作手喊了暂停，大家想起了那个深夜提交。",
+      "condition": {
+        "key": "lastDay",
+        "min": 1
+      }
+    },
+    {
+      "id": "smoke",
+      "kind": "blunder",
+      "tag": "现场",
+      "title": "检录口一缕白烟",
+      "desc": "硬件组拎起备件箱跑来。",
+      "condition": {
+        "key": "hotplug",
+        "min": 1
+      }
+    }
   ],
-  "judges":[
-    {"name":"裁判长","role":"规则合规监督","weights":{"rule":0.7,"mech":0.3},"quotes":{"high":["从检录单到裁判日志，都经得起再查一遍。","这份合规记录，下一届可以拿来当范本。"],"mid":["基本项过线，接线和防护最好再复查一遍。"],"low":["先把裁判日志逐项对上，再谈场上表现。"]},"specific":[{"moment":"yellow_card","band":"low","text":"检录的黄牌一直记在案上，下届先把车送来早检。"}]},
-    {"name":"激情解说","role":"主舞台演播席","weights":{"fire":0.6,"chassis":0.4},"quotes":{"high":["看到没有！火力窗口一开，底盘刚好跟上。"],"mid":["有火力也有位置，就差把两个时间点对上。"],"low":["屏幕上的射击窗口过去了，车还在找位置。"]},"specific":[{"moment":"hero_shot","band":"high","text":"我站起来了！那一发吊射，进攻窗口只剩一眨眼。"}]},
-    {"name":"毒舌友队老登","role":"隔壁理工退役队长","weights":{"chassis":0.5,"cv":0.5},"quotes":{"high":["底盘和视觉都敢放手跑，我当年可没这个胆。"],"mid":["看回放时把误检框画出来，这问题我当年也吃过。"],"low":["小陀螺和自瞄还各忙各的，回实验室先共用一条时间轴。"]},"specific":[{"moment":"vision_glare","band":"mid","text":"那条反光带我都替你记住了，下届先拿它做回归。"}]},
-    {"name":"官方技术评审","role":"研发与工程评审","weights":{"ctrl":0.6,"mech":0.4},"quotes":{"high":["负载变化的几个瞬间都稳住了，技术记录也完整。"],"mid":["机构能工作，供电和线束的裕量还值得再看。"],"low":["下一轮联调先把机械卡顿和电流尖峰放到一张图上。"]},"specific":[{"moment":"glue_shock","band":"low","text":"录像和断电时间对上了。胶能固定导线，承担不了连接器的工作。"}]}
+  "judges": [
+    {
+      "name": "裁判长",
+      "role": "规则合规监督",
+      "weights": {
+        "rule": 0.7,
+        "mech": 0.3
+      },
+      "quotes": {
+        "high": [
+          "从检录单到裁判日志，都经得起再查一遍。",
+          "这份合规记录，下一届可以拿来当范本。"
+        ],
+        "mid": [
+          "基本项过线，接线和防护最好再复查一遍。"
+        ],
+        "low": [
+          "先把裁判日志逐项对上，再谈场上表现。"
+        ]
+      },
+      "specific": [
+        {
+          "moment": "yellow_card",
+          "band": "low",
+          "text": "检录的黄牌一直记在案上，下届先把车送来早检。"
+        },
+        {
+          "moment": "power_card",
+          "band": "low",
+          "text": "记分台已经记下了功率告警，把场上日志和整备记录对起来。"
+        }
+      ]
+    },
+    {
+      "name": "激情解说",
+      "role": "主舞台演播席",
+      "weights": {
+        "fire": 0.6,
+        "chassis": 0.4
+      },
+      "quotes": {
+        "high": [
+          "看到没有！火力窗口一开，底盘刚好跟上。"
+        ],
+        "mid": [
+          "有火力也有位置，就差把两个时间点对上。"
+        ],
+        "low": [
+          "屏幕上的射击窗口过去了，车还在找位置。"
+        ]
+      },
+      "specific": [
+        {
+          "moment": "hero_shot",
+          "band": "high",
+          "text": "我站起来了！那一发吊射，进攻窗口只剩一眨眼。"
+        },
+        {
+          "moment": "handeye",
+          "band": "mid",
+          "text": "近端测得漂亮，远端那张验收单呢？"
+        }
+      ]
+    },
+    {
+      "name": "毒舌友队老登",
+      "role": "隔壁理工退役队长",
+      "weights": {
+        "chassis": 0.5,
+        "cv": 0.5
+      },
+      "quotes": {
+        "high": [
+          "底盘和视觉都敢放手跑，我当年可没这个胆。"
+        ],
+        "mid": [
+          "看回放时把误检框画出来，这问题我当年也吃过。"
+        ],
+        "low": [
+          "小陀螺和自瞄还各忙各的，回实验室先共用一条时间轴。"
+        ]
+      },
+      "specific": [
+        {
+          "moment": "vision_glare",
+          "band": "mid",
+          "text": "那条反光带我都替你记住了，下届先拿它做回归。"
+        }
+      ]
+    },
+    {
+      "name": "官方技术评审",
+      "role": "研发与工程评审",
+      "weights": {
+        "ctrl": 0.6,
+        "mech": 0.4
+      },
+      "quotes": {
+        "high": [
+          "负载变化的几个瞬间都稳住了，技术记录也完整。"
+        ],
+        "mid": [
+          "机构能工作，供电和线束的裕量还值得再看。"
+        ],
+        "low": [
+          "下一轮联调先把机械卡顿和电流尖峰放到一张图上。"
+        ]
+      },
+      "specific": [
+        {
+          "moment": "glue_shock",
+          "band": "low",
+          "text": "录像和断电时间对上了。胶能固定导线，承担不了连接器的工作。"
+        }
+      ]
+    }
   ],
-  "danmaku":[
-    {"text":"开了开了，先看底盘","cls":"cyan"},{"text":"老登在实验室看转播","cls":""},{"text":"把裁判日志备份一下！","cls":""},{"text":"导播切到操作手了","cls":"cyan"},{"text":"最后一轮，稳住","cls":""},{"text":"技术组也在等分数","cls":""},{"text":"这发吊射太准了！","cls":"gold","moment":"hero_shot"},{"text":"谁把反光条贴在这儿了","cls":"","moment":"vision_glare"},{"text":"哨兵又在自家门口转圈","cls":"","moment":"sentry_drift"},{"text":"波形都截图了，讲究","cls":"cyan","moment":"scope_trace"}
+  "danmaku": [
+    {
+      "text": "开了开了，先看底盘",
+      "cls": "cyan"
+    },
+    {
+      "text": "老登在实验室看转播",
+      "cls": ""
+    },
+    {
+      "text": "把裁判日志备份一下！",
+      "cls": ""
+    },
+    {
+      "text": "导播切到操作手了",
+      "cls": "cyan"
+    },
+    {
+      "text": "最后一轮，稳住",
+      "cls": ""
+    },
+    {
+      "text": "技术组也在等分数",
+      "cls": ""
+    },
+    {
+      "text": "这发吊射太准了！",
+      "cls": "gold",
+      "moment": "hero_shot"
+    },
+    {
+      "text": "谁把反光条贴在这儿了",
+      "cls": "",
+      "moment": "vision_glare"
+    },
+    {
+      "text": "哨兵又在自家门口转圈",
+      "cls": "",
+      "moment": "sentry_drift"
+    },
+    {
+      "text": "波形都截图了，讲究",
+      "cls": "cyan",
+      "moment": "scope_trace"
+    },
+    {
+      "moment": "feeder_ok",
+      "text": "四分钟演示一次跑完！",
+      "cls": "cyan"
+    },
+    {
+      "moment": "second_gen",
+      "text": "一代探坑，二代夺旗！",
+      "cls": "cyan"
+    },
+    {
+      "moment": "pilot_show",
+      "text": "封车后的操作手秀场！",
+      "cls": "cyan"
+    },
+    {
+      "moment": "revival_pair",
+      "text": "复活赛两车接力！",
+      "cls": "cyan"
+    },
+    {
+      "moment": "feeder_jam",
+      "text": "演示中途卡住了！",
+      "cls": "gold"
+    },
+    {
+      "moment": "handeye",
+      "text": "近端全过，远端全偏！",
+      "cls": "gold"
+    },
+    {
+      "moment": "pass_torn",
+      "text": "撕下 PASS 卡跑回修车区！",
+      "cls": "gold"
+    },
+    {
+      "moment": "power_card",
+      "text": "BO3 功率判罚断电！",
+      "cls": "gold"
+    },
+    {
+      "moment": "last_day",
+      "text": "最后一天的新代码原地自旋！",
+      "cls": "gold"
+    },
+    {
+      "moment": "smoke",
+      "text": "检录口一缕白烟！",
+      "cls": "gold"
+    }
   ]
 }

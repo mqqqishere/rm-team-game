@@ -98,5 +98,45 @@
     "id": "core_three",
     "name": "三线出征",
     "desc": "放弃至少三条路线仍打进全国赛。"
+  },
+  {
+    "id": "freeze_philosopher",
+    "name": "封车哲学家",
+    "desc": "提前封车训练并打进全国赛。"
+  },
+  {
+    "id": "last_day_victim",
+    "name": "最后一天魔咒受害者",
+    "desc": "未测版本在赛场上出了事故。"
+  },
+  {
+    "id": "rm_award_open_source",
+    "name": "开源传承之光",
+    "desc": "年度文档达到开源奖标准。"
+  },
+  {
+    "id": "hotplug_legend",
+    "name": "带电热插拔神人",
+    "desc": "热插拔事故后完成维修并完赛。"
+  },
+  {
+    "id": "voucher_master",
+    "name": "实物券白嫖大师",
+    "desc": "在涨价期使用两张实物券。"
+  },
+  {
+    "id": "repechage_cinderella",
+    "name": "复活赛绝境翻盘王",
+    "desc": "从修车区抢修，经复活赛闯入全国四强。"
+  },
+  {
+    "id": "kairo_monster",
+    "name": "春茧怪兽工程师",
+    "desc": "单条路线达到 200 分。"
+  },
+  {
+    "id": "phoenix_dynasty",
+    "name": "休赛期凤凰涅槃",
+    "desc": "整顿后的战队打入全国赛。"
   }
 ]

@@ -290,6 +290,7 @@ window.RMLabCanvas = function(state,onOldeng) {
     const step = oldeng.state === "idle" ? 0 : (Math.floor(t / 160) % 2);
     g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect((oldeng.x + 1) | 0, (oldeng.y + 13) | 0, 8, 2);
     g.drawImage(crew.oldeng, oldeng.x | 0, (oldeng.y - step) | 0);
+    if(state.lab.oldeng.visitor){g.save();g.font='8px sans-serif';g.textAlign='center';g.fillStyle='#e9bd75';g.fillText(state.lab.oldeng.visitor.name,oldeng.x+5,oldeng.y-9);g.restore();}
     P(oldeng.x + 9, oldeng.y + 9, 4, 4, "#3A2E26"); // 公文包
     if (oldeng.state === "idle" && (state.lab.oldeng.visitClicks || 0) < 5 && Math.floor(t / 500) % 2) {
       P(oldeng.x + 3, oldeng.y - 6, 3, 4, "#E9B341"); P(oldeng.x + 4, oldeng.y - 7, 1, 6, "#E9B341");

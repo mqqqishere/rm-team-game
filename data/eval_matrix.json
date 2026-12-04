@@ -1,0 +1,172 @@
+{
+  "routeScale": {
+    "infantry": 95,
+    "hero": 95,
+    "engineer": 105,
+    "sentry": 100,
+    "vision": 85,
+    "supercap": 80,
+    "dart": 115
+  },
+  "poolScale": [
+    150,
+    120,
+    90,
+    95
+  ],
+  "featureNames": [
+    "infantry",
+    "hero",
+    "engineer",
+    "sentry",
+    "vision",
+    "supercap",
+    "dart",
+    "mechPts",
+    "ctrlPts",
+    "hwPts",
+    "cvPts",
+    "pilot",
+    "doc",
+    "reliability",
+    "generation",
+    "quality"
+  ],
+  "stages": {
+    "qualification": [
+      6,
+      5,
+      4,
+      3,
+      3,
+      3,
+      1,
+      5,
+      3,
+      3,
+      2,
+      4,
+      10,
+      2,
+      1,
+      7
+    ],
+    "regional": [
+      7,
+      6,
+      4,
+      4,
+      6,
+      6,
+      2,
+      4,
+      4,
+      3,
+      3,
+      8,
+      4,
+      5,
+      4,
+      5
+    ],
+    "revival": [
+      6,
+      6,
+      5,
+      5,
+      5,
+      5,
+      2,
+      3,
+      4,
+      3,
+      3,
+      10,
+      3,
+      5,
+      3,
+      4
+    ],
+    "national": [
+      5,
+      6,
+      5,
+      5,
+      7,
+      7,
+      4,
+      4,
+      5,
+      5,
+      5,
+      8,
+      4,
+      6,
+      7,
+      5
+    ]
+  },
+  "ruleDelta": {
+    "hero_up": {
+      "hero": 4,
+      "vision": 2
+    },
+    "strict_cap": {
+      "supercap": 5,
+      "quality": 2
+    },
+    "vision_nav": {
+      "sentry": 4,
+      "vision": 3
+    },
+    "chassis_power": {
+      "infantry": 3,
+      "hwPts": 3
+    },
+    "ramp": {
+      "mechPts": 4
+    },
+    "referee_mount": {
+      "doc": 4
+    },
+    "mining": {
+      "engineer": 5,
+      "pilot": 3
+    },
+    "auto_sentry": {
+      "sentry": 6,
+      "vision": 2
+    },
+    "dart_target": {
+      "dart": 5,
+      "vision": 2
+    },
+    "field_service": {
+      "reliability": 4,
+      "doc": 2
+    }
+  },
+  "synergy": {
+    "infantry": [
+      "supercap",
+      4
+    ],
+    "hero": [
+      "vision",
+      4
+    ],
+    "sentry": [
+      "vision",
+      "supercap",
+      6
+    ],
+    "engineer": [
+      "pilot",
+      5
+    ],
+    "dart": [
+      "vision",
+      4
+    ]
+  }
+}

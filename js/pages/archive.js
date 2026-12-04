@@ -8,7 +8,7 @@
     article.append(el('strong',label),el('p',description));body.append(article);
   }
   function download() {
-    const run=RMStore.loadRun(),backup={format:'rm-team-season',version:2,meta:RMStore.loadMeta(),run};
+    const run=RMStore.loadRun(),backup={format:'rm-team-season',version:3,meta:RMStore.loadMeta(),run};
     const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
     const link=document.createElement('a');link.href=url;link.download='RM战队-'+(run?.seasonLabel || '队史')+'-存档.json';link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -18,17 +18,19 @@
     const num=(n,lo=0,hi=1e12)=>Number.isFinite(n)&&n>=lo&&n<=hi;
     const str=t=>typeof t==='string', color=t=>/^#[\da-f]{6}$/i.test(t);
     const car=c=>c && str(c.id) && str(c.name) && RMStore.routeSpecs.some(r=>r.id===c.routeId) && num(c.bonusPct,0,100) && num(c.costDiscount);
-    if(file?.format!=='rm-team-season' || ![1,2].includes(file.version) || m?.version!==1 || !num(m.seasonNumber,2027,99999)
+    if(file?.format!=='rm-team-season' || ![1,2,3].includes(file.version) || ![1,2].includes(m?.version) || !num(m.seasonNumber,2027,99999)
        || !Array.isArray(m.garage) || !m.garage.every(car) || !Array.isArray(m.hallOfFame) || !m.achievements || typeof m.achievements!=='object'
        || (m.teamColor && !color(m.teamColor))) return false;
     const dynasty=m.activeDynasty;
-    if(dynasty && (!str(dynasty.teamName)||!color(dynasty.teamColor)||!RMData.origins.some(o=>o.id===dynasty.originId)||!RMStore.dimIds.every(k=>Number.isInteger(dynasty.dims?.[k])&&num(dynasty.dims[k],1,9))))return false;
+    if(dynasty && (!str(dynasty.teamName)||!color(dynasty.teamColor)||!RMData.origins.some(o=>o.id===dynasty.originId)||!RMStore.dimIds.every(k=>Number.isInteger(dynasty.dims?.[k])&&num(dynasty.dims[k],1,10))))return false;
+    if(m.version===1)RMEng.meta(m);
+    if(!m.knowledgeBase||!num(m.knowledgeBase.level,0,4)||!num(m.knowledgeBase.xp,0,100)||!Array.isArray(m.alumni)||!m.alumni.length||!m.alumni.every(a=>str(a.name)&&str(a.squadId))||!Array.isArray(m.labHeirlooms)||!m.labHeirlooms.every(k=>RMEng.fixed.includes(k))||!m.garage.every(c=>num(c.inheritPts,0,999)&&num(c.generation,1)&&num(c.docScore,0,100)&&Array.isArray(c.techGenes)&&c.techGenes.every(k=>RMEng.genes.includes(k))))return false;
     if(s===null) return true;
-    if(s?.version===1 && s.routes?.length===4) RMStore.migrateRun(s);
-    if(!s || s.version!==2 || !['lab','card','match','report'].includes(s.scene) || !str(s.runId) || !str(s.teamName) || !color(s.teamColor)
+    if([1,2].includes(s?.version)) RMStore.migrateRun(s,m);
+    if(!s || s.version!==3 || !s.engineering || !num(s.engineering.docScore,0,100)||!num(s.engineering.pilotSync,0,100)||!RMEng.pools.every(k=>num(s.teamStats?.[k]))||!['cnc','pcb','filament'].every(k=>num(s.vouchers?.[k]))||!s.flags||!Array.isArray(s.heirlooms)||!Array.isArray(s.alumni)||!Array.isArray(s.eventQueue) || !['lab','card','match','report'].includes(s.scene) || !str(s.runId) || !str(s.teamName) || !color(s.teamColor)
        || !s.dims || !RMStore.dimIds.every(k=>num(s.dims[k],1,10)) || !RMData.origins.some(o=>o.id===s.originId)
        || !num(s.monthFloat,0,12.001) || !Number.isFinite(s.freeCash) || ![1,2,4].includes(s.speed)
-       || !Array.isArray(s.routes) || s.routes.length!==7 || !RMStore.routeSpecs.every(r=>s.routes.some(x=>x.id===r.id && num(x.pct,0,100) && num(x.baseCost,1) && num(x.poolRemaining) && num(x.allocatedTotal) && Array.isArray(x.squadIds) && Array.isArray(x.notches) && Array.isArray(x.unlockedMilestones)))
+       || !Array.isArray(s.routes) || s.routes.length!==7 || !RMStore.routeSpecs.every(r=>s.routes.some(x=>x.id===r.id && num(x.pts,0,999) && num(x.baseCost,1) && num(x.poolRemaining) && num(x.allocatedTotal) && Array.isArray(x.squadIds) && Array.isArray(x.notches) && Array.isArray(x.unlockedMilestones)))
        || !Array.isArray(s.squads) || !['mech','ctrl','hw','cv','ops'].every(id=>s.squads.some(g=>g.id===id && num(g.heads) && num(g.eff,0,100) && num(g.temp,0,100) && Array.isArray(g.traits)))
        || !s.ledger || !Array.isArray(s.ledger.notableMoments) || !s.lab?.oldeng || !Array.isArray(s.lab.facilities) || !s.deck || !Array.isArray(s.deck.curses) || !Array.isArray(s.deck.unlockedCards) || !Array.isArray(s.deck.nextBattleModifiers)
        || !['chatLog','matchHistory','rules','triggeredMilestones','usedEventIds','labDebuffs','newAchievements','earnedAchievements'].every(k=>Array.isArray(s[k]))
@@ -44,6 +46,11 @@
       const b=s.battle, boss=RMData.bosses.find(x=>x.id===b.bossId);
       if(!boss || !Number.isInteger(b.turn) || !num(b.turn,1,boss.actions.length) || !Array.isArray(b.log) ||
          ![b.hand,b.draw,b.discard].every(p=>Array.isArray(p) && p.every(t=>t && cardIds.has(t.id)))) return false;
+    }
+    if(s.preflight){
+      for(const [stage,p] of Object.entries(s.preflight)){
+        if(!Object.hasOwn(stages,stage)||!p||!['pass','lights','tactics','done'].includes(p.step)||!Number.isInteger(p.lit)||!num(p.lit,0,4)||!Array.isArray(p.lights)||p.lights.length!==4||!p.lights.every(v=>typeof v==='boolean'))return false;
+      }
     }
     if(s.matchPending && (!Object.hasOwn(stages,s.matchPending.stage) ||
        !['moments','judges','dims','danmaku'].every(k=>Array.isArray(s.matchPending[k])))) return false;
@@ -80,7 +87,7 @@
   }
   function open(kind) {
     const meta=RMStore.loadMeta();document.getElementById('archiveTitle').textContent=titles[kind];body.replaceChildren();
-    if(kind==='garage') for(const c of meta.garage) entry(c.name,c.rankTag+'。继承进度 +'+c.bonusPct+'%，专项造价减 ¥'+c.costDiscount+'。'+(c.defectNote||''));
+    if(kind==='garage') for(const c of meta.garage) entry(c.name,c.rankTag+'。传承 +'+c.inheritPts+' 分，专项造价减 ¥'+c.costDiscount+'。'+(c.defectNote||''));
     if(kind==='achieve') {
       body.append(el('p',Object.keys(meta.achievements).length+' / '+RMData.achievements.length+' 项已解锁'));
       for(const a of RMData.achievements) entry((meta.achievements[a.id]?'已解锁 · ':'待解锁 · ')+a.name,a.desc,!!meta.achievements[a.id]);
@@ -95,5 +102,5 @@
   document.querySelectorAll('[data-archive]').forEach(b=>b.onclick=()=>open(b.dataset.archive));
   document.getElementById('closeArchive').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  window.RMArchive={open};
+  window.RMArchive={open,validate};
 })();

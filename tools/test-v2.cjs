@@ -1,10 +1,10 @@
-/* Deterministic regression checks for the V2 season model. Run from any directory. */
+/* Deterministic regression checks for the shared season mechanics. Run from any directory. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const storage=new Map(), root=path.join(__dirname,'..');
 const context={console,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}};
 context.window=context;vm.createContext(context);
-for(const file of ['data','store','event_engine','sim','card_synthesizer','card_engine','match_engine'])
+for(const file of ['data','engineering','store','event_engine','sim','card_synthesizer','card_engine','match_engine'])
   vm.runInContext(fs.readFileSync(path.join(root,'js',file+'.js'),'utf8'),context,{filename:file});
 const {RMStore:S,RMData:D,RMSim:sim,RMEvents:E,RMSynth:synth,RMCard:C,RMMatch:M}=context;
 function start(origin='grind',options={}){
@@ -15,28 +15,28 @@ function start(origin='grind',options={}){
 const r=(s,id)=>s.routes.find(x=>x.id===id);
 const pools=s=>Array.from(s.routes,x=>x.poolRemaining);
 const step=(s,n)=>{for(let i=0;i<n;i++)sim.tick(s,.25);};
-const openCalendar=s=>{s.triggeredMilestones=sim.milestones.map(m=>m[1]);s.nextEventMonth=100;};
-let s=start();assert.equal(s.version,2);assert.equal(s.ledger.totalRaised,9600);assert.equal(s.routes.length,7);
+const openCalendar=s=>{s.triggeredMilestones=sim.milestones.map(m=>m[1]);s.nextEventMonth=100;s.routes.forEach(r=>{r.milestoneV1Asked=true;r.milestoneV2Asked=true;});};
+let s=start();assert.equal(s.version,3);assert.equal(s.ledger.totalRaised,9600);assert.equal(s.routes.length,7);
 const dart=r(s,'dart');dart.poolRemaining=dart.allocatedTotal=1000;openCalendar(s);step(s,360);
 assert.equal(dart.poolRemaining,1000);assert.equal(dart.pct,0);
 s.monthFloat=2.499;s.speed=1;const before=dart.poolRemaining;sim.tick(s);
-const burn=dart.baseCost/(dart.planEndMonth-dart.startMonth)*sim.tier(dart).burn*.25*(.25/45-.001);
+const burn=dart.baseCost/(dart.planEndMonth-dart.startMonth)*sim.tier(dart).burn*.25*(.25/135-.001);
 assert.ok(Math.abs(before-dart.poolRemaining-burn)<1e-7);
 s.monthFloat=4.46;const frozen=pools(s), progress=Array.from(s.routes,x=>x.pct),g=s.squads[0];const cool=g.temp;
 step(s,12);assert.deepEqual(pools(s),frozen);assert.deepEqual(Array.from(s.routes,x=>x.pct),progress);assert.ok(g.temp<cool);
 const temp=g.temp,risk=g.gpaRisk,eff=g.eff;assert.ok(sim.setStop(s,'push'));step(s,15);
-assert.ok(g.temp>temp && g.gpaRisk>risk && g.eff<eff);assert.ok(r(s,'infantry').poolRemaining<frozen[0] && r(s,'infantry').pct>progress[0]);
+assert.ok(g.temp>temp && g.gpaRisk>risk && g.eff>=eff);assert.ok(r(s,'infantry').poolRemaining<frozen[0] && r(s,'infantry').pct>progress[0]);
 s=start();openCalendar(s);s.labDebuffs.push({id:'visit',label:'迎检整理',effDelta:-100,untilMonth:1});
 const frozenAgain=pools(s);step(s,8);assert.deepEqual(pools(s),frozenAgain);const relation=s.dims.school;
 sim.setStop(s,'push');sim.setStop(s,'rest');sim.setStop(s,'push');assert.equal(s.dims.school,relation-1);
 assert.equal(E.eventById('holiday').choices.length,3);
 s=start();openCalendar(s);E.open(s,'exam');E.resolve(s,0);assert.equal(s.deck.djiDiscountUnlocked,false);
-sim.setStop(s,'push');step(s,48);assert.equal(s.deck.djiDiscountUnlocked,false);assert.equal(s.examScore,89);
-s=start();openCalendar(s);E.open(s,'exam');E.resolve(s,0);step(s,48);assert.equal(s.deck.djiDiscountUnlocked,true);
+sim.setStop(s,'push');step(s,150);assert.equal(s.deck.djiDiscountUnlocked,false);assert.equal(s.examScore,89);
+s=start();openCalendar(s);E.open(s,'exam');E.resolve(s,0);step(s,150);assert.equal(s.deck.djiDiscountUnlocked,true);
 console.log('✓ 开工边界、期末与事件停工、复工代价和一次性违约');
 s=start();const cost=E.eventById('gm6020').choices[0].effects.find(x=>x.op==='cash');
-assert.equal(E.amountFor(s,cost),-1300);s.monthFloat=7;assert.equal(E.amountFor(s,cost),-2020);
-s.deck.djiDiscountUnlocked=true;s.lab.facilities.push('blanket');assert.equal(E.amountFor(s,cost),-710);
+assert.equal(E.amountFor(s,cost),-1200);s.monthFloat=7;assert.equal(E.amountFor(s,cost),-1860);
+s.deck.djiDiscountUnlocked=true;s.lab.facilities.push('blanket');assert.equal(E.amountFor(s,cost),-650);
 assert.equal(D.bosses.find(b=>b.id==='dean').grant.major,6500);
 s.scene='card';s.activeCardEncounter='dean';let b=C.start(s,()=>.25);s.freeCash=499;
 for(const id of ['debt','cashAdvance']){b.hand=[{id,key:1}];b.energy=3;assert.ok(C.inspectCard(s,0).insufficient);assert.equal(C.play(s,0),false);assert.equal(s.freeCash,499);}
@@ -44,18 +44,18 @@ b.persuade=53;b.hand=[{id:'openSrc',key:45}];C.play(s,0);assert.equal(b.result.o
 console.log('✓ 季节价格、折扣与减损、实战奖励、资金不足拦截');
 s=start();assert.equal(s.routes.filter(x=>x.mode==='parallel').length,2);assert.equal(sim.scheduleRoute(s,'dart','parallel'),false);
 assert.ok(sim.focus(s,'hero'));assert.equal(s.routes.filter(x=>x.focus).length,1);
-const d=r(s,'dart');d.poolRemaining=1000;d.pct=15;const cash=s.freeCash;
-assert.ok(sim.abandon(s,'dart'));assert.equal(s.freeCash-cash,975);assert.equal(sim.abandon(s,'dart'),false);
+const d=r(s,'dart');d.poolRemaining=1000;d.pts=15;const cash=s.freeCash;
+assert.ok(sim.abandon(s,'dart'));assert.equal(s.freeCash-cash,953);assert.equal(sim.abandon(s,'dart'),false);
 assert.equal(sim.topup(s,'dart'),false);assert.equal(sim.focus(s,'dart'),false);
-s.routes.forEach(r=>r.pct=35);assert.ok(M.evaluate(s,'qualification').score<48);assert.ok(!M.evaluate(s,'qualification').core.includes(d.name));
+s.routes.forEach(r=>r.pts=25);assert.ok(M.evaluate(s,'qualification').score<48);assert.ok(!M.evaluate(s,'qualification').core.includes(d.name));
 const old=r(s,'hero').poolRemaining;s.squads.find(g=>g.id==='hw').heads=0;s.monthFloat=2;openCalendar(s);step(s,8);assert.equal(r(s,'hero').poolRemaining,old);
 const donor=s.squads.find(g=>g.id==='mech');donor.heads=5;assert.ok(sim.lend(s,'mech','hw'));step(s,8);assert.ok(r(s,'hero').poolRemaining<old);
-s=start('startup');s.freeCash=20000;for(const f of D.facilities.slice(0,3))assert.ok(sim.buy(s,f.id));assert.equal(sim.buy(s,'scope'),false);
+s=start('startup');s.freeCash=20000;for(const f of D.facilities.slice(0,2))assert.ok(sim.buy(s,f.id));assert.equal(sim.buy(s,D.facilities[2].id),false);
 console.log('✓ 排期上限、拆车现金与计分、零人停摆、借调与工位槽');
-s=start();r(s,'infantry').pct=26;const finance=synth.synthesize(s,'finance');assert.ok(finance.entries.length>=18 && finance.entries.length<=24);
+s=start();r(s,'infantry').pts=36;const finance=synth.synthesize(s,'finance');assert.ok(finance.entries.length>=18 && finance.entries.length<=24);
 assert.ok(finance.entries.some(t=>t.face?.title.includes('步兵电驱')));assert.ok(!finance.entries.some(t=>t.face?.title.includes('必进春茧')));
-r(s,'infantry').pct=92;s.squads[0].temp=86;s.squads[0].heads=1;
-const inspect=synth.synthesize(s,'inspect');assert.ok(inspect.entries.some(t=>t.face?.grade===90));assert.ok(inspect.entries.some(t=>t.id==='strain'));
+r(s,'infantry').pts=148;s.squads[0].temp=86;s.squads[0].heads=1;
+const inspect=synth.synthesize(s,'inspect');assert.ok(inspect.entries.some(t=>t.face?.grade===145));assert.ok(inspect.entries.some(t=>t.id==='strain'));
 assert.ok(!inspect.entries.some(t=>t.face?.title.includes('比价')));assert.ok(inspect.shortCrew);s.lab.facilities.push('scope');
 assert.ok(synth.synthesize(s,'inspect').removed);s.scene='card';s.activeCardEncounter='inspect';assert.equal(C.start(s).energy,2);
 console.log('✓ 四种场景按资产合成、研发分级、临时隐患、缺员与示波器');

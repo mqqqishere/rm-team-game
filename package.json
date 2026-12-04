@@ -1,9 +1,9 @@
 {
   "name": "rm-team-game",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
-    "test": "node tools/test-v2.cjs",
+    "test": "node tools/test-v2.cjs && node tools/test-v3.cjs",
     "build": "node tools/sync-data.cjs",
     "sync-data": "node tools/sync-data.cjs",
     "build:offline": "node tools/build-offline.cjs"

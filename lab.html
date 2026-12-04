@@ -450,7 +450,7 @@ body.lab {
 .chart{overflow-y:auto;overscroll-behavior:contain;align-items:start}.row-labels,.track-area{grid-template-rows:38px repeat(7,42px) 18px}.row-labels>div{align-self:stretch;padding-top:4px}.chart{grid-template-columns:minmax(230px,23%) minmax(0,1fr)}.route-brief{bottom:3px}.deck-open{background:none;border:0;color:inherit;cursor:pointer;padding:3px}.vitals .near{font-weight:bold;color:var(--whiteboard);border-bottom:1px dashed var(--aluminum)}#facilitySlots{position:absolute;inset:0;pointer-events:none}#facilitySlots button{pointer-events:auto;transform:translate(-50%,-50%);padding:1px 4px;min-height:25px;line-height:1.25;color:var(--whiteboard);background:#222934db}.slot:focus-visible,.slot:hover{outline:2px solid var(--whiteboard)}
 #planningPanel{width:min(460px,calc(100% - 24px));max-height:76dvh;overflow:auto;padding:16px;background:var(--extrusion);color:var(--whiteboard);border:1px solid #546071}#planningPanel::backdrop{background:#10141cbc}#planningBody button{margin:4px;min-height:38px}.deck-line{border-top:1px solid #444c59;padding:6px 0;font-size:13px}.deck-line small{display:block;color:var(--aluminum)}.choice .insolvent{border:1px dashed #675a3f;color:var(--ink);background:#e9dcc2}.cost .cash-tag{color:var(--ink)}
 @media(max-width:900px){.chart{grid-template-columns:minmax(0,1fr);max-height:55dvh;overflow:auto}.track-area{grid-template-rows:38px repeat(7,72px) 18px}.row-labels{display:none}.vitals .deck-count{display:flex}.vitals{gap:5px}.deck-open{font-size:12px;padding:0;white-space:nowrap}.vitals .money{font-size:18px}.team b{font-size:14px}.deck-open .curse{font-family:var(--f-sans);font-size:10px}.topbar .team{overflow:hidden}.team b{display:block;overflow:hidden;text-overflow:ellipsis}.topbar .team>div{min-width:0}#facilitySlots button{min-height:32px;min-width:38px}.stage-hint{z-index:2}#workMode{max-width:100%;font-size:12px}}
-</style>
+#coupons{display:block;font-size:10px;white-space:normal;color:#e9bd75}#teamStats{color:#a5d6cb;font-variant-numeric:tabular-nums}.gantt-head{gap:5px 9px;flex-wrap:wrap}.gantt-head button{font-size:12px}.lane .pct{background:#232832e8;border-radius:2px;padding:1px 3px}.lane .pct em{color:#7ce2b5}.stage-gate{position:absolute;pointer-events:none;height:14px;border-left:1px dotted #efc375}.lane .real-bar{background:#66c6b1}.lane.focus .real-bar{background:#b4edd4}.gantt .chart{overflow-y:auto}.gantt .row-labels,.gantt .track-area{min-height:255px}@media(max-width:900px){.gantt-head .btn-machine{min-height:34px}#teamStats{flex-basis:100%;font-size:11px}.lane .pct{font-size:11px}#coupons{font-size:9px;line-height:1.1;max-width:95px}}#teamStats{display:inline-flex;gap:4px;flex-wrap:wrap}.pool-chip{position:relative;background:#25343a;padding:2px 5px;white-space:nowrap}.pool-chip em{position:absolute;right:0;top:-.85em;color:#f5c87c;font-weight:bold;font-style:normal}.gantt-head #engStatus{font-size:11px}.team .origin-tag{color:#e6ba7b;font-size:10px;white-space:normal}.stage-gate::after{content:attr(data-mark);position:absolute;left:2px;bottom:8px;color:#d9b46b;font:9px monospace}.team .origin-tag{background:transparent;border:0;display:block;padding:0;cursor:pointer}@media(max-width:900px){.team .origin-tag{font-size:9px}}</style>
 </head>
 <body class="lab" data-tab="gantt">
 
@@ -466,7 +466,7 @@ body.lab {
     <span class="px time num" id="time">周三 23:41</span>
   </div>
   <dl class="vitals">
-    <div><dt id="market">自由资金</dt><dd class="money num" id="money">0</dd></div>
+    <div><dt id="market">自由资金</dt><dd class="money num" id="money">0</dd><small id="coupons"></small></div>
     <div class="people"><dt>人数 / 工位</dt><dd class="px num">23 / 28</dd></div>
     <div class="deck-count"><dt id="bossWarning">下场牌库</dt><dd><button class="px num deck-open" id="deckPreview"><span id="deck">18</span> 张 <span class="curse">诅咒 <span id="curses">2</span></span></button></dd></div>
   </dl>
@@ -516,10 +516,10 @@ body.lab {
 
 <section class="gantt plate" aria-label="研发进度">
   <div class="gantt-head">
-    <h2>研发进度</h2><button class="btn-machine" id="workMode" hidden></button>
-    <div class="legend"><span><i class="plan"></i>计划</span><span><i class="real"></i>实际</span><span><i class="late"></i>落后</span></div>
+    <h2>研发进度</h2><button class="btn-machine" id="captain"></button><button class="btn-machine" id="freeze"></button><button class="btn-machine" id="soul"></button><button class="btn-machine" id="workMode" hidden></button>
+    <small id="teamStats"></small><small id="engStatus"></small>
     <div class="rules">
-      <span class="rule"><span class="lightbars"></span>英雄吊射权重提升</span>
+      <span class="rule"><span class="lightbars"></span>英雄远程展示</span>
       <span class="rule"><span class="lightbars"></span>严查超电能量上限</span>
     </div>
   </div>
@@ -535,6 +535,7 @@ body.lab {
 <dialog id="planningPanel" class="plate"><div class="facility-head"><h2 id="planningTitle"></h2><button class="btn-machine" id="closePlan">关闭</button></div><div id="planningBody"></div></dialog>
 <script src="js/data.js"></script>
 <script src="js/card_synthesizer.js"></script>
+<script src="js/engineering.js"></script>
 <script src="js/store.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/event_engine.js"></script>

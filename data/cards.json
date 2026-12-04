@@ -379,5 +379,79 @@
     "endDmg": 4,
     "endLoss": 2,
     "exhaust": true
+  },
+  {
+    "id": "unverifiedCnc",
+    "title": "未验证的加工件",
+    "cost": 1,
+    "kind": "curse",
+    "art": "tape",
+    "artNote": "未结技术债",
+    "desc": "机械技术牌推进 −3，回合末心态 −4。",
+    "exhaust": true,
+    "endDmg": 4,
+    "mechPenalty": 3
+  },
+  {
+    "id": "gndNoise",
+    "title": "电源地线串扰",
+    "cost": 1,
+    "kind": "curse",
+    "art": "tape",
+    "artNote": "未结技术债",
+    "desc": "回合末心态 −5，下回合精力 −1。",
+    "exhaust": true,
+    "endDmg": 5,
+    "endEnergy": 1
+  },
+  {
+    "id": "slipringRisk",
+    "title": "滑环绞线隐雷",
+    "cost": 1,
+    "kind": "curse",
+    "art": "tape",
+    "artNote": "未结技术债",
+    "desc": "占用额外手牌槽，回合末心态 −4、进度 −2。",
+    "exhaust": true,
+    "handPenalty": 1,
+    "endDmg": 4,
+    "endLoss": 2
+  },
+  {
+    "id": "handEyeErr",
+    "title": "手眼标定未收敛",
+    "cost": 1,
+    "kind": "curse",
+    "art": "tape",
+    "artNote": "未结技术债",
+    "desc": "视觉与火力技术牌推进 −4，回合末心态 −4。",
+    "exhaust": true,
+    "visionPenalty": 4,
+    "endDmg": 4
+  },
+  {
+    "id": "lastDayCode",
+    "title": "最后一天改代码",
+    "cost": null,
+    "kind": "curse",
+    "art": "tape",
+    "artNote": "未结技术债",
+    "desc": "首张技术牌多 1 费，技术推进 −3，回合末心态 −6。",
+    "exhaust": true,
+    "techTax": true,
+    "techPenalty": 3,
+    "endDmg": 6
+  },
+  {
+    "id": "noDocLegacy",
+    "title": "祖传代码无文档",
+    "cost": 2,
+    "kind": "curse",
+    "art": "tape",
+    "artNote": "未结技术债",
+    "desc": "手牌护盾 −3，回合末心态 −4。",
+    "exhaust": true,
+    "shieldTax": 3,
+    "endDmg": 4
   }
 ]

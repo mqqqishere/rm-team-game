@@ -96,6 +96,30 @@
   
    const run = RMStore.loadRun();
    if (run?.scene !== "match" || !RMData.match_pool.stages[run.activeMatchStage]) { RMStore.goto(run); return; }
+   const pre=RMMatch.preparation(run);
+   if(pre&&pre.step!=='done'&&!run.matchPending){
+     const box=document.createElement('dialog');box.className='pit-dialog';document.body.append(box);
+     box.addEventListener('cancel',e=>e.preventDefault());box.showModal();
+     const lamps=['裁判服务器握手','灯条与急停联检','底盘供电检查','场馆视觉复测'];
+     let timer;
+     function renderPit(){
+       clearTimeout(timer);box.replaceChildren();
+       const h=document.createElement('h2');h.textContent=RMData.match_pool.stages[run.activeMatchStage].name+' · 修车区';box.append(h);
+       const note=t=>{const p=document.createElement('p');p.textContent=t;box.append(p);};
+       const act=k=>{if(RMMatch.prepare(run,k)){if(pre.step==='done'){location.reload();return;}renderPit();}};
+       const button=(t,k,disabled=false)=>{const b=document.createElement('button');b.className='btn-machine';b.textContent=t;b.disabled=disabled;b.onclick=()=>act(k);box.append(b);};
+       if(pre.step==='pass'){
+         note('候场复查发现隐患，PASS 卡被撕下了。要回修车区复检吗？');
+         const k=RMEng.voucher(run,['cnc','pcb','filament']);
+         button(k?'用一张 '+k.toUpperCase()+' 券复检':'花 ¥350 复检','repair',!k&&run.freeCash<350);button('带战损进场','retain');
+       }else{
+         note('三分钟准备阶段');lamps.forEach((l,i)=>note((i>=pre.lit?'○ 待检':pre.lights[i]?'● OK':'◆ WARN')+'　'+l));
+         if(pre.step==='lights')timer=setTimeout(()=>act('light'),1500);
+         else{note('BO3 局间暂停 · 五秒后默认稳守。');button('更换赛用备件','service');button('押一局强攻','attack');button('稳守反击','defend');timer=setTimeout(()=>act('defend'),5000);}
+       }
+     }
+     renderPit();return;
+   }
    const result = RMMatch.enter(run);
    const config = RMData.match_pool.stages[result.stage];
    const TEAM = run.teamColor;

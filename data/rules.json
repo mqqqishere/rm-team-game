@@ -1,75 +1,59 @@
 [
   {
     "id": "hero_up",
-    "title": "英雄吊射权重提升",
-    "desc": "英雄发射机构研发难度提高 15%，赛场火力协同加 8 分，权重 ×1.4。",
-    "difficultyRoute": "hero",
-    "matchDimension": "fire",
-    "matchWeight": 1.4
+    "title": "英雄远程展示",
+    "desc": "本季英雄项目更难验收，评委关注与视觉组的配合。",
+    "difficultyRoute": "hero"
   },
   {
     "id": "strict_cap",
     "title": "严查超电能量上限",
-    "desc": "本季加测 2200J 能量上限，电控与超电稳定评分扣 6 分。"
+    "desc": "裁判将重点复核供电与整车记录。"
   },
   {
     "id": "vision_nav",
     "title": "哨兵巡逻区扩编",
-    "desc": "哨兵达到 45% 且进入核心四线，视觉命中权重 ×1.25。",
-    "matchDimension": "cv",
-    "matchWeight": 1.25,
+    "desc": "赛场加入更多自主巡逻任务。",
     "route": "sentry"
   },
   {
     "id": "chassis_power",
-    "title": "步兵小陀螺功率收紧",
-    "desc": "步兵组要重做功率分配，步兵研发难度提高 15%。",
+    "title": "底盘功率收紧",
+    "desc": "步兵要重新完成整车功率验收。",
     "difficultyRoute": "infantry"
   },
   {
     "id": "ramp",
-    "title": "飞坡路段加分上调",
-    "desc": "今年看重越障与落地稳定性，底盘机动权重 ×1.25。",
-    "matchDimension": "chassis",
-    "matchWeight": 1.25
+    "title": "越障路线改版",
+    "desc": "落地稳定和底盘机动成为本季看点。"
   },
   {
     "id": "referee_mount",
     "title": "裁判系统装贴新规",
-    "desc": "本赛季增设赛前灯条自检，裁判系统合规权重 ×1.25。",
-    "matchDimension": "rule",
-    "matchWeight": 1.25
+    "desc": "赛前将加查灯条与接线自检记录。"
   },
   {
     "id": "mining",
-    "title": "无线充电与矿石经济权重提升",
-    "desc": "工程进入四条核心路线时，对应维度权重 ×1.35。",
-    "route": "engineer",
-    "matchDimension": "mech",
-    "matchWeight": 1.35
+    "title": "矿区任务扩建",
+    "desc": "工程操作手与机械组的配合更受关注。",
+    "route": "engineer"
   },
   {
     "id": "auto_sentry",
-    "title": "自主哨兵得分翻倍",
-    "desc": "哨兵进入四条核心路线时，对应维度权重 ×2。",
-    "route": "sentry",
-    "matchDimension": "cv",
-    "matchWeight": 2
+    "title": "自主哨兵专项",
+    "desc": "评委会观察自主巡逻的完整性。",
+    "route": "sentry"
   },
   {
     "id": "dart_target",
-    "title": "移动靶与飞镖战略加权",
-    "desc": "飞镖进入四条核心路线时，对应维度权重 ×1.45。",
-    "route": "dart",
-    "matchDimension": "fire",
-    "matchWeight": 1.45
+    "title": "飞镖展示专场",
+    "desc": "飞镖项目与视觉组的协作进入评审。",
+    "route": "dart"
   },
   {
     "id": "field_service",
     "title": "场边换件时限收紧",
-    "desc": "工程进入四条核心路线时，对应维度权重 ×1.2。",
-    "route": "engineer",
-    "matchDimension": "rule",
-    "matchWeight": 1.2
+    "desc": "修车区要求团队提交更完整的整备记录。",
+    "route": "engineer"
   }
 ]

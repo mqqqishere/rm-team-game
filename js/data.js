@@ -100,6 +100,46 @@ window.RMData = {
       "id": "core_three",
       "name": "三线出征",
       "desc": "放弃至少三条路线仍打进全国赛。"
+    },
+    {
+      "id": "freeze_philosopher",
+      "name": "封车哲学家",
+      "desc": "提前封车训练并打进全国赛。"
+    },
+    {
+      "id": "last_day_victim",
+      "name": "最后一天魔咒受害者",
+      "desc": "未测版本在赛场上出了事故。"
+    },
+    {
+      "id": "rm_award_open_source",
+      "name": "开源传承之光",
+      "desc": "年度文档达到开源奖标准。"
+    },
+    {
+      "id": "hotplug_legend",
+      "name": "带电热插拔神人",
+      "desc": "热插拔事故后完成维修并完赛。"
+    },
+    {
+      "id": "voucher_master",
+      "name": "实物券白嫖大师",
+      "desc": "在涨价期使用两张实物券。"
+    },
+    {
+      "id": "repechage_cinderella",
+      "name": "复活赛绝境翻盘王",
+      "desc": "从修车区抢修，经复活赛闯入全国四强。"
+    },
+    {
+      "id": "kairo_monster",
+      "name": "春茧怪兽工程师",
+      "desc": "单条路线达到 200 分。"
+    },
+    {
+      "id": "phoenix_dynasty",
+      "name": "休赛期凤凰涅槃",
+      "desc": "整顿后的战队打入全国赛。"
     }
   ],
   "bosses": [
@@ -428,26 +468,64 @@ window.RMData = {
     },
     "tiers": [
       {
-        "pct": 25,
         "label": "首测",
         "cost": 1,
         "gain": 5,
-        "shield": 1
+        "shield": 1,
+        "pts": 35
       },
       {
-        "pct": 60,
         "label": "复验",
         "cost": 2,
         "gain": 15,
-        "shield": 5
+        "shield": 5,
+        "pts": 85
       },
       {
-        "pct": 90,
         "label": "验收",
         "cost": 0,
         "gain": 11,
-        "shield": 4
+        "shield": 4,
+        "pts": 145
       }
+    ],
+    "evidence": [
+      [
+        "二代车采购结项单",
+        "二代样车静动展",
+        "两代样车迭代对照",
+        "二代规范走线实测"
+      ],
+      [
+        "完整 BOM 比对清单",
+        "强度仿真海报",
+        "零返工审核档案",
+        "包络边界复核单"
+      ],
+      [
+        "企业实物赞助折抵函",
+        "飞书工坊管理铭牌",
+        "校外免费加工凭证",
+        "开源规范自检清单"
+      ],
+      [
+        "电源板合规定损单",
+        "自主供电展示台",
+        "电源与串口联调报告",
+        "功率自检记录"
+      ],
+      [
+        "工业相机资产复核单",
+        "视觉实机投屏",
+        "跨场地视觉复测报告",
+        "抗频闪场馆回放"
+      ],
+      [
+        "全流程财务审计台账",
+        "实验室安全白皮书",
+        "RM AWARD 开源白皮书",
+        "封车后零报错联调表"
+      ]
     ]
   },
   "cards": [
@@ -831,8 +909,254 @@ window.RMData = {
       "endDmg": 4,
       "endLoss": 2,
       "exhaust": true
+    },
+    {
+      "id": "unverifiedCnc",
+      "title": "未验证的加工件",
+      "cost": 1,
+      "kind": "curse",
+      "art": "tape",
+      "artNote": "未结技术债",
+      "desc": "机械技术牌推进 −3，回合末心态 −4。",
+      "exhaust": true,
+      "endDmg": 4,
+      "mechPenalty": 3
+    },
+    {
+      "id": "gndNoise",
+      "title": "电源地线串扰",
+      "cost": 1,
+      "kind": "curse",
+      "art": "tape",
+      "artNote": "未结技术债",
+      "desc": "回合末心态 −5，下回合精力 −1。",
+      "exhaust": true,
+      "endDmg": 5,
+      "endEnergy": 1
+    },
+    {
+      "id": "slipringRisk",
+      "title": "滑环绞线隐雷",
+      "cost": 1,
+      "kind": "curse",
+      "art": "tape",
+      "artNote": "未结技术债",
+      "desc": "占用额外手牌槽，回合末心态 −4、进度 −2。",
+      "exhaust": true,
+      "handPenalty": 1,
+      "endDmg": 4,
+      "endLoss": 2
+    },
+    {
+      "id": "handEyeErr",
+      "title": "手眼标定未收敛",
+      "cost": 1,
+      "kind": "curse",
+      "art": "tape",
+      "artNote": "未结技术债",
+      "desc": "视觉与火力技术牌推进 −4，回合末心态 −4。",
+      "exhaust": true,
+      "visionPenalty": 4,
+      "endDmg": 4
+    },
+    {
+      "id": "lastDayCode",
+      "title": "最后一天改代码",
+      "cost": null,
+      "kind": "curse",
+      "art": "tape",
+      "artNote": "未结技术债",
+      "desc": "首张技术牌多 1 费，技术推进 −3，回合末心态 −6。",
+      "exhaust": true,
+      "techTax": true,
+      "techPenalty": 3,
+      "endDmg": 6
+    },
+    {
+      "id": "noDocLegacy",
+      "title": "祖传代码无文档",
+      "cost": 2,
+      "kind": "curse",
+      "art": "tape",
+      "artNote": "未结技术债",
+      "desc": "手牌护盾 −3，回合末心态 −4。",
+      "exhaust": true,
+      "shieldTax": 3,
+      "endDmg": 4
     }
   ],
+  "eval_matrix": {
+    "routeScale": {
+      "infantry": 95,
+      "hero": 95,
+      "engineer": 105,
+      "sentry": 100,
+      "vision": 85,
+      "supercap": 80,
+      "dart": 115
+    },
+    "poolScale": [
+      150,
+      120,
+      90,
+      95
+    ],
+    "featureNames": [
+      "infantry",
+      "hero",
+      "engineer",
+      "sentry",
+      "vision",
+      "supercap",
+      "dart",
+      "mechPts",
+      "ctrlPts",
+      "hwPts",
+      "cvPts",
+      "pilot",
+      "doc",
+      "reliability",
+      "generation",
+      "quality"
+    ],
+    "stages": {
+      "qualification": [
+        6,
+        5,
+        4,
+        3,
+        3,
+        3,
+        1,
+        5,
+        3,
+        3,
+        2,
+        4,
+        10,
+        2,
+        1,
+        7
+      ],
+      "regional": [
+        7,
+        6,
+        4,
+        4,
+        6,
+        6,
+        2,
+        4,
+        4,
+        3,
+        3,
+        8,
+        4,
+        5,
+        4,
+        5
+      ],
+      "revival": [
+        6,
+        6,
+        5,
+        5,
+        5,
+        5,
+        2,
+        3,
+        4,
+        3,
+        3,
+        10,
+        3,
+        5,
+        3,
+        4
+      ],
+      "national": [
+        5,
+        6,
+        5,
+        5,
+        7,
+        7,
+        4,
+        4,
+        5,
+        5,
+        5,
+        8,
+        4,
+        6,
+        7,
+        5
+      ]
+    },
+    "ruleDelta": {
+      "hero_up": {
+        "hero": 4,
+        "vision": 2
+      },
+      "strict_cap": {
+        "supercap": 5,
+        "quality": 2
+      },
+      "vision_nav": {
+        "sentry": 4,
+        "vision": 3
+      },
+      "chassis_power": {
+        "infantry": 3,
+        "hwPts": 3
+      },
+      "ramp": {
+        "mechPts": 4
+      },
+      "referee_mount": {
+        "doc": 4
+      },
+      "mining": {
+        "engineer": 5,
+        "pilot": 3
+      },
+      "auto_sentry": {
+        "sentry": 6,
+        "vision": 2
+      },
+      "dart_target": {
+        "dart": 5,
+        "vision": 2
+      },
+      "field_service": {
+        "reliability": 4,
+        "doc": 2
+      }
+    },
+    "synergy": {
+      "infantry": [
+        "supercap",
+        4
+      ],
+      "hero": [
+        "vision",
+        4
+      ],
+      "sentry": [
+        "vision",
+        "supercap",
+        6
+      ],
+      "engineer": [
+        "pilot",
+        5
+      ],
+      "dart": [
+        "vision",
+        4
+      ]
+    }
+  },
   "events": [
     {
       "id": "recruit",
@@ -1888,7 +2212,8 @@ window.RMData = {
           "effects": [
             {
               "op": "cash",
-              "amount": 1800
+              "amount": 1800,
+              "kind": "sponsor"
             },
             {
               "op": "ledger",
@@ -1912,7 +2237,8 @@ window.RMData = {
           "effects": [
             {
               "op": "cash",
-              "amount": 650
+              "amount": 650,
+              "kind": "sponsor"
             },
             {
               "op": "temp",
@@ -1935,7 +2261,8 @@ window.RMData = {
           "effects": [
             {
               "op": "cash",
-              "amount": 900
+              "amount": 900,
+              "kind": "sponsor"
             },
             {
               "op": "eff",
@@ -2460,7 +2787,8 @@ window.RMData = {
           "effects": [
             {
               "op": "cash",
-              "amount": 1200
+              "amount": 1200,
+              "kind": "sponsor"
             },
             {
               "op": "ledger",
@@ -3321,6 +3649,1568 @@ window.RMData = {
           ]
         }
       ]
+    },
+    {
+      "id": "v3_feeder_triangle_jam",
+      "phase": "mid",
+      "squad": "mech",
+      "title": "步兵连续测试卡住了",
+      "body": "演示刚过半，机械组举起了暂停牌。",
+      "choices": [
+        {
+          "label": "预约重测，更新验收记录",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -320,
+              "kind": "print"
+            },
+            {
+              "op": "pts",
+              "target": "infantry",
+              "amount": -4
+            },
+            {
+              "op": "pts",
+              "target": "hero",
+              "amount": -4
+            },
+            {
+              "op": "docScore",
+              "amount": 4
+            },
+            {
+              "op": "flag",
+              "id": "double_brush_ok"
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "filament",
+            "waivePct": 1
+          }
+        },
+        {
+          "label": "现场凑合一轮",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "mech",
+              "amount": 5
+            },
+            {
+              "op": "resolveRisk",
+              "id": "glue"
+            }
+          ]
+        },
+        {
+          "label": "减少演示项目",
+          "effects": [
+            {
+              "op": "eff",
+              "target": "mech",
+              "amount": -4
+            },
+            {
+              "op": "flag",
+              "id": "feeder_derated"
+            }
+          ]
+        }
+      ],
+      "immune": "double_brush_ok"
+    },
+    {
+      "id": "v3_friction_overconstrain",
+      "phase": "sprint",
+      "squad": "mech",
+      "title": "英雄实测成绩忽高忽低",
+      "body": "两张验收单上的成绩差了一大截，明早谁来签字？",
+      "choices": [
+        {
+          "label": "预约加工厂重做验收",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -680,
+              "kind": "part"
+            },
+            {
+              "op": "pts",
+              "target": "hero",
+              "amount": 9
+            },
+            {
+              "op": "flag",
+              "id": "friction_coaxial_ok"
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "cnc",
+            "waivePct": 0.85
+          }
+        },
+        {
+          "label": "机械组加班复测",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "mech",
+              "amount": 10
+            },
+            {
+              "op": "eff",
+              "target": "mech",
+              "amount": -6
+            },
+            {
+              "op": "pts",
+              "target": "hero",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "label": "换回旧赛季备件",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -240,
+              "kind": "part"
+            },
+            {
+              "op": "pts",
+              "target": "hero",
+              "amount": -7
+            }
+          ]
+        }
+      ],
+      "requiresRoute": "hero"
+    },
+    {
+      "id": "v3_carbon_delaminate",
+      "phase": "mid",
+      "squad": "mech",
+      "title": "碳板孔边分层",
+      "body": "拧到最后一颗螺丝时，孔边裂了。架子得重新验收。",
+      "choices": [
+        {
+          "label": "外发新支架，留下复查记录",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -520,
+              "kind": "part"
+            },
+            {
+              "op": "docScore",
+              "amount": 3
+            },
+            {
+              "op": "pts",
+              "target": "infantry",
+              "amount": 7
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "cnc",
+            "waivePct": 0.8
+          }
+        },
+        {
+          "label": "用临时补丁交车",
+          "effects": [
+            {
+              "op": "curse",
+              "id": "glue"
+            },
+            {
+              "op": "pilotSync",
+              "amount": -4
+            }
+          ]
+        },
+        {
+          "label": "去旧件柜翻支架",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -180,
+              "kind": "part"
+            },
+            {
+              "op": "eff",
+              "target": "mech",
+              "amount": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_slipring_twist",
+      "phase": "sprint",
+      "squad": "mech",
+      "title": "滑环线束告急",
+      "body": "旋转测试中途失联，操作手举手示意停机。",
+      "choices": [
+        {
+          "label": "买替换件并重验",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -640,
+              "kind": "part"
+            },
+            {
+              "op": "temp",
+              "target": "mech",
+              "amount": 4
+            },
+            {
+              "op": "flag",
+              "id": "slipring_pro"
+            }
+          ]
+        },
+        {
+          "label": "缩减演示动作",
+          "effects": [
+            {
+              "op": "pts",
+              "target": "infantry",
+              "amount": -6
+            },
+            {
+              "op": "temp",
+              "target": "ctrl",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "label": "先登记隐患",
+          "effects": [
+            {
+              "op": "curse",
+              "id": "slipringRisk"
+            },
+            {
+              "op": "flag",
+              "id": "slipring_risk_active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_pla_friction",
+      "phase": "mid",
+      "squad": "mech",
+      "title": "打印件耐久测试失败",
+      "body": "样件在第三轮测试时变形，又轮到打印机加班了。",
+      "choices": [
+        {
+          "label": "换材料重新送测",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -360,
+              "kind": "print"
+            },
+            {
+              "op": "pts",
+              "target": "infantry",
+              "amount": 8
+            },
+            {
+              "op": "ledger",
+              "target": "spaghettiCount",
+              "amount": 1
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "filament",
+            "waivePct": 1
+          }
+        },
+        {
+          "label": "先换一套库房备件",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -120,
+              "kind": "part"
+            },
+            {
+              "op": "temp",
+              "target": "mech",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_balance_rigidity",
+      "phase": "chain",
+      "squad": "mech",
+      "title": "没复核的底盘过坡弯了",
+      "body": "当初省下的评审时间，现在得拿加工排期来还。",
+      "choices": [
+        {
+          "label": "用加工券或现金返工",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -720,
+              "kind": "part"
+            },
+            {
+              "op": "docScore",
+              "amount": 5
+            },
+            {
+              "op": "clear",
+              "id": "unverifiedCnc"
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "cnc",
+            "waivePct": 0.85
+          }
+        },
+        {
+          "label": "临时补强继续跑",
+          "effects": [
+            {
+              "op": "ledger",
+              "target": "grinderCount",
+              "amount": 1
+            },
+            {
+              "op": "curse",
+              "id": "unverifiedCnc"
+            },
+            {
+              "op": "pts",
+              "target": "incident",
+              "amount": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_supercap_gnd_explode",
+      "phase": "mid",
+      "squad": "hw",
+      "title": "超电板第一次联调冒烟",
+      "body": "老焊拿出了返工单，问这次能不能留出复测时间。",
+      "choices": [
+        {
+          "label": "重新打板，记录隔离测试",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -540,
+              "kind": "board"
+            },
+            {
+              "op": "docScore",
+              "amount": 4
+            },
+            {
+              "op": "flag",
+              "id": "gnd_isolated"
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "pcb",
+            "waivePct": 0.85
+          }
+        },
+        {
+          "label": "临时修好就交车",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -160,
+              "kind": "board"
+            },
+            {
+              "op": "temp",
+              "target": "hw",
+              "amount": 10
+            },
+            {
+              "op": "curse",
+              "id": "gndNoise"
+            }
+          ]
+        },
+        {
+          "label": "退回通用模块",
+          "effects": [
+            {
+              "op": "pts",
+              "target": "supercap",
+              "amount": -14
+            },
+            {
+              "op": "temp",
+              "target": "hw",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "immune": "gnd_isolated"
+    },
+    {
+      "id": "v3_regen_mos_blow",
+      "phase": "sprint",
+      "squad": "hw",
+      "title": "急刹后电源板下线",
+      "body": "刚刚跑完急停测试，电源板就回不了消息。",
+      "choices": [
+        {
+          "label": "换板做耐久验收",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -420,
+              "kind": "board"
+            },
+            {
+              "op": "pts",
+              "target": "supercap",
+              "amount": 7
+            },
+            {
+              "op": "temp",
+              "target": "ctrl",
+              "amount": 4
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "pcb",
+            "waivePct": 1
+          }
+        },
+        {
+          "label": "改练保守驾驶",
+          "effects": [
+            {
+              "op": "pilotSync",
+              "amount": -6
+            },
+            {
+              "op": "pts",
+              "target": "infantry",
+              "amount": -5
+            }
+          ]
+        },
+        {
+          "label": "用旧板临时顶班",
+          "effects": [
+            {
+              "op": "curse",
+              "id": "gndNoise"
+            },
+            {
+              "op": "temp",
+              "target": "hw",
+              "amount": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_hotplug_24v_smoke",
+      "phase": "any",
+      "squad": "hw",
+      "title": "热插拔后冒了白烟",
+      "body": "台架旁安静了三秒，值日生开始找旧板。",
+      "choices": [
+        {
+          "label": "买新板并补交检查单",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -780,
+              "kind": "motor"
+            },
+            {
+              "op": "ledger",
+              "target": "burned6020",
+              "amount": 1
+            },
+            {
+              "op": "docScore",
+              "amount": 3
+            },
+            {
+              "op": "flag",
+              "id": "repaired"
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "pcb",
+            "waivePct": 0.5
+          }
+        },
+        {
+          "label": "通宵抢修",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -220,
+              "kind": "board"
+            },
+            {
+              "op": "temp",
+              "target": "hw",
+              "amount": 12
+            },
+            {
+              "op": "eff",
+              "target": "hw",
+              "amount": -5
+            },
+            {
+              "op": "curse",
+              "id": "scorch6020"
+            },
+            {
+              "op": "flag",
+              "id": "repaired"
+            }
+          ]
+        },
+        {
+          "label": "拆老车备件",
+          "effects": [
+            {
+              "op": "salvage",
+              "amount": 1
+            },
+            {
+              "op": "flag",
+              "id": "repaired"
+            }
+          ],
+          "requires": "legacyMotor"
+        }
+      ],
+      "onOpen": [
+        {
+          "op": "flag",
+          "id": "hotplug"
+        }
+      ]
+    },
+    {
+      "id": "v3_can_120ohm_drop",
+      "phase": "early",
+      "squad": "ctrl",
+      "title": "总线掉帧",
+      "body": "刚上台架就丢了好几段日志，电控组申请复测。",
+      "choices": [
+        {
+          "label": "重做线束验收",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -120,
+              "kind": "part"
+            },
+            {
+              "op": "eff",
+              "target": "ctrl",
+              "amount": 5
+            },
+            {
+              "op": "docScore",
+              "amount": 3
+            },
+            {
+              "op": "flag",
+              "id": "can_terminated_ok"
+            }
+          ]
+        },
+        {
+          "label": "临时接好再说",
+          "effects": [
+            {
+              "op": "curse",
+              "id": "glue"
+            },
+            {
+              "op": "temp",
+              "target": "ctrl",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "immune": "can_terminated_ok"
+    },
+    {
+      "id": "v3_referee_uart_sticky",
+      "phase": "mid",
+      "squad": "ctrl",
+      "title": "裁判串口粘包",
+      "body": "裁判数据挤在一行里，这周的测试记录得重做。",
+      "choices": [
+        {
+          "label": "留一周重写接收模块",
+          "effects": [
+            {
+              "op": "slow",
+              "target": "ctrl",
+              "amount": -35,
+              "months": 0.25,
+              "label": "专项复核"
+            },
+            {
+              "op": "docScore",
+              "amount": 5
+            },
+            {
+              "op": "flag",
+              "id": "uart_dma_ok"
+            }
+          ]
+        },
+        {
+          "label": "加班补录本轮数据",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "ctrl",
+              "amount": 8
+            },
+            {
+              "op": "eff",
+              "target": "ctrl",
+              "amount": -5
+            }
+          ]
+        }
+      ],
+      "immune": "uart_dma_ok"
+    },
+    {
+      "id": "v3_ft232_server_fail",
+      "phase": "sprint",
+      "squad": "hw",
+      "title": "裁判服务器连接失败",
+      "body": "控制器亮灯了，演示电脑上却一条消息都没有。",
+      "choices": [
+        {
+          "label": "换线并记录联检顺序",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -180,
+              "kind": "part"
+            },
+            {
+              "op": "docScore",
+              "amount": 5
+            },
+            {
+              "op": "pilotSync",
+              "amount": 6
+            },
+            {
+              "op": "flag",
+              "id": "ft232_fixed"
+            }
+          ]
+        },
+        {
+          "label": "恢复键鼠方案",
+          "effects": [
+            {
+              "op": "pts",
+              "target": "engineer",
+              "amount": -9
+            },
+            {
+              "op": "pilotSync",
+              "amount": -5
+            }
+          ]
+        }
+      ],
+      "immune": "ft232_fixed"
+    },
+    {
+      "id": "v3_arena_strobe_whiteout",
+      "phase": "sprint",
+      "squad": "cv",
+      "title": "场馆顶光把回放照白了",
+      "body": "换进体育馆以后，昨天的演示录像只剩一片白。",
+      "choices": [
+        {
+          "label": "借场馆重新跑验收",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "cv",
+              "amount": 10
+            },
+            {
+              "op": "ledger",
+              "target": "allNighters",
+              "amount": 1
+            },
+            {
+              "op": "pts",
+              "target": "vision",
+              "amount": 10
+            },
+            {
+              "op": "flag",
+              "id": "low_exposure_ok"
+            }
+          ]
+        },
+        {
+          "label": "采购适配件复验",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -450,
+              "kind": "part"
+            },
+            {
+              "op": "pts",
+              "target": "vision",
+              "amount": 8
+            },
+            {
+              "op": "flag",
+              "id": "low_exposure_ok"
+            }
+          ]
+        },
+        {
+          "label": "用临时遮光罩",
+          "effects": [
+            {
+              "op": "curse",
+              "id": "glue"
+            },
+            {
+              "op": "pilotSync",
+              "amount": -4
+            }
+          ]
+        }
+      ],
+      "immune": "low_exposure_ok"
+    },
+    {
+      "id": "v3_vision_latency_100ms",
+      "phase": "mid",
+      "squad": "cv",
+      "title": "视觉回放总慢半拍",
+      "body": "日志时间戳总是晚过记分台，实车演示看着像在放重播。",
+      "choices": [
+        {
+          "label": "给算法组一个排查窗口",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "cv",
+              "amount": 9
+            },
+            {
+              "op": "eff",
+              "target": "cv",
+              "amount": 5
+            },
+            {
+              "op": "docScore",
+              "amount": 4
+            },
+            {
+              "op": "flag",
+              "id": "fps120_ok"
+            }
+          ]
+        },
+        {
+          "label": "缩小本次展示规模",
+          "effects": [
+            {
+              "op": "pts",
+              "target": "vision",
+              "amount": -5
+            },
+            {
+              "op": "pilotSync",
+              "amount": -3
+            }
+          ]
+        }
+      ],
+      "immune": "fps120_ok"
+    },
+    {
+      "id": "v3_handeye_near_ok_far_miss",
+      "phase": "sprint",
+      "squad": "cv",
+      "title": "手眼标定复测失分",
+      "body": "场地换了，近端和远端的验收表对不上。",
+      "choices": [
+        {
+          "label": "协调场地重新标定验收",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -150,
+              "kind": "normal"
+            },
+            {
+              "op": "temp",
+              "target": "cv",
+              "amount": 6
+            },
+            {
+              "op": "pts",
+              "target": "vision",
+              "amount": 9
+            },
+            {
+              "op": "flag",
+              "id": "ekf_calibrated"
+            }
+          ]
+        },
+        {
+          "label": "操作手先记住偏差",
+          "effects": [
+            {
+              "op": "curse",
+              "id": "handEyeErr"
+            },
+            {
+              "op": "pilotSync",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "immune": "ekf_calibrated"
+    },
+    {
+      "id": "v3_rune_sine_diverge",
+      "phase": "sprint",
+      "squad": "cv",
+      "title": "能量机关展示丢帧",
+      "body": "回放在同一段动作里跳帧，评审老师要求再来一遍。",
+      "choices": [
+        {
+          "label": "补录数据，重新验收",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "cv",
+              "amount": 8
+            },
+            {
+              "op": "pts",
+              "target": "vision",
+              "amount": 10
+            },
+            {
+              "op": "docScore",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "label": "保留基础展示项目",
+          "effects": [
+            {
+              "op": "pts",
+              "target": "vision",
+              "amount": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_jetson_thermal_throttle",
+      "phase": "mid",
+      "squad": "cv",
+      "title": "哨兵计算机热降频",
+      "body": "连续演示第三轮，哨兵在场地中央停住了。",
+      "choices": [
+        {
+          "label": "加购散热套件",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -380,
+              "kind": "part"
+            },
+            {
+              "op": "pts",
+              "target": "sentry",
+              "amount": 11
+            },
+            {
+              "op": "temp",
+              "target": "cv",
+              "amount": -6
+            }
+          ]
+        },
+        {
+          "label": "缩小任务规模",
+          "effects": [
+            {
+              "op": "pts",
+              "target": "sentry",
+              "amount": -8
+            },
+            {
+              "op": "eff",
+              "target": "cv",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_recruit_boot_camp",
+      "phase": "early",
+      "squad": "ops",
+      "title": "新生实操考核",
+      "body": "招新一个月了，是时候让新人独立认领一次台架任务了。",
+      "choices": [
+        {
+          "label": "按实操作业分流",
+          "effects": [
+            {
+              "op": "quit",
+              "amount": 3
+            },
+            {
+              "op": "eff",
+              "target": "all",
+              "amount": 6
+            },
+            {
+              "op": "docScore",
+              "amount": 5
+            },
+            {
+              "op": "risk",
+              "target": "all",
+              "amount": -8
+            }
+          ]
+        },
+        {
+          "label": "留下大家接着轮训",
+          "effects": [
+            {
+              "op": "eff",
+              "target": "all",
+              "amount": -4
+            },
+            {
+              "op": "temp",
+              "target": "all",
+              "amount": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_feishu_weekly_review",
+      "phase": "mid",
+      "squad": "ops",
+      "title": "周会到底聊什么",
+      "body": "汇报念了两个小时，机械和电控还是在等对方交接口。",
+      "choices": [
+        {
+          "label": "只讨论卡点和负责人",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "ops",
+              "amount": 4
+            },
+            {
+              "op": "docScore",
+              "amount": 10
+            },
+            {
+              "op": "eff",
+              "target": "all",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "label": "散会吃饭，明天再说",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "all",
+              "amount": -5
+            },
+            {
+              "op": "docScore",
+              "amount": -6
+            },
+            {
+              "op": "eff",
+              "target": "all",
+              "amount": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_sponsor_voucher_deal",
+      "phase": "early",
+      "squad": "ops",
+      "title": "加工厂想赞助工时",
+      "body": "老板问，车壳上留得出贴纸的位置吗？",
+      "choices": [
+        {
+          "label": "带样车去谈加工和耗材",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -150,
+              "kind": "normal"
+            },
+            {
+              "op": "voucher",
+              "target": "cnc",
+              "amount": 2
+            },
+            {
+              "op": "voucher",
+              "target": "filament",
+              "amount": 1
+            },
+            {
+              "op": "docScore",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "label": "优先争取打板券",
+          "effects": [
+            {
+              "op": "voucher",
+              "target": "pcb",
+              "amount": 2
+            },
+            {
+              "op": "voucher",
+              "target": "cnc",
+              "amount": 1
+            },
+            {
+              "op": "temp",
+              "target": "ops",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "label": "让运营组先忙校内活动",
+          "effects": [
+            {
+              "op": "eff",
+              "target": "ops",
+              "amount": -2
+            }
+          ]
+        }
+      ],
+      "extraPhase": "mid"
+    },
+    {
+      "id": "v3_last_day_code_curse",
+      "phase": "sprint",
+      "squad": "ctrl",
+      "title": "最后一晚的新版本",
+      "body": "小周发来一条消息：刚跑通的新版本，要不要现在换？",
+      "choices": [
+        {
+          "label": "锁定稳定版",
+          "effects": [
+            {
+              "op": "pilotSync",
+              "amount": 8
+            },
+            {
+              "op": "docScore",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "label": "押一次新版本",
+          "effects": [
+            {
+              "op": "gamble",
+              "id": "lastDayCode"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_senior_handover_gap",
+      "phase": "mid",
+      "squad": "hw",
+      "title": "老焊下周就去实习",
+      "body": "师兄走之前，原理图和 BOM 的交接只剩半周。",
+      "choices": [
+        {
+          "label": "安排录屏和现场交接",
+          "effects": [
+            {
+              "op": "slow",
+              "target": "hw",
+              "amount": -30,
+              "months": 0.25,
+              "label": "专项复核"
+            },
+            {
+              "op": "docScore",
+              "amount": 16
+            },
+            {
+              "op": "heads",
+              "target": "hw",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "label": "让他先把板子焊完",
+          "effects": [
+            {
+              "op": "pts",
+              "target": "supercap",
+              "amount": 8
+            },
+            {
+              "op": "heads",
+              "target": "hw",
+              "amount": -1
+            },
+            {
+              "op": "docScore",
+              "amount": -12
+            },
+            {
+              "op": "curse",
+              "id": "noDocLegacy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_season_plan_submit",
+      "phase": "fixed",
+      "squad": "ops",
+      "title": "十月赛季规划书",
+      "body": "学院等着看你们这学年要把哪台车送进赛场。",
+      "choices": [
+        {
+          "label": "核对排期与风险预案",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "all",
+              "amount": 4
+            },
+            {
+              "op": "docScore",
+              "amount": 12
+            },
+            {
+              "op": "bonus",
+              "id": "plan"
+            }
+          ]
+        },
+        {
+          "label": "沿用去年模板",
+          "effects": [
+            {
+              "op": "docScore",
+              "amount": -5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3_full_form_video_crunch",
+      "phase": "fixed",
+      "squad": "mech",
+      "title": "完整形态视频倒计时 48 小时",
+      "body": "借来的场地只剩今晚，队长得决定最后一条拍什么。",
+      "choices": [
+        {
+          "label": "保两台主力一镜到底",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "all",
+              "amount": 8
+            },
+            {
+              "op": "ledger",
+              "target": "allNighters",
+              "amount": 1
+            },
+            {
+              "op": "pts",
+              "target": "closest",
+              "amount": 10
+            },
+            {
+              "op": "pilotSync",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "label": "加急物流抢齐备件",
+          "effects": [
+            {
+              "op": "cash",
+              "amount": -480,
+              "kind": "order"
+            },
+            {
+              "op": "pts",
+              "target": "focus",
+              "amount": 12
+            },
+            {
+              "op": "temp",
+              "target": "all",
+              "amount": 3
+            }
+          ],
+          "voucherDiscount": {
+            "kind": "cnc,filament",
+            "waivePct": 1
+          }
+        },
+        {
+          "label": "拼接现有静态素材",
+          "effects": [
+            {
+              "op": "inspectMod",
+              "amount": -6
+            },
+            {
+              "op": "docScore",
+              "amount": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midterm_review",
+      "phase": "fixed",
+      "squad": "ops",
+      "title": "中期技术评审",
+      "body": "评审组来查看可运行样车，请提交本期进度。",
+      "choices": [
+        {
+          "label": "提交两车测试记录",
+          "effects": [
+            {
+              "op": "bonus",
+              "id": "review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "captain_burnout",
+      "phase": "fixed",
+      "squad": "ops",
+      "title": "队长累倒在周会上",
+      "body": "连续两个月亲自救火，队长的手机终于落在了实验室。",
+      "choices": [
+        {
+          "label": "副队接手，安排轮休",
+          "effects": [
+            {
+              "op": "temp",
+              "target": "all",
+              "amount": -8
+            },
+            {
+              "op": "slow",
+              "target": "ops",
+              "amount": -30,
+              "months": 0.25,
+              "label": "专项复核"
+            },
+            {
+              "op": "docScore",
+              "amount": -4
+            }
+          ]
+        },
+        {
+          "label": "请骨干顶岗救急",
+          "effects": [
+            {
+              "op": "quit",
+              "amount": 1
+            },
+            {
+              "op": "eff",
+              "target": "all",
+              "amount": -4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cad_infantry",
+      "phase": "gate",
+      "squad": "mech",
+      "title": "步兵 · 首次方案评审",
+      "body": "路线突破 40 分，组员等你签加工单。",
+      "choices": [
+        {
+          "label": "先做 CAD、仿真和 BOM 核对，文档 +6",
+          "effects": []
+        },
+        {
+          "label": "跳过复核，抢 16 分进度",
+          "effects": []
+        }
+      ],
+      "gate": "cad",
+      "route": "infantry"
+    },
+    {
+      "id": "generation_infantry",
+      "phase": "gate",
+      "squad": "ops",
+      "title": "步兵 · 二代车定型",
+      "body": "突破 110 分后，一代车可以继续参赛，也可以申请新一代样车。",
+      "choices": [
+        {
+          "label": "使用加工券或拨款迭代二代",
+          "effects": []
+        },
+        {
+          "label": "保留一代车，留足周转资金",
+          "effects": []
+        }
+      ],
+      "gate": "generation",
+      "route": "infantry"
+    },
+    {
+      "id": "cad_hero",
+      "phase": "gate",
+      "squad": "mech",
+      "title": "英雄 · 首次方案评审",
+      "body": "路线突破 40 分，组员等你签加工单。",
+      "choices": [
+        {
+          "label": "先做 CAD、仿真和 BOM 核对，文档 +6",
+          "effects": []
+        },
+        {
+          "label": "跳过复核，抢 16 分进度",
+          "effects": []
+        }
+      ],
+      "gate": "cad",
+      "route": "hero"
+    },
+    {
+      "id": "generation_hero",
+      "phase": "gate",
+      "squad": "ops",
+      "title": "英雄 · 二代车定型",
+      "body": "突破 110 分后，一代车可以继续参赛，也可以申请新一代样车。",
+      "choices": [
+        {
+          "label": "使用加工券或拨款迭代二代",
+          "effects": []
+        },
+        {
+          "label": "保留一代车，留足周转资金",
+          "effects": []
+        }
+      ],
+      "gate": "generation",
+      "route": "hero"
+    },
+    {
+      "id": "cad_engineer",
+      "phase": "gate",
+      "squad": "mech",
+      "title": "工程 · 首次方案评审",
+      "body": "路线突破 40 分，组员等你签加工单。",
+      "choices": [
+        {
+          "label": "先做 CAD、仿真和 BOM 核对，文档 +6",
+          "effects": []
+        },
+        {
+          "label": "跳过复核，抢 16 分进度",
+          "effects": []
+        }
+      ],
+      "gate": "cad",
+      "route": "engineer"
+    },
+    {
+      "id": "generation_engineer",
+      "phase": "gate",
+      "squad": "ops",
+      "title": "工程 · 二代车定型",
+      "body": "突破 110 分后，一代车可以继续参赛，也可以申请新一代样车。",
+      "choices": [
+        {
+          "label": "使用加工券或拨款迭代二代",
+          "effects": []
+        },
+        {
+          "label": "保留一代车，留足周转资金",
+          "effects": []
+        }
+      ],
+      "gate": "generation",
+      "route": "engineer"
+    },
+    {
+      "id": "cad_sentry",
+      "phase": "gate",
+      "squad": "mech",
+      "title": "哨兵 · 首次方案评审",
+      "body": "路线突破 40 分，组员等你签加工单。",
+      "choices": [
+        {
+          "label": "先做 CAD、仿真和 BOM 核对，文档 +6",
+          "effects": []
+        },
+        {
+          "label": "跳过复核，抢 16 分进度",
+          "effects": []
+        }
+      ],
+      "gate": "cad",
+      "route": "sentry"
+    },
+    {
+      "id": "generation_sentry",
+      "phase": "gate",
+      "squad": "ops",
+      "title": "哨兵 · 二代车定型",
+      "body": "突破 110 分后，一代车可以继续参赛，也可以申请新一代样车。",
+      "choices": [
+        {
+          "label": "使用加工券或拨款迭代二代",
+          "effects": []
+        },
+        {
+          "label": "保留一代车，留足周转资金",
+          "effects": []
+        }
+      ],
+      "gate": "generation",
+      "route": "sentry"
+    },
+    {
+      "id": "generation_vision",
+      "phase": "gate",
+      "squad": "ops",
+      "title": "视觉 · 二代车定型",
+      "body": "突破 110 分后，一代车可以继续参赛，也可以申请新一代样车。",
+      "choices": [
+        {
+          "label": "使用加工券或拨款迭代二代",
+          "effects": []
+        },
+        {
+          "label": "保留一代车，留足周转资金",
+          "effects": []
+        }
+      ],
+      "gate": "generation",
+      "route": "vision"
+    },
+    {
+      "id": "generation_supercap",
+      "phase": "gate",
+      "squad": "ops",
+      "title": "超电 · 二代车定型",
+      "body": "突破 110 分后，一代车可以继续参赛，也可以申请新一代样车。",
+      "choices": [
+        {
+          "label": "使用加工券或拨款迭代二代",
+          "effects": []
+        },
+        {
+          "label": "保留一代车，留足周转资金",
+          "effects": []
+        }
+      ],
+      "gate": "generation",
+      "route": "supercap"
+    },
+    {
+      "id": "generation_dart",
+      "phase": "gate",
+      "squad": "ops",
+      "title": "飞镖 · 二代车定型",
+      "body": "突破 110 分后，一代车可以继续参赛，也可以申请新一代样车。",
+      "choices": [
+        {
+          "label": "使用加工券或拨款迭代二代",
+          "effects": []
+        },
+        {
+          "label": "保留一代车，留足周转资金",
+          "effects": []
+        }
+      ],
+      "gate": "generation",
+      "route": "dart"
     }
   ],
   "facilities": [
@@ -3394,7 +5284,7 @@ window.RMData = {
             "min": 0,
             "id": "fail_qual",
             "title": "完整形态考核未通过",
-            "sub": "样车未能达到 48 分，本届赛季封车。",
+            "sub": "样车展示未通过，本届赛季封车。",
             "end": true
           }
         ]
@@ -3416,14 +5306,14 @@ window.RMData = {
             "min": 60,
             "id": "revival_slot",
             "title": "进入复活赛",
-            "sub": "还剩 1.2 个月抢修。复活赛 72 分就能去春茧。",
+            "sub": "还有一次机会，回实验室准备两台主力车。",
             "passed": true
           },
           {
             "min": 0,
             "id": "fail_regional",
             "title": "止步区域赛",
-            "sub": "本次区域赛综合分未达 60 分。",
+            "sub": "本届区域赛止步，回实验室整理交接。",
             "end": true
           }
         ]
@@ -3445,7 +5335,7 @@ window.RMData = {
             "min": 0,
             "id": "fail_revival",
             "title": "止步复活赛",
-            "sub": "抢修后的样车未能达到 72 分。",
+            "sub": "抢修后的样车没能取得出线席位。",
             "end": true
           }
         ]
@@ -3666,6 +5556,116 @@ window.RMData = {
           "key": "inspectionPenalty",
           "min": 1
         }
+      },
+      {
+        "id": "feeder_ok",
+        "kind": "highlight",
+        "tag": "高光",
+        "title": "四分钟演示一次跑完",
+        "desc": "机械组举起通过验收的工单。",
+        "condition": {
+          "key": "double_brush_ok",
+          "min": 1
+        }
+      },
+      {
+        "id": "second_gen",
+        "kind": "highlight",
+        "tag": "高光",
+        "title": "一代探坑，二代夺旗",
+        "desc": "二代样车扛住了连续回合。",
+        "condition": {
+          "key": "gen2",
+          "min": 1
+        }
+      },
+      {
+        "id": "pilot_show",
+        "kind": "highlight",
+        "tag": "高光",
+        "title": "封车后的操作手秀场",
+        "desc": "队里把最后一段工期换成了实车训练。",
+        "condition": {
+          "key": "trained",
+          "min": 1
+        }
+      },
+      {
+        "id": "revival_pair",
+        "kind": "highlight",
+        "tag": "高光",
+        "title": "复活赛两车接力",
+        "desc": "缩编后的两台车配合紧凑。",
+        "condition": {
+          "key": "pair",
+          "min": 1
+        }
+      },
+      {
+        "id": "feeder_jam",
+        "kind": "blunder",
+        "tag": "现场",
+        "title": "演示中途卡住了",
+        "desc": "队员对着倒计时干瞪眼。",
+        "condition": {
+          "key": "jam",
+          "min": 1
+        }
+      },
+      {
+        "id": "handeye",
+        "kind": "blunder",
+        "tag": "现场",
+        "title": "近端全过，远端全偏",
+        "desc": "场馆复测记录里留着一项空白。",
+        "condition": {
+          "key": "handEyeErr",
+          "min": 1
+        }
+      },
+      {
+        "id": "pass_torn",
+        "kind": "blunder",
+        "tag": "现场",
+        "title": "撕下 PASS 卡跑回修车区",
+        "desc": "候场区的意外占用了热身时间。",
+        "condition": {
+          "key": "torn",
+          "min": 1
+        }
+      },
+      {
+        "id": "power_card",
+        "kind": "blunder",
+        "tag": "现场",
+        "title": "BO3 功率判罚断电",
+        "desc": "记分台亮出了功率警告。",
+        "condition": {
+          "key": "trip",
+          "min": 1
+        }
+      },
+      {
+        "id": "last_day",
+        "kind": "blunder",
+        "tag": "现场",
+        "title": "最后一天的新代码原地自旋",
+        "desc": "操作手喊了暂停，大家想起了那个深夜提交。",
+        "condition": {
+          "key": "lastDay",
+          "min": 1
+        }
+      },
+      {
+        "id": "smoke",
+        "kind": "blunder",
+        "tag": "现场",
+        "title": "检录口一缕白烟",
+        "desc": "硬件组拎起备件箱跑来。",
+        "condition": {
+          "key": "hotplug",
+          "min": 1
+        }
       }
     ],
     "judges": [
@@ -3693,6 +5693,11 @@ window.RMData = {
             "moment": "yellow_card",
             "band": "low",
             "text": "检录的黄牌一直记在案上，下届先把车送来早检。"
+          },
+          {
+            "moment": "power_card",
+            "band": "low",
+            "text": "记分台已经记下了功率告警，把场上日志和整备记录对起来。"
           }
         ]
       },
@@ -3719,6 +5724,11 @@ window.RMData = {
             "moment": "hero_shot",
             "band": "high",
             "text": "我站起来了！那一发吊射，进攻窗口只剩一眨眼。"
+          },
+          {
+            "moment": "handeye",
+            "band": "mid",
+            "text": "近端测得漂亮，远端那张验收单呢？"
           }
         ]
       },
@@ -3819,6 +5829,56 @@ window.RMData = {
         "text": "波形都截图了，讲究",
         "cls": "cyan",
         "moment": "scope_trace"
+      },
+      {
+        "moment": "feeder_ok",
+        "text": "四分钟演示一次跑完！",
+        "cls": "cyan"
+      },
+      {
+        "moment": "second_gen",
+        "text": "一代探坑，二代夺旗！",
+        "cls": "cyan"
+      },
+      {
+        "moment": "pilot_show",
+        "text": "封车后的操作手秀场！",
+        "cls": "cyan"
+      },
+      {
+        "moment": "revival_pair",
+        "text": "复活赛两车接力！",
+        "cls": "cyan"
+      },
+      {
+        "moment": "feeder_jam",
+        "text": "演示中途卡住了！",
+        "cls": "gold"
+      },
+      {
+        "moment": "handeye",
+        "text": "近端全过，远端全偏！",
+        "cls": "gold"
+      },
+      {
+        "moment": "pass_torn",
+        "text": "撕下 PASS 卡跑回修车区！",
+        "cls": "gold"
+      },
+      {
+        "moment": "power_card",
+        "text": "BO3 功率判罚断电！",
+        "cls": "gold"
+      },
+      {
+        "moment": "last_day",
+        "text": "最后一天的新代码原地自旋！",
+        "cls": "gold"
+      },
+      {
+        "moment": "smoke",
+        "text": "检录口一缕白烟！",
+        "cls": "gold"
       }
     ]
   },
@@ -3831,10 +5891,12 @@ window.RMData = {
       "stats": [
         1,
         2,
-        1,
+        2,
         6,
-        2
-      ]
+        1
+      ],
+      "buff": "采购和设施省 15%，现金低于 ¥1,500 时研发提速 18%。",
+      "debuff": "前四个月无学院补贴，答辩心态 −3，报销更容易被驳回。"
     },
     {
       "id": "chill",
@@ -3847,7 +5909,9 @@ window.RMData = {
         2,
         7,
         3
-      ]
+      ],
+      "buff": "正常排期免日常退队，夜宵降温 44°C，红线再高 5°C。",
+      "debuff": "强行复工收益打 65 折，主攻倍率上限 1.20。"
     },
     {
       "id": "grind",
@@ -3860,7 +5924,9 @@ window.RMData = {
         4,
         2,
         4
-      ]
+      ],
+      "buff": "主攻提速 22%，强行复工时效率保持。",
+      "debuff": "开局温度 +15°C、挂科风险 +16，高负荷升温加快 30%。"
     },
     {
       "id": "dynasty",
@@ -3870,10 +5936,12 @@ window.RMData = {
       "stats": [
         6,
         6,
-        6,
+        5,
         3,
         5
-      ]
+      ],
+      "buff": "开局各领一张加工券、打板券，知识库加一级，校友更常来。",
+      "debuff": "开局带 KPI 与无文档两张债，校办和院长压力增加 45%。"
     },
     {
       "id": "geek",
@@ -3883,10 +5951,12 @@ window.RMData = {
       "stats": [
         3,
         2,
-        5,
+        6,
         4,
         2
-      ]
+      ],
+      "buff": "研发有机会跳出 2.5 倍分，四条高阶路线提速 25%，免费重构。",
+      "debuff": "少两个工位，节点评审可能延期，现金赞助减少四分之一。"
     }
   ],
   "routes": [
@@ -3971,76 +6041,60 @@ window.RMData = {
   "rules": [
     {
       "id": "hero_up",
-      "title": "英雄吊射权重提升",
-      "desc": "英雄发射机构研发难度提高 15%，赛场火力协同加 8 分，权重 ×1.4。",
-      "difficultyRoute": "hero",
-      "matchDimension": "fire",
-      "matchWeight": 1.4
+      "title": "英雄远程展示",
+      "desc": "本季英雄项目更难验收，评委关注与视觉组的配合。",
+      "difficultyRoute": "hero"
     },
     {
       "id": "strict_cap",
       "title": "严查超电能量上限",
-      "desc": "本季加测 2200J 能量上限，电控与超电稳定评分扣 6 分。"
+      "desc": "裁判将重点复核供电与整车记录。"
     },
     {
       "id": "vision_nav",
       "title": "哨兵巡逻区扩编",
-      "desc": "哨兵达到 45% 且进入核心四线，视觉命中权重 ×1.25。",
-      "matchDimension": "cv",
-      "matchWeight": 1.25,
+      "desc": "赛场加入更多自主巡逻任务。",
       "route": "sentry"
     },
     {
       "id": "chassis_power",
-      "title": "步兵小陀螺功率收紧",
-      "desc": "步兵组要重做功率分配，步兵研发难度提高 15%。",
+      "title": "底盘功率收紧",
+      "desc": "步兵要重新完成整车功率验收。",
       "difficultyRoute": "infantry"
     },
     {
       "id": "ramp",
-      "title": "飞坡路段加分上调",
-      "desc": "今年看重越障与落地稳定性，底盘机动权重 ×1.25。",
-      "matchDimension": "chassis",
-      "matchWeight": 1.25
+      "title": "越障路线改版",
+      "desc": "落地稳定和底盘机动成为本季看点。"
     },
     {
       "id": "referee_mount",
       "title": "裁判系统装贴新规",
-      "desc": "本赛季增设赛前灯条自检，裁判系统合规权重 ×1.25。",
-      "matchDimension": "rule",
-      "matchWeight": 1.25
+      "desc": "赛前将加查灯条与接线自检记录。"
     },
     {
       "id": "mining",
-      "title": "无线充电与矿石经济权重提升",
-      "desc": "工程进入四条核心路线时，对应维度权重 ×1.35。",
-      "route": "engineer",
-      "matchDimension": "mech",
-      "matchWeight": 1.35
+      "title": "矿区任务扩建",
+      "desc": "工程操作手与机械组的配合更受关注。",
+      "route": "engineer"
     },
     {
       "id": "auto_sentry",
-      "title": "自主哨兵得分翻倍",
-      "desc": "哨兵进入四条核心路线时，对应维度权重 ×2。",
-      "route": "sentry",
-      "matchDimension": "cv",
-      "matchWeight": 2
+      "title": "自主哨兵专项",
+      "desc": "评委会观察自主巡逻的完整性。",
+      "route": "sentry"
     },
     {
       "id": "dart_target",
-      "title": "移动靶与飞镖战略加权",
-      "desc": "飞镖进入四条核心路线时，对应维度权重 ×1.45。",
-      "route": "dart",
-      "matchDimension": "fire",
-      "matchWeight": 1.45
+      "title": "飞镖展示专场",
+      "desc": "飞镖项目与视觉组的协作进入评审。",
+      "route": "dart"
     },
     {
       "id": "field_service",
       "title": "场边换件时限收紧",
-      "desc": "工程进入四条核心路线时，对应维度权重 ×1.2。",
-      "route": "engineer",
-      "matchDimension": "rule",
-      "matchWeight": 1.2
+      "desc": "修车区要求团队提交更完整的整备记录。",
+      "route": "engineer"
     }
   ]
 };

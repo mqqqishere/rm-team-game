@@ -38,9 +38,9 @@
       ["检录口角磨机",ledger.grinderCount + " 次"], ["报销被驳回",ledger.reimburseRejected + " 次"],
       ["老登被化缘",ledger.oldengClicks + " 次"]
     ],
-    awardName:"年度颁发 · " + awardTitle, awardQuote,
+    awardName:(run.awards?.length?"RM AWARD · "+run.awards.join(" / "):"年度颁发 · "+awardTitle), awardQuote,
     carName:"退役老车「" + candidate.name + "」", carDesc:candidate.rankTag,
-    carBonus:candidate.defectNote || `${route.name}进度 +${candidate.bonusPct}% · 造价减免 ¥${candidate.costDiscount.toLocaleString("zh-CN")}`
+    carBonus:candidate.defectNote || `${route.name}传承 +${candidate.inheritPts} 分 · 造价减免 ¥${candidate.costDiscount.toLocaleString("zh-CN")}`
   };
   const spriteType = {infantry:"infantry",hero:"hero",vision:"sentry",supercap:"infantry"}[candidate.routeId] || "infantry";
   function historyEntry(parent, title, description) {
@@ -82,6 +82,21 @@
     RMPixel.blit(node("legacyRobot"),off,3);
     drawQR();
   }
+  const filed=document.createElement('section');node('garageStatus').after(filed);
+  function renderAssets(){
+    filed.replaceChildren();const eligible=RMEng.fixed.filter(id=>run.lab.facilities.includes(id));
+    if(!eligible.length||ending.reasonCode==='lab_lost')return;
+    const m=RMStore.loadMeta(),limit=['top4','champ'].includes(ending.reasonCode)?2:1;
+    const p=document.createElement('p');p.textContent=run.assetsFiled?'固定资产已登记。':'给最多 '+limit+' 件设备贴学院固定资产条码，下届每件校准 ¥150。';filed.append(p);
+    if(run.assetsFiled)return;
+    for(const id of eligible){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=id;input.checked=m.labHeirlooms.includes(id);label.append(input,RMData.facilities.find(f=>f.id===id).name+' ');filed.append(label);}
+    const b=document.createElement('button');b.className='btn-machine';b.textContent='登记固定资产';b.onclick=()=>{
+      const ids=Array.from(filed.querySelectorAll('input:checked'),el=>el.value),latest=RMStore.loadRun();
+      if(ids.length>limit){toast('本届最多登记 '+limit+' 件。');return;}
+      if(latest?.runId===run.runId&&RMEng.keep(latest,ids)){run.assetsFiled=true;renderAssets();}
+    };filed.append(b);
+  }
+  renderAssets();
   function renderGarage() {
     const stored=retired();
     node("btnRetire").disabled=stored;

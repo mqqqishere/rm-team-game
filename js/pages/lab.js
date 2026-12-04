@@ -38,7 +38,7 @@
   function option(label,fn,disabled=false){const b=document.createElement('button');b.className='btn-machine';b.textContent=label;b.disabled=disabled;b.onclick=fn;planBody.append(b);}
   $('closePlan').onclick=()=>panelPlan.close();
   function routePlan(r){
-    plan(r.name);note('当前'+modes[r.mode]+'，进度 '+Math.round(r.pct)+'%，专项剩余 ¥'+money(r.poolRemaining)+'。主攻一条、并行最多两条。完整形态考核看最强四条，其中至少两台车体达到 45%。');
+    plan(r.name);note(modes[r.mode]+' · '+Math.floor(r.pts)+' 分 · '+RMEng.labels[RMEng.grade(r.pts)]+' · 第 '+r.gen+' 代。专项剩余 ¥'+money(r.poolRemaining)+'。车体在 40 分做方案评审，110 分可以迭代二代。');
     const done=fn=>()=>{if(fn()){panelPlan.close();changed();}};
     option('设为主攻',done(()=>RMSim.focus(state,r.id)),r.focus || r.mode==='abandoned');
     const others=state.routes.filter(x=>x.mode==='parallel');
@@ -47,7 +47,7 @@
     }else option('设为并行',done(()=>RMSim.scheduleRoute(state,r.id,'parallel')),r.mode!=='idle');
     option('降为挂机',done(()=>RMSim.scheduleRoute(state,r.id,'idle')),r.mode!=='parallel');
     const refund=RMSim.salvageValue(r);
-    option('停项拆解 · 回收 ¥'+money(refund),done(()=>confirm('永久停掉'+r.name+'？退回剩余专项的 60% 加残值，共 ¥'+money(refund)+'。此后不再计分。') && RMSim.abandon(state,r.id)),r.focus||r.pct>=100||r.mode==='abandoned');
+    option('停项拆解 · 回收 ¥'+money(refund),done(()=>confirm('永久停掉'+r.name+'？退回剩余专项的 60% 加残值，共 ¥'+money(refund)+'。此后不再计分。') && RMSim.abandon(state,r.id)),r.focus||r.mode==='abandoned');
   }
   function loanPanel(g){
     plan('给'+g.name+'借调一人');note('供人组需至少 4 人。两个组磨合 0.3 个月，期间效率降低 12%。');
@@ -78,7 +78,7 @@
       if(e.target.closest(".group-tools"))return;
       openSquad=openSquad===g.id?null:g.id;renderGroups();
     });
-    el.querySelector(".meal").onclick=()=>action(()=>RMSim.meal(state,g.id),"夜宵送到了，组员降温 22°C。","自由资金不足，或大家已经休息好了。");
+    el.querySelector(".meal").onclick=()=>action(()=>RMSim.meal(state,g.id),"夜宵送到了。","自由资金不足，或大家已经休息好了。");
     el.querySelector(".refactor").onclick=()=>action(()=>RMSim.refactor(state,g.id,el.querySelector("select").value),"组长已开始重构。","请先选一张诅咒，检查自由资金和重构排期。");
     el.querySelector(".lend").onclick=()=>loanPanel(g);
     return el;
@@ -107,8 +107,9 @@
       el.querySelector(".lend").disabled=g.heads>2;
       const busy=g.refactorUntilMonth>state.monthFloat;
       select.hidden=!state.deck.curses.length;
-      el.querySelector(".refactor").disabled=busy||!state.deck.curses.length||state.freeCash<200;
-      el.querySelector(".meal").disabled=state.freeCash<400||g.temp<=20;
+      el.querySelector(".refactor").disabled=busy||!state.deck.curses.length||state.freeCash<(state.originId==="geek"?0:200);
+      el.querySelector(".meal").disabled=state.freeCash<RMEng.mealCost(state)||g.temp<=20;
+      el.querySelector(".meal").textContent="夜宵 ¥"+RMEng.mealCost(state);el.querySelector(".refactor").textContent="重构 ¥"+(state.originId==="geek"?0:200);
       tools.querySelector("small").textContent=busy?"重构中，剩 "+((g.refactorUntilMonth-state.monthFloat)*4).toFixed(1)+" 周":!state.deck.curses.length?"牌库清爽，暂无诅咒":"重构需 "+RMSim.refactorTime(state).toFixed(2)+" 个月，期间效率降低 35%";
     });groupSignature=curses;
   }
@@ -137,22 +138,26 @@
   function renderGantt(){
     state.routes.forEach((r,i)=>{
       const o=routeNodes[i],{row,lane}=o,span=r.planEndMonth-r.startMonth;
-      const end=r.startMonth+span*r.pct/100;
-      const late=r.pct<100 && r.mode!=="abandoned"?Math.max(0,Math.min(state.monthFloat,12)-end):0;
-      const info='['+modes[r.mode]+'] '+(r.mode==='abandoned'?'封存':state.monthFloat<r.startMonth?'未开工':r.squadIds.some(id=>!state.squads.find(g=>g.id===id)?.heads)?'缺员停工':RMSim.stopWindow(state) && state.stopMode!=='push'?'停工':r.pct>=100?"完工":RMSim.tier(r).label)+" · ¥"+money(r.poolRemaining);
+      const level=RMEng.grade(r.pts),end=r.startMonth+span*RMEng.progress(r.pts);
+      const info=modes[r.mode]+' · '+(r.mode==='abandoned'?'封存':state.engineering.frozen?'封车':(r.holdUntil||0)>state.monthFloat?'评审中':state.monthFloat<r.startMonth?'未开工':RMSim.tier(r).label)+' · ¥'+money(r.poolRemaining);
       row.classList.toggle("focus",r.focus);lane.classList.toggle("focus",r.focus);
       row.querySelector(".focus-led").className="focus-led "+(r.focus?"lightbars":"nofocus");
       row.querySelector(".route-brief").textContent=info;row.querySelector(".route-choice").setAttribute("aria-pressed",String(r.focus));
       lane.querySelector(".mobile-name").innerHTML=(r.focus?'<span class="lightbars"></span>':"")+esc(r.name);
       lane.querySelector(".mobile-name").setAttribute("aria-pressed",String(r.focus));lane.querySelector(".mobile-budget").textContent=info;
-      [row,lane].forEach(v=>v.querySelector(".top-up").disabled=r.mode==="abandoned"||r.pct>=100||state.freeCash<500);
+      [row,lane].forEach(v=>v.querySelector(".top-up").disabled=r.mode==="abandoned"||state.freeCash<500);
       lane.querySelector(".plan-bar").style.cssText="left:"+pct(r.startMonth)+";width:"+pct(span);
       lane.querySelector(".real-bar").style.cssText="left:"+pct(r.startMonth)+";width:"+pct(end-r.startMonth);
-      lane.querySelector(".late-bar").style.cssText=late>.05?"left:"+pct(end)+";width:"+pct(late):"display:none";
-      const at=Math.min(12,end+late),label=lane.querySelector(".pct");
-      label.style.left=pct(at);label.classList.toggle("on-right",at>9);
-      const weeks=Math.round(late*4.3);
-      label.innerHTML=Math.round(r.pct)+"%"+(weeks?'<em>落后 '+weeks+' 周</em>':"");
+      lane.querySelector('.late-bar').hidden=true;
+      const at=Math.min(11.5,end),label=lane.querySelector('.pct');
+      label.style.left=pct(at);label.classList.toggle('on-right',at>7.7);
+      if(r.recentDelta>0){o.delta=r.recentDelta;o.deltaUntil=Date.now()+650;r.recentDelta=0;}
+      label.innerHTML=RMEng.labels[level]+' '+Math.floor(r.pts)+' 分'+(Date.now()<o.deltaUntil?'<em>+'+o.delta+'</em>':'');
+      lane.querySelectorAll('.stage-gate').forEach(n=>n.remove());
+      const limits=[0,30,70,130,200,999];
+      for(const mark of [40,110].filter(n=>n>=limits[level]&&n<limits[level+1])){
+        const tick=document.createElement('span');tick.className='stage-gate';tick.style.left=pct(r.startMonth+span*RMEng.progress(mark));tick.dataset.mark=mark===40?'V1':'V2';tick.title=(mark===40?'V1':'V2')+' · '+mark+' 分';lane.append(tick);
+      }
       if(o.notches!==r.notches.length){
         lane.querySelector(".notches").innerHTML=r.notches.map(n=>'<div class="notch" style="left:'+pct(r.startMonth+span*n/100)+'" title="事故回退点"></div>').join("");
         o.notches=r.notches.length;
@@ -191,8 +196,8 @@
       const box=document.createElement("div");box.className="event";
       box.innerHTML='<div class="smoke"><i></i><i></i><i></i></div><div class="from">'+esc(state.squads.find(g=>g.id===(ev.id==="overheat"?state.lab.crisisSquad:ev.squad))?.name)+' · 队长拍板</div><h4>'+esc(ev.title)+'</h4><div class="choices"></div>';
       ev.choices.forEach((c,i)=>{
-        const btn=document.createElement("button");btn.className="choice";btn.disabled=!RMEvents.allowed(state,c.requires);
-        btn.innerHTML="<b>"+esc(c.label)+"</b>"+'<span class="cost">'+c.effects.map(e=>'<span class="tag '+(e.op==="curse"?"cursed":e.op==="cash"?"cash-tag":"")+'">'+esc(RMEvents.quote(state,e))+'</span>').join("")+(state.freeCash+RMEvents.netCost(state,c)<0?'<span class="tag insolvent">余额不足将破产</span>':'')+(!btn.disabled?"":'<span class="tag">缺少可拆备件</span>')+"</span>";
+        const btn=document.createElement("button");btn.className="choice";btn.disabled=!RMEvents.allowed(state,c.requires)||(ev.gate==="generation"&&i===0&&state.freeCash<RMEvents.gateFee(state));
+        btn.innerHTML="<b>"+esc(c.label)+"</b>"+'<span class="cost">'+c.effects.map(e=>'<span class="tag '+(e.op==="curse"?"cursed":e.op==="cash"?"cash-tag":"")+'">'+esc(RMEvents.quote(state,e,c))+'</span>').join("")+(state.freeCash+RMEvents.netCost(state,c)<0?'<span class="tag insolvent">余额不足将破产</span>':'')+(RMEvents.discount(state,c)?'<span class="tag">自动抵扣 '+RMEvents.discount(state,c).toUpperCase()+' 券</span>':'')+(ev.gate==='generation'&&i===0?'<span class="tag">本次 ¥'+RMEvents.gateFee(state)+'</span>':'')+(!btn.disabled?"":'<span class="tag">当前条件不足</span>')+"</span>";
         btn.onclick=()=>{
           if(state.pendingEventId!==ev.id||!RMEvents.resolve(state,i))return;
           if(matchMedia("(max-width:900px)").matches) openChat(false);
@@ -221,20 +226,40 @@
     $('facilitySlots').append(b);return b;
   });
   function renderFacilities(){
-    const count=state.lab.facilities.length,max=RMStore.maxFacilities(state.dims.scale);
+    const count=state.lab.facilities.length-state.heirlooms.length,max=RMStore.maxFacilities(state.dims.scale);
     $('capacityLine').textContent='已用设备槽 '+count+' / '+max+(state.lab.sealed?' · B 区封存，暂停安装':'');
     RMData.facilities.forEach((f,i)=>{
       const bought=state.lab.facilities.includes(f.id),price=RMSim.facilityPrice(state,f);
       facilities[i].textContent=bought?'已安装':'¥'+money(price);facilities[i].disabled=bought || state.lab.sealed || count>=max || state.freeCash<price;
       slots[i].hidden=bought||count>=max||state.lab.sealed;slots[i].disabled=state.freeCash<price;slots[i].title=f.name+' · ¥'+price+' · '+f.desc;
     });
+    const visitor=state.lab.oldeng.visitor||state.alumni[0];$('callOldeng').textContent='和'+visitor.name+'聊聊';document.querySelector('#oldengBubble .who').textContent=visitor.name+' · '+visitor.careerTag;
     $('callOldeng').hidden=!state.lab.oldeng.present||state.lab.sealed;
   }
 
   $("btnFacilities").onclick=()=>{renderFacilities();panel.showModal();};
   $("closeFacilities").onclick=()=>panel.close();
   panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();}};
+  const poolCells=RMEng.pools.map((id,i)=>{
+    const cell=document.createElement('span'),score=document.createElement('b'),delta=document.createElement('em');
+    cell.className='pool-chip';cell.append(RMEng.names[i]+' ',score,delta);$('teamStats').append(cell);
+    return {id,score,delta,last:Math.floor(state.teamStats[id]),until:0};
+  });
+  const origin=RMData.origins.find(o=>o.id===state.originId);
+  const tag=document.createElement('button');tag.className='origin-tag';tag.title=origin.buff+' '+(state.originDebuffCleared?'':origin.debuff);tag.textContent=origin.name;tag.onclick=()=>$('soul').click();$('teamName').after(tag);
+  $('soul').textContent=origin.name+' · 队魂';$('soul').onclick=()=>{plan(origin.name);note('增益 · '+origin.buff);note(state.originDebuffCleared?'冠军洗礼已解除减益。':'减益 · '+origin.debuff);};
+  $('captain').onclick=()=>action(()=>RMEng.toggleCaptain(state),'队长排期已切换。','离下一次切换还有半个月冷却。');
+  $('freeze').onclick=()=>action(()=>RMEng.toggleFreeze(state),'封车状态已更新。','五月解锁封车训练。');
   function render(){
+    const e=state.engineering;
+    $('captain').textContent='队长 · '+(state.captainMode==='pm'?'项管统筹':'亲自下场');$('captain').disabled=state.monthFloat<state.captainModeCooldownUntil;
+    $('freeze').textContent=e.frozen?'解除封车':'封车训练';$('freeze').disabled=state.monthFloat<8||!!state.pendingEventId;
+    $('coupons').textContent='CNC×'+state.vouchers.cnc+' PCB×'+state.vouchers.pcb+' 耗材×'+state.vouchers.filament;
+    for(const cell of poolCells){
+      const score=Math.floor(state.teamStats[cell.id]);if(score>cell.last){cell.delta.textContent='+'+(score-cell.last);cell.until=Date.now()+700;}
+      cell.last=score;cell.score.textContent=score;cell.delta.hidden=Date.now()>cell.until;
+    }
+    $('engStatus').textContent='文档 '+Math.floor(e.docScore)+' · 操作手 '+Math.floor(e.pilotSync)+(state.needsRevival?' ｜ 复活赛主力：'+state.routes.filter(r=>r.mode!=='abandoned'&&RMEng.bodies.includes(r.id)).sort((a,b)=>b.pts-a.pts).slice(0,2).map(r=>r.name).join('、'):'');
     const m=Math.min(11,Math.floor(state.monthFloat)),people=RMEvents.people(state);
     $("date").textContent=months[m]+" 第"+Math.min(4,Math.floor((state.monthFloat-m)*4)+1)+"周";
     $("time").textContent="第 "+(state.dayTotal+1)+" 天";document.querySelector(".phase").textContent=({early:"秋季立项",mid:"冬季联调",winter:"期末寒假",sprint:"赛场冲刺"})[RMEvents.phaseAt(state.monthFloat)];

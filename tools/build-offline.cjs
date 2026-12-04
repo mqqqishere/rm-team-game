@@ -1,7 +1,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const out=path.resolve(__dirname,'../dist/RM-Team-V2.html');
+const out=path.resolve(__dirname,'../dist/RM-Team-V3.html');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const bundle={pages:{},scripts:{},css:''};
 const scenes=['index','setup','lab','card','match','report'];
@@ -44,7 +44,7 @@ const licenseText=licenses.map(f=>f+'\n'+fs.readFileSync(path.join(fontDir,f),'u
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const shell=fs.readFileSync(path.join(__dirname,'standalone-shell.js'),'utf8');
 const output=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>RM 战队 V2 · 手机离线版</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>RM 战队 V3 · 手机离线版</title>
 <style>html,body{margin:0;width:100%;height:100%;background:#1b2029;color:#eef0ec}body{display:flex;flex-direction:column;font:14px system-ui,sans-serif}#viewport{flex:1;min-height:0}iframe{width:100%;height:100%;border:0;display:block}#save-note{padding:6px 10px;background:#292f39;font-size:12px}</style>
 </head><body><div id="save-note" hidden>这个打开方式限制自动存档。退出前请到首页「存档管理」导出进度，下次可以导入。</div>
 <main id="viewport"></main><noscript>请用支持 JavaScript 的浏览器打开这份离线游戏。</noscript>

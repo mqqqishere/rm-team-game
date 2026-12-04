@@ -37,45 +37,42 @@
     const pool = RMData.match_pool;
     const config = pool.stages[stage];
     if (!config) throw new Error("赛事阶段无效");
-    const pct = Object.fromEntries(run.routes.map(r => [r.id, r.mode==="abandoned"?0:r.pct]));
-    const squads = Object.fromEntries(run.squads.map(s => [s.id, s]));
-    const facilities = run.lab.facilities;
-    const ids = run.rules.map(r => r.id);
-    const curses = run.deck.curses.length;
-    const grinder = run.ledger.grinderCount;
-    const discount = run.deck.djiDiscountUnlocked;
-    const inspect = run.inspectMod || 0;
-    const core=run.routes.filter(r=>r.mode!=='abandoned').sort((a,b)=>b.pct-a.pct).slice(0,4);
-    const bodies=core.filter(r=>['infantry','hero','engineer','sentry'].includes(r.id));
-    const usable=bodies.filter(r=>r.pct>=45).length;
-    const lead=bodies[0]?.pct || 0, partner=bodies[1]?.pct || 0;
-    const top=core.slice(0,3).reduce((n,r)=>n+r.pct,0)/3;
-    const readiness=top*.80+(core[3]?.pct||0)*.20;
-    const tech=Math.max(pct.vision,pct.supercap);
-    const frontline=lead*.55+partner*.45;
-    const values={
-      mech:.52*frontline+.30*readiness+.18*squads.mech.eff-grinder*4-curses*3,
-      chassis:.60*lead+.22*partner+.18*pct.supercap+(facilities.includes('printer2')?5:0),
-      ctrl:.45*readiness+.25*pct.supercap+.30*squads.ctrl.eff-curses*5-(ids.includes('strict_cap')?6:0),
-      cv:.40*top+.38*pct.vision+.22*squads.cv.eff+(facilities.includes('scope')?4:0)-(squads.cv.temp>=85?8:0),
-      fire:.55*frontline+.23*readiness+.22*Math.max(pct.hero,pct.dart,pct.sentry,tech*.65)+(ids.includes('hero_up')&&pct.hero>=45?8:0),
-      rule:70+inspect-curses*5+(discount?8:0)+(facilities.includes('blanket')?3:0)
-    };
-    const dims = Object.entries(values).map(([id, value]) => {
-      const applicable = run.rules.filter(r => (!r.route || core.some(x=>x.id===r.route && x.pct>=45)) && (r.matchDimension === id || (r.id === "strict_cap" && id === "ctrl")));
-      const weight = applicable.reduce((v, r) => v * (r.matchWeight || 1), 1);
-      const rule = applicable.map(r => (r.name || r.title) + (r.id === "strict_cap" ? " −6" : r.matchWeight > 1 ? " ×" + r.matchWeight : "")).join(" · ");
-      values[id] = Math.max(15, Math.min(100, value));
-      return {id, name: dimensionNames[id], score: +values[id].toFixed(1), weight, rule, hi: weight > 1};
-    });
-    const weighted = dims.reduce((sum, d) => sum + values[d.id] * d.weight, 0);
-    const rawScore = Math.round(weighted / dims.reduce((sum, d) => sum + d.weight, 0));
-    const score=stage==="qualification" && usable<2 ? Math.min(47,rawScore) : rawScore;
-    const outcome = config.results.find(o => score >= o.min);
-    const moments = selectMoments({
-      ...pct, curses, grinder, inspect, cvTemp: squads.cv.temp, discount: +discount,
-      scope: +facilities.includes("scope"), inspectionPenalty: +(stage === "regional" && !!run.inspectionPenalty)
-    }, random);
+    const matrix=RMData.eval_matrix, e=run.engineering;
+    const active=run.routes.filter(r=>r.mode!=='abandoned'), core=active.slice().sort((a,b)=>b.pts-a.pts);
+    const bodies=core.filter(r=>RMEng.bodies.includes(r.id)),usable=bodies.filter(r=>r.pts>=30).length;
+    const x={},points=Object.fromEntries(run.routes.map(r=>[r.id,r.mode==='abandoned'?0:r.pts]));
+    const phi=(p,k)=>100*(1-Math.exp(-p/k));
+    for(const [id,k] of Object.entries(matrix.routeScale))x[id]=phi(points[id],k);
+    RMEng.pools.forEach((id,i)=>x[id]=phi(run.teamStats[id],matrix.poolScale[i]));
+    const gen2=active.filter(r=>r.gen===2).length, debt=run.deck.curses, inspect=run.inspectMod||0;
+    Object.assign(x,{pilot:e.pilotSync,doc:e.docScore,reliability:48+2.4*e.reliabilityBonus,
+      generation:Math.min(100,32+gen2*23),quality:RMEng.clamp(76+RMEng.genes.filter(k=>run.flags[k]).length*4-debt.length*4,5,100)});
+    const weights=matrix.stages[stage].slice();
+    for(const rule of run.rules)for(const [k,v] of Object.entries(matrix.ruleDelta[rule.id]||{}))weights[matrix.featureNames.indexOf(k)]+=v;
+    const base=weights.reduce((n,w,i)=>n+w*x[matrix.featureNames[i]],0)/weights.reduce((a,b)=>a+b,0);
+    let synergy=0;for(const [key,row] of Object.entries(matrix.synergy)){
+      synergy+=row.slice(0,-1).reduce((v,k)=>v*x[k]/100,x[key]/100)*row.at(-1);
+    }
+    const lead=x[bodies[0]?.id]||0, partner=x[bodies[1]?.id]||0;
+    const front=lead*.62+partner*.38, flow=run.preflight?.[stage]||{};
+    const noise=.95+.10*seed(run.runId+'|'+stage);
+    const field=(flow.tactic==='attack'?(flow.trip?-6:5):flow.tactic==='service'?3:flow.tactic==='defend'?2:0)+(flow.lights?.every(Boolean)?2:0)-(flow.penalty?3:0);
+    const regionalForm=stage==='revival'?.28:stage==='qualification'?.19:.13;
+    const rawScore=RMEng.clamp(Math.round((24+base*(.73-regionalForm)+front*regionalForm+synergy+inspect*.14+field-(e.lastDayCurseTriggered?4:0))*noise),0,100);
+    const score=stage==='qualification'&&usable<2?Math.min(47,rawScore):rawScore;
+    const outcome=config.results.find(o=>score>=o.min);
+    const values={mech:25+.40*front+.30*x.mechPts+.15*x.reliability,
+      chassis:24+.52*lead+.22*x.supercap+field,ctrl:22+.34*x.ctrlPts+.25*x.supercap+.20*x.quality,
+      cv:20+.48*x.vision+.25*x.cvPts+field,fire:22+.38*front+.22*x.vision+synergy+field,
+      rule:40+.28*x.doc+.22*x.quality+inspect+(flow.penalty?-6:0)};
+    const dims=Object.entries(values).map(([id,v])=>({id,name:dimensionNames[id],score:values[id]=Math.round(RMEng.clamp(v*noise,15,100)),rule:'',hi:false}));
+    const facts={...points,...run.flags,curses:debt.length,grinder:run.ledger.grinderCount,inspect,
+      cvTemp:run.squads.find(g=>g.id==='cv').temp,discount:+run.deck.djiDiscountUnlocked,scope:+run.lab.facilities.includes('scope'),
+      inspectionPenalty:+(stage==='regional'&&!!run.inspectionPenalty),gen2,trained:+(e.pilotSync>=80&&e.frozen),pair:+(stage==='revival'&&usable>=2),
+      jam:+(!run.flags.double_brush_ok&&x.pilot<45),handEyeErr:+debt.includes('handEyeErr'),torn:+!!flow.torn,trip:+!!flow.trip,lastDay:+e.lastDayCurseTriggered};
+    let moments=selectMoments(facts,random);
+    const signal=facts.lastDay?'last_day':facts.trip?'power_card':facts.torn?'pass_torn':facts.trained?'pilot_show':facts.pair?'revival_pair':null;
+    if(signal){const m=pool.moments.find(m=>m.id===signal);moments=[m,...moments.filter(v=>v.id!==signal)].slice(0,3);}
     const idsSeen = new Set(moments.map(m => m.id));
     const judges = pool.judges.map(j => {
       const value = Object.entries(j.weights).reduce((sum, [key, weight]) => sum + values[key] * weight, 0);
@@ -85,15 +82,48 @@
       const quotes = j.quotes[band];
       return {name:j.name, role:j.role, score:judgeScore, quote:specific?.text || quotes[Math.floor(random() * quotes.length)]};
     });
+    const warnings=['服务器握手记录还没对齐，裁判台等了你们一轮。','急停和灯条复核亮了黄灯，整备组得留签字记录。','供电自检亮了黄灯，场上驾驶留一点余量。','场馆照明复测亮了黄灯，下一次要提前借场。'];
+    (flow.lights||[]).forEach((ok,i)=>{if(!ok)judges[i].quote=warnings[i];});
     const related = pool.danmaku.filter(m => idsSeen.has(m.moment));
     const danmaku = related.concat(shuffled(pool.danmaku.filter(m => !m.moment), random)).slice(0, 6);
     return {stage, score, totalScore:score, outcome:outcome.id, passed:!!outcome.passed,
-      end:!!outcome.end, title:outcome.title, sub:outcome.sub+ (stage==="qualification" ? " 车体达到 45% 的有 "+usable+" 台，考核需两台。":""), core:core.map(r=>r.name),usable,rawScore,dims, moments, judges, danmaku};
+      end:!!outcome.end,title:outcome.title,sub:outcome.sub+(stage==='qualification'?' 达到一代能动的车体共 '+usable+' 台。':''),core:core.slice(0,stage==='revival'?2:4).map(r=>r.name),usable,rawScore,dims,moments,judges,danmaku};
+  }
+  function seed(key){let n=2166136261;for(const ch of key)n=Math.imul(n^ch.charCodeAt(0),16777619);return (n>>>0)/4294967296;}
+  function preparation(run){
+    const stage=run.activeMatchStage;if(!stage||stage==='qualification')return null;
+    const all=run.preflight||=( {} );if(all[stage])return all[stage];
+    const pts=id=>run.routes.find(r=>r.id===id&&r.mode!=='abandoned')?.pts||0;
+    const debt=run.deck.curses,flags=run.flags,torn=pts('supercap')<45||debt.some(k=>['slipringRisk','overLimit','gndNoise'].includes(k));
+    const lights=[!!(flags.ft232_fixed||flags.uart_dma_ok),debt.length<2||run.lab.facilities.includes('blanket'),
+      !debt.includes('gndNoise')&&(pts('supercap')>=45||!!flags.gnd_isolated),pts('vision')>=45||!!(flags.low_exposure_ok||flags.ekf_calibrated)];
+    return all[stage]={step:torn?'pass':'lights',torn,lights,lit:0};
+  }
+  function prepare(run,action){
+    if(run.scene!=='match'||run.matchPending)return false;
+    const p=preparation(run);if(!p)return false;
+    if(p.step==='pass'&&['repair','retain'].includes(action)){
+      if(action==='repair'){
+        const k=RMEng.voucher(run,['cnc','pcb','filament']);
+        if(k)RMEng.useVoucher(run,k);else if(run.freeCash>=350)run.freeCash-=350;else return false;
+        run.flags.repaired=true;
+      }else p.penalty=true;
+      p.step='lights';
+    }else if(p.step==='lights'&&action==='light'){
+      if(++p.lit===4)p.step='tactics';
+    }else if(p.step==='tactics'&&['service','attack','defend'].includes(action)){
+      p.tactic=action;p.step='done';run.flags.pitStop=true;
+      if(action==='service')run.flags.repaired=true;
+      if(action==='attack'){const protectedCap=run.flags.gnd_isolated||run.routes.some(r=>r.id==='supercap'&&r.gen===2&&r.mode!=='abandoned');
+        p.trip=seed(run.runId+run.activeMatchStage+'power')<(protectedCap?.05:.25)*(run.deck.curses.includes('gndNoise')?2:1);}
+    }else return false;
+    RMStore.saveRun(run);return true;
   }
 
   function enter(run) {
     if (run.scene !== "match" || !run.activeMatchStage) return null;
     if (run.matchPending?.stage !== run.activeMatchStage) {
+      const pre=preparation(run);if(pre&&pre.step!=='done')return null;
       run.matchPending = evaluate(run, run.activeMatchStage);
       RMStore.saveRun(run);
     }
@@ -122,5 +152,5 @@
     }
     return true;
   }
-  window.RMMatch = {evaluate, enter, accept};
+  window.RMMatch = {evaluate,enter,accept,preparation,prepare};
 })();

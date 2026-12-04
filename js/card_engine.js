@@ -102,8 +102,9 @@
       log(battle, "带来了示波器实测记录，初始进度 +2。");
     }
     if(id!=='inspect'){
-      if(run.dims.school<=3){battle.sanity-=4;log(battle,'学校关系紧张，心态 −4，首轮压力 +2。');}
-      if(run.dims.school>=7){battle.persuade+=4;log(battle,'学院事先看过材料，初始进度 +4。');}
+      const boost=(run.dims.school-3)*2;
+      if(boost<0)battle.sanity+=boost;else battle.persuade+=boost;
+      if(RMEng.souls(run,'startup'))battle.sanity-=3;
     }else if(run.lab.facilities.includes('blanket')){battle.persuade+=3;log(battle,'安全备案齐全，检录起始进度 +3。');}
     if (encounter !== "pr" && (mods.includes("audit_strict") || mods.includes("dean_angry"))) {
       battle.sanity -= 2;
@@ -123,12 +124,12 @@
       return g.name+'已经 '+Math.round(g.temp)+'°C，现场谁负责交接？';
     }
     const r=run.routes.reduce((a,x)=>(x.mode==='abandoned'?0:x.pct)<(a.mode==='abandoned'?0:a.pct)?x:a);
-    return r.name+'当前'+(r.mode==='abandoned'?'已经停项':'进度只有 '+Math.round(r.pct)+'%')+'，这块风险由谁承担？';
+    return r.name+'当前'+(r.mode==='abandoned'?'已经停项':'进度只有 '+Math.floor(r.pts)+' 分')+'，这块风险由谁承担？';
   }
   function pressure(run) {
     const b = run.battle, boss = bosses[b.bossId], action = boss.actions[b.turn - 1];
     return {
-      hit: Math.max(0, action.pressure*(run.originId==='dynasty' && ['dean','office'].includes(b.bossId)?2:1) + (b.turn===1 && b.bossId!=='inspect' && run.dims.school<=3?2:0) + (b.phaseTwo ? boss.phasePressure || 0 : 0) - b.weaken),
+      hit:Math.max(0,Math.round(action.pressure*(RMEng.souls(run,'dynasty')&&['dean','office'].includes(b.bossId)?1.45:1))+(b.phaseTwo?boss.phasePressure||0:0)-b.weaken-Math.floor(run.dims.school/3)),
       pierce: (boss.focusGate && focus(run) < boss.focusGate ? boss.pierce : 0)+(callout(run)?3:0)
     };
   }
@@ -146,15 +147,17 @@
     if (card.lowProgress && progress(run, card.lowProgress.route) < card.lowProgress.below) gain = card.lowProgress.persuade;
     if (tech) {
       gain -= (held(b, "techPenalty") ? 3 : 0) + b.nextTechPenalty;
+      if(held(b,'mechPenalty')&&['infantry','engineer'].includes(card.routeId))gain-=3;
+      if(held(b,'visionPenalty')&&['vision','hero','dart','sentry'].includes(card.routeId))gain-=4;
       if (b.phaseTwo && !b.techPlayed) gain -= boss.firstTechLoss || 0;
     }
     if (card.kind === "budget" && b.phaseTwo) sanity += boss.budgetStress || 0;
-    const multiplier=card.id==='advisor'&&run.dims.school>=7?2:1;
+    const multiplier=card.id==='advisor'?1+.15*run.dims.school:1;
     const insufficient=Boolean(card.cash && run.freeCash<card.cash);
-    const shield = b.shieldBlocked || held(b, "noShield") ? 0 : Math.max(0,(card.shield||0)*multiplier-(held(b,"shieldTax")?3:0));
+    const shield = b.shieldBlocked || held(b, "noShield") ? 0 : Math.max(0,Math.round((card.shield||0)*multiplier)-(held(b,"shieldTax")?3:0));
     const locked = b.budgetLocked && card.kind === "budget";
     const disabled = insufficient || !!b.result || cost === null || cost > b.energy || locked;
-    const weaken = card.weaken ? (run.dims.school >= 5 ? card.schoolWeaken : card.weaken)*multiplier : 0;
+    const weaken = card.weaken ? Math.round((run.dims.school >= 5 ? card.schoolWeaken||card.weaken : card.weaken)*multiplier) : 0;
     return {item, card, insufficient, cost, gain, shield, sanity, locked, disabled, weaken};
   }
 
@@ -204,9 +207,9 @@
         note = "队里接下校庆表演赛，接下来 1.5 个月全组效率 −25%。";
       } else {
         label = "B 区实验室被收回";
-        lostLab = run.lab.sealed;
-        run.lab.sealed = true;run.wasSealed=true;
-        note = lostLab ? "学院撤回了最后的实验室使用许可。" : "B 区贴上封条，工位减少 9 个，全队研发速度 −18%。";
+        if(run.dims.school>=7&&!run.flags.sealWaiver){run.flags.sealWaiver=true;label='学院限期整改';}
+        else{lostLab=run.lab.sealed;run.lab.sealed=true;run.wasSealed=true;}
+        note = !run.lab.sealed?"学院接受整改承诺，工位保留。":lostLab ? "学院撤回了最后的实验室使用许可。" : "B 区贴上封条，工位减少 9 个，全队研发速度 −18%。";
       }
     } else {
       run.inspectMod = full ? 15 : partial ? -4 : -22;
@@ -288,7 +291,7 @@
     let damage = 0, loss = 0;
     for (const item of b.hand) {
       const card = face(item);
-      damage += card.endDmg || 0;
+      damage += card.endDmg || 0;b.nextEnergyCost+=card.endEnergy||0;
       loss += (card.endLoss || 0) + (b.phaseTwo && card.kind === "curse" ? boss.phaseCurseLoss || 0 : 0);
     }
     b.persuade = Math.max(0, b.persuade - loss);
